@@ -116,7 +116,13 @@ Issues.
 
 ## License
 
-GPL v3, see [LICENSE](LICENSE). © 2026 murus.it. Code by Hany El Imam.
+GPL v3, see [LICENSE](LICENSE), with the additional terms of
+[LICENSE-ADDITIONAL-TERMS.md](LICENSE-ADDITIONAL-TERMS.md) (GPL v3 section
+7): keep the attribution, mark modified versions as such, use another name
+and icon, indemnification. © 2026 murus.it. Code by Hany El Imam.
+
+The app icon and the Shack 6100 logo are © murus.it, all rights reserved,
+and not covered by the GPL: a modified version must use its own.
 
 Code and data by others keep their own licenses: see
 [THIRD_PARTY.md](THIRD_PARTY.md).

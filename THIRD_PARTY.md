@@ -1,6 +1,8 @@
 # Third-party code and data
 
-Shack 6100 is © 2026 murus.it (code by Hany El Imam), GPL v3 (see [LICENSE](LICENSE)). The
+Shack 6100 is © 2026 murus.it (code by Hany El Imam), GPL v3 (see [LICENSE](LICENSE))
+with the additional terms of [LICENSE-ADDITIONAL-TERMS.md](LICENSE-ADDITIONAL-TERMS.md);
+its app icon and logo are all rights reserved, not GPL. The
 code and data below come from others, or from the 1KO125 firmware, and keep
 their own licenses. Each library folder has a README with its origin, the
 commit it was taken from and what was changed.
