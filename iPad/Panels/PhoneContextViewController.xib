@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch.iPad" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="ipad11_0rounded" orientation="landscape" layout="fullscreen" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25408"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PhoneContextViewController" customModule="Shack6100" customModuleProvider="target">
+            <connections>
+                <outlet property="activityView" destination="Cv1-01-1316" id="Oc1-01-1326"/>
+                <outlet property="bandConditionsView" destination="Cv1-01-1317" id="Oc1-01-1327"/>
+                <outlet property="dxAgeButton" destination="Bt1-01-1311" id="Oc1-01-1328"/>
+                <outlet property="dxClusterSwitch" destination="Sw1-01-1303" id="Oc1-01-1329"/>
+                <outlet property="dxNodeButton" destination="Bt1-01-1310" id="Oc1-01-1330"/>
+                <outlet property="dxPanel" destination="St1-01-1315" id="Oc1-01-1331"/>
+                <outlet property="dxRBNCWSwitch" destination="Sw1-01-1305" id="Oc1-01-1332"/>
+                <outlet property="dxRBNDigitalSwitch" destination="Sw1-01-1307" id="Oc1-01-1333"/>
+                <outlet property="dxShowSwitch" destination="Sw1-01-1301" id="Oc1-01-1334"/>
+                <outlet property="dxStatusLabel" destination="Lb1-01-1314" id="Oc1-01-1335"/>
+                <outlet property="ionosphereView" destination="Cv1-01-1319" id="Oc1-01-1336"/>
+                <outlet property="mufView" destination="Cv1-01-1318" id="Oc1-01-1337"/>
+                <outlet property="oscilloscopeView" destination="Cv1-01-1322" id="Oc1-01-1338"/>
+                <outlet property="spaceWeatherView" destination="Cv1-01-1320" id="Oc1-01-1339"/>
+                <outlet property="spectrumView" destination="Cv1-01-1323" id="Oc1-01-1340"/>
+                <outlet property="tabsControl" destination="Sg1-01-1300" id="Oc1-01-1341"/>
+                <outlet property="view" destination="Mv1-01-1324" id="Oc1-01-1342"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Mv1-01-1324">
+            <rect key="frame" x="0.0" y="0.0" width="1194" height="834"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" customClass="FrameView" customModule="Shack6100" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="Cv1-01-1321">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Sg1-01-1300">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                    <segments>
+                        <segment title="DX Cluster"/>
+                        <segment title="Activity"/>
+                        <segment title="Bands"/>
+                        <segment title="MUF"/>
+                        <segment title="Ionosphere"/>
+                        <segment title="Space Wx"/>
+                    </segments>
+                    <connections>
+                        <action selector="tabChosen:" destination="-1" eventType="valueChanged" id="Ac1-01-1379"/>
+                    </connections>
+                </segmentedControl>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1315">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1309">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                            <subviews>
+                                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Sw1-01-1301">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <connections>
+                                        <action selector="dxShowChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-1380"/>
+                                    </connections>
+                                </switch>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Spots" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1302">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Sw1-01-1303">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <connections>
+                                        <action selector="dxSourceChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-1381"/>
+                                    </connections>
+                                </switch>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Cluster" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1304">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Sw1-01-1305">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <connections>
+                                        <action selector="dxSourceChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-1382"/>
+                                    </connections>
+                                </switch>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="RBN CW" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1306">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Sw1-01-1307">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <connections>
+                                        <action selector="dxSourceChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-1383"/>
+                                    </connections>
+                                </switch>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="RBN FT8" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1308">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="20" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1313">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                            <subviews>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-1310">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <state key="normal" title="Node"/>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-1311">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <state key="normal" title="Last 15 min"/>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-1312">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <state key="normal" title="Clear"/>
+                                    <connections>
+                                        <action selector="dxClear:" destination="-1" eventType="touchUpInside" id="Ac1-01-1384"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                        </stackView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="4" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1314">
+                            <rect key="frame" x="0.0" y="0.0" width="560" height="34"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="560" id="Wc1-01-1385"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                </stackView>
+                <view contentMode="scaleToFill" customClass="BandActivityView" customModule="Shack6100" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="Cv1-01-1316">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <view contentMode="scaleToFill" customClass="BandConditionsView" customModule="Shack6100" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="Cv1-01-1317">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <view contentMode="scaleToFill" customClass="MUFMapView" customModule="Shack6100" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="Cv1-01-1318">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <view contentMode="scaleToFill" customClass="IonosphereMapView" customModule="Shack6100" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="Cv1-01-1319">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <view contentMode="scaleToFill" customClass="SpaceWeatherView" customModule="Shack6100" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="Cv1-01-1320">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <view contentMode="scaleToFill" customClass="AFOscilloscopeView" customModule="Shack6100" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="Cv1-01-1322">
+                    <rect key="frame" x="0.0" y="0.0" width="360" height="34"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="360" id="Wc1-01-1386"/>
+                    </constraints>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <view contentMode="scaleToFill" customClass="AFSpectrumView" customModule="Shack6100" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="Cv1-01-1323">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="Sa1-01-1325"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="top" secondItem="Mv1-01-1324" secondAttribute="top" constant="8" id="Rc1-01-1343"/>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="leading" secondItem="Sa1-01-1325" secondAttribute="leading" constant="16" id="Rc1-01-1344"/>
+                <constraint firstItem="Mv1-01-1324" firstAttribute="bottom" secondItem="Cv1-01-1321" secondAttribute="bottom" constant="8" id="Rc1-01-1345"/>
+                <constraint firstItem="Sg1-01-1300" firstAttribute="top" secondItem="Cv1-01-1321" secondAttribute="top" constant="8" id="Rc1-01-1346"/>
+                <constraint firstItem="Sg1-01-1300" firstAttribute="leading" secondItem="Cv1-01-1321" secondAttribute="leading" constant="8" id="Rc1-01-1347"/>
+                <constraint firstItem="St1-01-1315" firstAttribute="top" secondItem="Sg1-01-1300" secondAttribute="bottom" constant="6" id="Rc1-01-1348"/>
+                <constraint firstItem="St1-01-1315" firstAttribute="leading" secondItem="Cv1-01-1321" secondAttribute="leading" constant="8" id="Rc1-01-1349"/>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="St1-01-1315" secondAttribute="bottom" constant="6" id="Rc1-01-1350"/>
+                <constraint firstItem="Cv1-01-1316" firstAttribute="top" secondItem="Sg1-01-1300" secondAttribute="bottom" constant="6" id="Rc1-01-1351"/>
+                <constraint firstItem="Cv1-01-1316" firstAttribute="leading" secondItem="Cv1-01-1321" secondAttribute="leading" constant="8" id="Rc1-01-1352"/>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="trailing" secondItem="Cv1-01-1316" secondAttribute="trailing" constant="8" id="Rc1-01-1353"/>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="bottom" secondItem="Cv1-01-1316" secondAttribute="bottom" constant="6" id="Rc1-01-1354"/>
+                <constraint firstItem="Cv1-01-1317" firstAttribute="top" secondItem="Sg1-01-1300" secondAttribute="bottom" constant="6" id="Rc1-01-1355"/>
+                <constraint firstItem="Cv1-01-1317" firstAttribute="leading" secondItem="Cv1-01-1321" secondAttribute="leading" constant="8" id="Rc1-01-1356"/>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="trailing" secondItem="Cv1-01-1317" secondAttribute="trailing" constant="8" id="Rc1-01-1357"/>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="bottom" secondItem="Cv1-01-1317" secondAttribute="bottom" constant="6" id="Rc1-01-1358"/>
+                <constraint firstItem="Cv1-01-1318" firstAttribute="top" secondItem="Sg1-01-1300" secondAttribute="bottom" constant="6" id="Rc1-01-1359"/>
+                <constraint firstItem="Cv1-01-1318" firstAttribute="leading" secondItem="Cv1-01-1321" secondAttribute="leading" constant="8" id="Rc1-01-1360"/>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="trailing" secondItem="Cv1-01-1318" secondAttribute="trailing" constant="8" id="Rc1-01-1361"/>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="bottom" secondItem="Cv1-01-1318" secondAttribute="bottom" constant="6" id="Rc1-01-1362"/>
+                <constraint firstItem="Cv1-01-1319" firstAttribute="top" secondItem="Sg1-01-1300" secondAttribute="bottom" constant="6" id="Rc1-01-1363"/>
+                <constraint firstItem="Cv1-01-1319" firstAttribute="leading" secondItem="Cv1-01-1321" secondAttribute="leading" constant="8" id="Rc1-01-1364"/>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="trailing" secondItem="Cv1-01-1319" secondAttribute="trailing" constant="8" id="Rc1-01-1365"/>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="bottom" secondItem="Cv1-01-1319" secondAttribute="bottom" constant="6" id="Rc1-01-1366"/>
+                <constraint firstItem="Cv1-01-1320" firstAttribute="top" secondItem="Sg1-01-1300" secondAttribute="bottom" constant="6" id="Rc1-01-1367"/>
+                <constraint firstItem="Cv1-01-1320" firstAttribute="leading" secondItem="Cv1-01-1321" secondAttribute="leading" constant="8" id="Rc1-01-1368"/>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="trailing" secondItem="Cv1-01-1320" secondAttribute="trailing" constant="8" id="Rc1-01-1369"/>
+                <constraint firstItem="Cv1-01-1321" firstAttribute="bottom" secondItem="Cv1-01-1320" secondAttribute="bottom" constant="6" id="Rc1-01-1370"/>
+                <constraint firstItem="Cv1-01-1322" firstAttribute="leading" secondItem="Cv1-01-1321" secondAttribute="trailing" constant="12" id="Rc1-01-1371"/>
+                <constraint firstItem="Cv1-01-1322" firstAttribute="top" secondItem="Mv1-01-1324" secondAttribute="top" constant="8" id="Rc1-01-1372"/>
+                <constraint firstItem="Sa1-01-1325" firstAttribute="trailing" secondItem="Cv1-01-1322" secondAttribute="trailing" constant="16" id="Rc1-01-1373"/>
+                <constraint firstItem="Cv1-01-1323" firstAttribute="leading" secondItem="Cv1-01-1322" secondAttribute="leading" id="Rc1-01-1374"/>
+                <constraint firstItem="Cv1-01-1323" firstAttribute="trailing" secondItem="Cv1-01-1322" secondAttribute="trailing" id="Rc1-01-1375"/>
+                <constraint firstItem="Cv1-01-1323" firstAttribute="top" secondItem="Cv1-01-1322" secondAttribute="bottom" constant="6" id="Rc1-01-1376"/>
+                <constraint firstItem="Mv1-01-1324" firstAttribute="bottom" secondItem="Cv1-01-1323" secondAttribute="bottom" constant="8" id="Rc1-01-1377"/>
+                <constraint firstItem="Cv1-01-1322" firstAttribute="height" secondItem="Cv1-01-1323" secondAttribute="height" id="Rc1-01-1378"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="labelColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.92156862745098034" green="0.92156862745098034" blue="0.96078431372549022" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

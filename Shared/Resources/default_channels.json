@@ -1,0 +1,193 @@
+{
+	"version":	1,
+	"channels":	[{
+			"name":	"SHANNON VOLMET",
+			"frequency":	3413000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"SHANNON VOLMET",
+			"frequency":	5505000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"SHANNON VOLMET",
+			"frequency":	8957000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"SHANNON VOLMET",
+			"frequency":	13264000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"RU VOLMET",
+			"frequency":	8939000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"RAF VOLMET",
+			"frequency":	5450000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"RAF VOLMET",
+			"frequency":	11253000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"BELGIUM VOLMET",
+			"frequency":	2761000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"IQX TRIESTE",
+			"frequency":	2624000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"ICB GENOVA",
+			"frequency":	2642000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"IDC CAGLIARI",
+			"frequency":	2680000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"IPC CROTONE",
+			"frequency":	2663000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"IQH NAPOLI",
+			"frequency":	2632000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"RTTY DWD DDK2",
+			"frequency":	4582200,
+			"mode":	"USB-D",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"RTTY DWD DDH7",
+			"frequency":	7645200,
+			"mode":	"USB-D",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"RTTY DWD DDK9",
+			"frequency":	10100000,
+			"mode":	"USB-D",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"RTTY DWD DDH9",
+			"frequency":	11038200,
+			"mode":	"USB-D",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"RTTY DWD DDH8",
+			"frequency":	14466500,
+			"mode":	"USB-D",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"HFGCS EAM",
+			"frequency":	15016000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"HFGCS EAM",
+			"frequency":	11175000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"HFGCS EAM",
+			"frequency":	8992000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"SHANWICK NAT A",
+			"frequency":	8906000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"SHANWICK NAT A",
+			"frequency":	5598000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"SHANWICK NAT B",
+			"frequency":	8864000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"SHANWICK NAT B",
+			"frequency":	5616000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"SHANWICK NAT C",
+			"frequency":	8879000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}, {
+			"name":	"SHANWICK NAT C",
+			"frequency":	5649000,
+			"mode":	"USB",
+			"agc":	"FAST",
+			"pre":	false,
+			"att":	false
+		}]
+}

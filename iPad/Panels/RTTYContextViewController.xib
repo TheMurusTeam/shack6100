@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.iPad.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="ipad11_0rounded" orientation="landscape" layout="fullscreen" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="RTTYContextViewController" customModule="Shack6100" customModuleProvider="target">
+            <connections>
+                <outlet property="baudButton" destination="Bt1-01-1602" id="Oc1-01-1614"/>
+                <outlet property="clearButton" destination="Bt1-01-1607" id="Oc1-01-1615"/>
+                <outlet property="polarityButton" destination="Bt1-01-1605" id="Oc1-01-1616"/>
+                <outlet property="presetButton" destination="Bt1-01-1601" id="Oc1-01-1617"/>
+                <outlet property="rxTextView" destination="Tv1-01-1611" id="Oc1-01-1618"/>
+                <outlet property="shiftButton" destination="Bt1-01-1603" id="Oc1-01-1619"/>
+                <outlet property="tuningView" destination="Cv1-01-1600" id="Oc1-01-1620"/>
+                <outlet property="txTextView" destination="Tv1-01-1610" id="Oc1-01-1621"/>
+                <outlet property="usosButton" destination="Bt1-01-1606" id="Oc1-01-1622"/>
+                <outlet property="view" destination="Mv1-01-1612" id="Oc1-01-1623"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Mv1-01-1612">
+            <rect key="frame" x="0.0" y="0.0" width="1210" height="834"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1609">
+                    <rect key="frame" x="16" y="8" width="380" height="289"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Cv1-01-1600" customClass="RTTYTuningView" customModule="Shack6100" customModuleProvider="target">
+                            <rect key="frame" x="0.0" y="0.0" width="380" height="200"/>
+                            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                            <constraints>
+                                <constraint firstAttribute="height" constant="200" priority="750" id="Hc1-01-1635"/>
+                                <constraint firstAttribute="width" constant="380" id="Wc1-01-1634"/>
+                            </constraints>
+                        </view>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1604">
+                            <rect key="frame" x="0.0" y="210" width="312.5" height="34.5"/>
+                            <subviews>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-1601">
+                                    <rect key="frame" x="0.0" y="0.0" width="93.5" height="34.5"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-1601"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <state key="normal" title="HAM"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="HAM">
+                                        <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
+                                        <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
+                                    </buttonConfiguration>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-1602">
+                                    <rect key="frame" x="109.5" y="0.0" width="93.5" height="34.5"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-1602"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <state key="normal" title="45.45 bd"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="45.45 bd">
+                                        <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
+                                        <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
+                                    </buttonConfiguration>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-1603">
+                                    <rect key="frame" x="219" y="0.0" width="93.5" height="34.5"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-1603"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <state key="normal" title="170 Hz"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="170 Hz">
+                                        <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
+                                        <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
+                                    </buttonConfiguration>
+                                </button>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1608">
+                            <rect key="frame" x="0.0" y="254.5" width="321.5" height="34.5"/>
+                            <subviews>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-1605">
+                                    <rect key="frame" x="0.0" y="0.0" width="96.5" height="34.5"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-1605"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <state key="normal" title="Normal"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="Normal">
+                                        <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
+                                        <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
+                                    </buttonConfiguration>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-1606">
+                                    <rect key="frame" x="112.5" y="0.0" width="96.5" height="34.5"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-1606"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <state key="normal" title="USOS On"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="USOS On">
+                                        <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
+                                        <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
+                                    </buttonConfiguration>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-1607">
+                                    <rect key="frame" x="225" y="0.0" width="96.5" height="34.5"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-1607"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <state key="normal" title="Clear RX"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="Clear">
+                                        <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
+                                        <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
+                                    </buttonConfiguration>
+                                    <connections>
+                                        <action selector="clearReceived:" destination="-1" eventType="touchUpInside" id="Ac1-01-1636"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                </stackView>
+                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="Tv1-01-1610">
+                    <rect key="frame" x="412" y="8" width="782" height="96"/>
+                    <color key="backgroundColor" white="0.080000000000000002" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="96" id="Hc1-01-1637"/>
+                    </constraints>
+                    <color key="textColor" systemColor="labelColor"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <textInputTraits key="textInputTraits" autocapitalizationType="allCharacters" autocorrectionType="no" spellCheckingType="no"/>
+                </textView>
+                <textView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" textAlignment="natural" translatesAutoresizingMaskIntoConstraints="NO" id="Tv1-01-1611">
+                    <rect key="frame" x="412" y="112" width="782" height="714"/>
+                    <color key="backgroundColor" white="0.080000000000000002" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <color key="textColor" systemColor="labelColor"/>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <textInputTraits key="textInputTraits" autocapitalizationType="allCharacters" autocorrectionType="no" spellCheckingType="no"/>
+                </textView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="Sa1-01-1613"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="St1-01-1609" firstAttribute="top" secondItem="Mv1-01-1612" secondAttribute="top" constant="8" id="Rc1-01-1624"/>
+                <constraint firstItem="St1-01-1609" firstAttribute="leading" secondItem="Sa1-01-1613" secondAttribute="leading" constant="16" id="Rc1-01-1625"/>
+                <constraint firstAttribute="bottom" relation="greaterThanOrEqual" secondItem="St1-01-1609" secondAttribute="bottom" constant="8" id="Rc1-01-1626"/>
+                <constraint firstItem="Tv1-01-1610" firstAttribute="top" secondItem="Mv1-01-1612" secondAttribute="top" constant="8" id="Rc1-01-1627"/>
+                <constraint firstItem="Tv1-01-1610" firstAttribute="leading" secondItem="St1-01-1609" secondAttribute="trailing" constant="16" id="Rc1-01-1628"/>
+                <constraint firstItem="Sa1-01-1613" firstAttribute="trailing" secondItem="Tv1-01-1610" secondAttribute="trailing" constant="16" id="Rc1-01-1629"/>
+                <constraint firstItem="Tv1-01-1611" firstAttribute="top" secondItem="Tv1-01-1610" secondAttribute="bottom" constant="8" id="Rc1-01-1630"/>
+                <constraint firstItem="Tv1-01-1611" firstAttribute="leading" secondItem="Tv1-01-1610" secondAttribute="leading" id="Rc1-01-1631"/>
+                <constraint firstItem="Tv1-01-1611" firstAttribute="trailing" secondItem="Tv1-01-1610" secondAttribute="trailing" id="Rc1-01-1632"/>
+                <constraint firstAttribute="bottom" secondItem="Tv1-01-1611" secondAttribute="bottom" constant="8" id="Rc1-01-1633"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

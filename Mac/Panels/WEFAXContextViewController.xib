@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="25408" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25408"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="WEFAXContextViewController" customModule="X6100" customModuleProvider="target">
+            <connections>
+                <outlet property="alignLabel" destination="wFx-al-001" id="wFx-al-ou1"/>
+                <outlet property="alignStepper" destination="wFx-as-001" id="wFx-as-ou1"/>
+                <outlet property="autoButton" destination="wFx-au-001" id="wFx-au-ou1"/>
+                <outlet property="autoSlantCheckbox" destination="wFx-sl-001" id="wFx-sl-ou1"/>
+                <outlet property="clearButton" destination="wFx-cl-001" id="wFx-cl-ou1"/>
+                <outlet property="denoisePopup" destination="wFx-dn-001" id="wFx-dn-ou1"/>
+                <outlet property="faxFrame" destination="wFx-fx-001" id="wFx-fx-ou1"/>
+                <outlet property="manualButton" destination="wFx-mn-001" id="wFx-mn-ou1"/>
+                <outlet property="scheduleButton" destination="wFx-sc-001" id="wFx-sc-ou1"/>
+                <outlet property="stationPopup" destination="wFx-st-001" id="wFx-st-ou1"/>
+                <outlet property="tiltLabel" destination="wFx-tl-001" id="wFx-tl-ou1"/>
+                <outlet property="tiltStepper" destination="wFx-ts-001" id="wFx-ts-ou1"/>
+                <outlet property="view" destination="wFx-vw-001" id="wFx-vw-ou1"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView id="wFx-vw-001" userLabel="WEFAX">
+            <rect key="frame" x="0.0" y="0.0" width="1004" height="406"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <subviews>
+                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wFx-st-001" userLabel="Station Popup">
+                    <rect key="frame" x="-3" y="6" width="196" height="25"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <popUpButtonCell key="cell" type="push" title="DDK3  7880.0 kHz  Hamburg" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="wFx-st-004" id="wFx-st-002">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="message"/>
+                        <menu key="menu" id="wFx-st-003">
+                            <items>
+                                <menuItem title="DDK3  7880.0 kHz  Hamburg" state="on" id="wFx-st-004"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <action selector="stationChanged:" target="-2" id="wFx-st-005"/>
+                    </connections>
+                </popUpButton>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wFx-sc-001" userLabel="Schedule Button">
+                    <rect key="frame" x="194" y="6" width="88" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <buttonCell key="cell" type="push" title="Schedule…" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wFx-sc-002">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="showSchedule:" target="-2" id="wFx-sc-003"/>
+                    </connections>
+                </button>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wFx-au-001" userLabel="Auto RX Button">
+                    <rect key="frame" x="282" y="6" width="118" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <buttonCell key="cell" type="push" title="Start Auto RX" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wFx-au-002">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="autoRX:" target="-2" id="wFx-au-003"/>
+                    </connections>
+                </button>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wFx-mn-001" userLabel="Manual RX Button">
+                    <rect key="frame" x="402" y="6" width="130" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <buttonCell key="cell" type="push" title="Start Manual RX" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wFx-mn-002">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="manualRX:" target="-2" id="wFx-mn-003"/>
+                    </connections>
+                </button>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wFx-cl-001" userLabel="Clear Button">
+                    <rect key="frame" x="534" y="6" width="60" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <buttonCell key="cell" type="push" title="Clear" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="wFx-cl-002">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="clearFax:" target="-2" id="wFx-cl-003"/>
+                    </connections>
+                </button>
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wFx-al-001" userLabel="Align Label">
+                    <rect key="frame" x="598" y="11" width="62" height="16"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <textFieldCell key="cell" lineBreakMode="clipping" alignment="right" title="Align +0" id="wFx-al-002">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <stepper horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wFx-as-001" userLabel="Align Stepper">
+                    <rect key="frame" x="660" y="5" width="19" height="28"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <stepperCell key="cell" continuous="YES" alignment="left" increment="8" minValue="-1300" maxValue="1300" id="wFx-as-002"/>
+                    <connections>
+                        <action selector="alignChanged:" target="-2" id="wFx-as-003"/>
+                    </connections>
+                </stepper>
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wFx-tl-001" userLabel="Tilt Label">
+                    <rect key="frame" x="683" y="11" width="56" height="16"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <textFieldCell key="cell" lineBreakMode="clipping" alignment="right" title="Tilt +0" id="wFx-tl-002">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <stepper horizontalHuggingPriority="750" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wFx-ts-001" userLabel="Tilt Stepper">
+                    <rect key="frame" x="741" y="5" width="19" height="28"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <stepperCell key="cell" continuous="YES" alignment="left" increment="10" minValue="-400" maxValue="400" id="wFx-ts-002"/>
+                    <connections>
+                        <action selector="tiltChanged:" target="-2" id="wFx-ts-003"/>
+                    </connections>
+                </stepper>
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wFx-sl-001" userLabel="Auto Slant Checkbox">
+                    <rect key="frame" x="766" y="10" width="94" height="18"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <buttonCell key="cell" type="check" title="Auto Slant" bezelStyle="regularSquare" imagePosition="left" state="on" inset="2" id="wFx-sl-002">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="autoSlantChanged:" target="-2" id="wFx-sl-003"/>
+                    </connections>
+                </button>
+                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wFx-dn-001" userLabel="Denoise Popup">
+                    <rect key="frame" x="860" y="6" width="147" height="25"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <popUpButtonCell key="cell" type="push" title="Denoise: Classic" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="wFx-dn-004" id="wFx-dn-002">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="message"/>
+                        <menu key="menu" id="wFx-dn-003">
+                            <items>
+                                <menuItem title="Denoise: Classic" state="on" id="wFx-dn-004"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <action selector="denoiseChanged:" target="-2" id="wFx-dn-005"/>
+                    </connections>
+                </popUpButton>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="wFx-fx-001" userLabel="Fax Frame" customClass="FrameView" customModule="X6100" customModuleProvider="target">
+                    <rect key="frame" x="0.0" y="40" width="1004" height="366"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                            <real key="value" value="18"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </customView>
+            </subviews>
+            <point key="canvasLocation" x="140" y="154"/>
+        </customView>
+    </objects>
+</document>

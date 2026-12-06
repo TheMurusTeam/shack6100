@@ -1,0 +1,10 @@
+.DS_Store
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+__pycache__/
+
+# Personal files, never committed (e.g. a DSC ships list with YaDDNet data)
+Local/

@@ -1,0 +1,514 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		6E1000000000000000000001 /* X6100Kit in Frameworks */ = {isa = PBXBuildFile; productRef = 6E1000000000000000000010 /* X6100Kit */; };
+		6E1000000000000000000030 /* ShackCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6E1000000000000000000031 /* ShackCore */; };
+		6E1000000000000000000032 /* WDSPDenoiser in Frameworks */ = {isa = PBXBuildFile; productRef = 6E1000000000000000000033 /* WDSPDenoiser */; };
+		6E1000000000000000000049 /* X6100Kit in Frameworks */ = {isa = PBXBuildFile; productRef = 6E100000000000000000004A /* X6100Kit */; };
+		6E100000000000000000004B /* ShackCore in Frameworks */ = {isa = PBXBuildFile; productRef = 6E100000000000000000004C /* ShackCore */; };
+		6E1000000000000000000050 /* RNNoiseDenoiser in Frameworks */ = {isa = PBXBuildFile; productRef = 6E1000000000000000000051 /* RNNoiseDenoiser */; };
+		6E1000000000000000000052 /* WDSPDenoiser in Frameworks */ = {isa = PBXBuildFile; productRef = 6E1000000000000000000053 /* WDSPDenoiser */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		6E1000000000000000000002 /* Shack 6100.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Shack 6100.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E1000000000000000000011 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		6E1000000000000000000040 /* Shack 6100.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Shack 6100.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		6E100000000000000000004E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		6E1000000000000000000003 /* Mac */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Mac;
+			sourceTree = "<group>";
+		};
+		6E1000000000000000000013 /* Shared */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		6E1000000000000000000041 /* iPad */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = iPad;
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		6E1000000000000000000004 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E1000000000000000000001 /* X6100Kit in Frameworks */,
+				6E1000000000000000000030 /* ShackCore in Frameworks */,
+				6E1000000000000000000032 /* WDSPDenoiser in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E1000000000000000000042 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E1000000000000000000049 /* X6100Kit in Frameworks */,
+				6E100000000000000000004B /* ShackCore in Frameworks */,
+				6E1000000000000000000050 /* RNNoiseDenoiser in Frameworks */,
+				6E1000000000000000000052 /* WDSPDenoiser in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		6E1000000000000000000005 = {
+			isa = PBXGroup;
+			children = (
+				6E1000000000000000000003 /* Mac */,
+				6E1000000000000000000041 /* iPad */,
+				6E1000000000000000000013 /* Shared */,
+				6E1000000000000000000012 /* Config/Mac */,
+				6E100000000000000000004D /* Config/iPad */,
+				6E1000000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		6E1000000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6E1000000000000000000002 /* Shack 6100.app */,
+				6E1000000000000000000040 /* Shack 6100.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		6E1000000000000000000012 /* Config/Mac */ = {
+			isa = PBXGroup;
+			children = (
+				6E1000000000000000000011 /* Info.plist */,
+			);
+			path = Config/Mac;
+			sourceTree = "<group>";
+		};
+		6E100000000000000000004D /* Config/iPad */ = {
+			isa = PBXGroup;
+			children = (
+				6E100000000000000000004E /* Info.plist */,
+			);
+			path = Config/iPad;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		6E1000000000000000000007 /* Shack6100Mac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E1000000000000000000020 /* Build configuration list for PBXNativeTarget "Shack6100Mac" */;
+			buildPhases = (
+				6E1000000000000000000008 /* Sources */,
+				6E1000000000000000000004 /* Frameworks */,
+				6E1000000000000000000009 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6E1000000000000000000003 /* Mac */,
+				6E1000000000000000000013 /* Shared */,
+			);
+			name = Shack6100Mac;
+			packageProductDependencies = (
+				6E1000000000000000000010 /* X6100Kit */,
+				6E1000000000000000000031 /* ShackCore */,
+				6E1000000000000000000033 /* WDSPDenoiser */,
+			);
+			productName = Shack6100Mac;
+			productReference = 6E1000000000000000000002 /* Shack 6100.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6E1000000000000000000045 /* Shack6100iPad */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6E1000000000000000000046 /* Build configuration list for PBXNativeTarget "Shack6100iPad" */;
+			buildPhases = (
+				6E1000000000000000000043 /* Sources */,
+				6E1000000000000000000042 /* Frameworks */,
+				6E1000000000000000000044 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				6E1000000000000000000013 /* Shared */,
+				6E1000000000000000000041 /* iPad */,
+			);
+			name = Shack6100iPad;
+			packageProductDependencies = (
+				6E100000000000000000004A /* X6100Kit */,
+				6E100000000000000000004C /* ShackCore */,
+				6E1000000000000000000051 /* RNNoiseDenoiser */,
+				6E1000000000000000000053 /* WDSPDenoiser */,
+			);
+			productName = Shack6100iPad;
+			productReference = 6E1000000000000000000040 /* Shack 6100.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		6E100000000000000000000A /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					6E1000000000000000000007 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					6E1000000000000000000045 = {
+						CreatedOnToolsVersion = 26.0;
+					};
+				};
+			};
+			buildConfigurationList = 6E100000000000000000000B /* Build configuration list for PBXProject "Shack6100" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 6E1000000000000000000005;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6E100000000000000000000C /* XCLocalSwiftPackageReference "X6100Kit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 6E1000000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				6E1000000000000000000007 /* Shack6100Mac */,
+				6E1000000000000000000045 /* Shack6100iPad */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		6E1000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E1000000000000000000044 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		6E1000000000000000000008 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6E1000000000000000000043 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		6E1000000000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		6E1000000000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		6E1000000000000000000023 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				AUTOMATION_APPLE_EVENTS = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/Mac/Shack6100.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = RNLG254GCK;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = YES;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Mac/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Shack 6100";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 murus.it. GPL v3.";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.6;
+				PRODUCT_BUNDLE_IDENTIFIER = it.murus.macshack6100;
+				PRODUCT_MODULE_NAME = X6100;
+				PRODUCT_NAME = "Shack 6100";
+				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
+				RUNTIME_EXCEPTION_ALLOW_JIT = NO;
+				RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY = NO;
+				RUNTIME_EXCEPTION_DEBUGGING_TOOL = NO;
+				RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION = NO;
+				RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		6E1000000000000000000024 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				AUTOMATION_APPLE_EVENTS = NO;
+				CODE_SIGN_ENTITLEMENTS = Config/Mac/Shack6100.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 6;
+				DEVELOPMENT_TEAM = RNLG254GCK;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_RESOURCE_ACCESS_AUDIO_INPUT = YES;
+				ENABLE_RESOURCE_ACCESS_CALENDARS = NO;
+				ENABLE_RESOURCE_ACCESS_CAMERA = NO;
+				ENABLE_RESOURCE_ACCESS_CONTACTS = NO;
+				ENABLE_RESOURCE_ACCESS_LOCATION = NO;
+				ENABLE_RESOURCE_ACCESS_PHOTO_LIBRARY = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/Mac/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Shack 6100";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 murus.it. GPL v3.";
+				INFOPLIST_KEY_NSPrincipalClass = NSApplication;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MARKETING_VERSION = 0.6;
+				PRODUCT_BUNDLE_IDENTIFIER = it.murus.macshack6100;
+				PRODUCT_MODULE_NAME = X6100;
+				PRODUCT_NAME = "Shack 6100";
+				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
+				RUNTIME_EXCEPTION_ALLOW_JIT = NO;
+				RUNTIME_EXCEPTION_ALLOW_UNSIGNED_EXECUTABLE_MEMORY = NO;
+				RUNTIME_EXCEPTION_DEBUGGING_TOOL = NO;
+				RUNTIME_EXCEPTION_DISABLE_EXECUTABLE_PAGE_PROTECTION = NO;
+				RUNTIME_EXCEPTION_DISABLE_LIBRARY_VALIDATION = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		6E1000000000000000000047 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = RNLG254GCK;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/iPad/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Shack 6100";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 murus.it. GPL v3.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Shack 6100 connects to your Xiegu X6100 on the local network.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Shack 6100 sends your voice to the radio when you transmit.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = it.murus.shack6100;
+				PRODUCT_MODULE_NAME = Shack6100;
+				PRODUCT_NAME = "Shack 6100";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Debug;
+		};
+		6E1000000000000000000048 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = RNLG254GCK;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Config/iPad/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Shack 6100";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
+				INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "© 2026 murus.it. GPL v3.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Shack 6100 connects to your Xiegu X6100 on the local network.";
+				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Shack 6100 sends your voice to the radio when you transmit.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UIFileSharingEnabled = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UIRequiresFullScreen = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 0.2;
+				PRODUCT_BUNDLE_IDENTIFIER = it.murus.shack6100;
+				PRODUCT_MODULE_NAME = Shack6100;
+				PRODUCT_NAME = "Shack 6100";
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 2;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		6E100000000000000000000B /* Build configuration list for PBXProject "Shack6100" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E1000000000000000000021 /* Debug */,
+				6E1000000000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6E1000000000000000000020 /* Build configuration list for PBXNativeTarget "Shack6100Mac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E1000000000000000000023 /* Debug */,
+				6E1000000000000000000024 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		6E1000000000000000000046 /* Build configuration list for PBXNativeTarget "Shack6100iPad" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6E1000000000000000000047 /* Debug */,
+				6E1000000000000000000048 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		6E100000000000000000000C /* XCLocalSwiftPackageReference "X6100Kit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = X6100Kit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6E1000000000000000000010 /* X6100Kit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = X6100Kit;
+		};
+		6E1000000000000000000031 /* ShackCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ShackCore;
+		};
+		6E1000000000000000000033 /* WDSPDenoiser */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WDSPDenoiser;
+		};
+		6E100000000000000000004A /* X6100Kit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = X6100Kit;
+		};
+		6E100000000000000000004C /* ShackCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = ShackCore;
+		};
+		6E1000000000000000000051 /* RNNoiseDenoiser */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RNNoiseDenoiser;
+		};
+		6E1000000000000000000053 /* WDSPDenoiser */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WDSPDenoiser;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 6E100000000000000000000A /* Project object */;
+}

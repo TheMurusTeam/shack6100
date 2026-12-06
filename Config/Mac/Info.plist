@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Merged with the keys Xcode generates (GENERATE_INFOPLIST_FILE). -->
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Shack 6100 sends your voice from the microphone to the radio when you press TX.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Shack 6100 connects to your Xiegu X6100 on the local network to control it and show its spectrum.</string>
+</dict>
+</plist>

@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch.iPad" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="ipad11_0rounded" orientation="landscape" layout="fullscreen" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25408"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="MainViewController" customModule="Shack6100" customModuleProvider="target">
+            <connections>
+                <outlet property="appContainer" destination="Pl1-01-602" id="Oc1-01-609"/>
+                <outlet property="radioPanelContainer" destination="Pl1-01-600" id="Oc1-01-610"/>
+                <outlet property="scopeContainer" destination="Pl1-01-601" id="Oc1-01-611"/>
+                <outlet property="statusLabel" destination="Lb1-01-604" id="Oc1-01-612"/>
+                <outlet property="txBarContainer" destination="Pl1-01-603" id="Oc1-01-613"/>
+                <outlet property="view" destination="Mv1-01-607" id="Oc1-01-614"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Mv1-01-607">
+            <rect key="frame" x="0.0" y="0.0" width="1194" height="834"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Pl1-01-600">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="166"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="166" id="Hc1-01-628"/>
+                    </constraints>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Pl1-01-601">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Pl1-01-602">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="210"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="210" id="Hc1-01-629"/>
+                    </constraints>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="16" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-606">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Pl1-01-603">
+                            <rect key="frame" x="0.0" y="0.0" width="800" height="64"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="800" id="Wc1-01-630"/>
+                                <constraint firstAttribute="height" constant="64" id="Hc1-01-631"/>
+                            </constraints>
+                            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </view>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-604">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-605">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <state key="normal" title="Disconnect"/>
+                            <connections>
+                                <action selector="disconnect:" destination="-1" eventType="touchUpInside" id="Ac1-01-632"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="Sa1-01-608"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="Pl1-01-600" firstAttribute="top" secondItem="Sa1-01-608" secondAttribute="top" id="Rc1-01-615"/>
+                <constraint firstItem="Pl1-01-600" firstAttribute="leading" secondItem="Mv1-01-607" secondAttribute="leading" id="Rc1-01-616"/>
+                <constraint firstItem="Mv1-01-607" firstAttribute="trailing" secondItem="Pl1-01-600" secondAttribute="trailing" id="Rc1-01-617"/>
+                <constraint firstItem="Pl1-01-601" firstAttribute="top" secondItem="Pl1-01-600" secondAttribute="bottom" id="Rc1-01-618"/>
+                <constraint firstItem="Pl1-01-601" firstAttribute="leading" secondItem="Mv1-01-607" secondAttribute="leading" id="Rc1-01-619"/>
+                <constraint firstItem="Mv1-01-607" firstAttribute="trailing" secondItem="Pl1-01-601" secondAttribute="trailing" id="Rc1-01-620"/>
+                <constraint firstItem="Pl1-01-602" firstAttribute="top" secondItem="Pl1-01-601" secondAttribute="bottom" id="Rc1-01-621"/>
+                <constraint firstItem="Pl1-01-602" firstAttribute="leading" secondItem="Mv1-01-607" secondAttribute="leading" id="Rc1-01-622"/>
+                <constraint firstItem="Mv1-01-607" firstAttribute="trailing" secondItem="Pl1-01-602" secondAttribute="trailing" id="Rc1-01-623"/>
+                <constraint firstItem="St1-01-606" firstAttribute="top" secondItem="Pl1-01-602" secondAttribute="bottom" constant="4" id="Rc1-01-624"/>
+                <constraint firstItem="St1-01-606" firstAttribute="leading" secondItem="Sa1-01-608" secondAttribute="leading" constant="24" id="Rc1-01-625"/>
+                <constraint firstItem="Sa1-01-608" firstAttribute="trailing" secondItem="St1-01-606" secondAttribute="trailing" constant="24" id="Rc1-01-626"/>
+                <constraint firstItem="Sa1-01-608" firstAttribute="bottom" secondItem="St1-01-606" secondAttribute="bottom" constant="6" id="Rc1-01-627"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="labelColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.92156862745098034" green="0.92156862745098034" blue="0.96078431372549022" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

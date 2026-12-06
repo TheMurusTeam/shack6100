@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.iPad.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="ipad11_0rounded" orientation="landscape" layout="fullscreen" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="WEFAXContextViewController" customModule="Shack6100" customModuleProvider="target">
+            <connections>
+                <outlet property="alignLabel" destination="Lb1-01-2007" id="Oc1-01-2022"/>
+                <outlet property="alignStepper" destination="Sp1-01-2008" id="Oc1-01-2023"/>
+                <outlet property="autoSlantSwitch" destination="Sw1-01-2012" id="Oc1-01-2025"/>
+                <outlet property="denoiseButton" destination="Bt1-01-2014" id="Oc1-01-2027"/>
+                <outlet property="faxFrame" destination="Pl1-01-2019" id="Oc1-01-2028"/>
+                <outlet property="scheduleFrame" destination="Pl1-01-2018" id="Oc1-01-2030"/>
+                <outlet property="scopeGuide" destination="Pl1-01-2000" id="Oc1-01-2031"/>
+                <outlet property="tiltLabel" destination="Lb1-01-2009" id="Oc1-01-2033"/>
+                <outlet property="tiltStepper" destination="Sp1-01-2010" id="Oc1-01-2034"/>
+                <outlet property="view" destination="Mv1-01-2020" id="Oc1-01-2035"/>
+                <outlet property="zoomButton" destination="Bt1-01-2015" id="Oc1-01-2036"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Mv1-01-2020">
+            <rect key="frame" x="0.0" y="0.0" width="1210" height="834"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Pl1-01-2000">
+                    <rect key="frame" x="0.0" y="0.0" width="486" height="170"/>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="170" id="Hc1-01-2049"/>
+                    </constraints>
+                </view>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="top" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-2017">
+                    <rect key="frame" x="16" y="176" width="449" height="159.5"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-2011">
+                            <rect key="frame" x="0.0" y="85" width="374" height="32"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Align +0" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-2007">
+                                    <rect key="frame" x="0.0" y="7" width="84" height="18"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="84" id="Wc1-01-2053"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <stepper opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" maximumValue="100" translatesAutoresizingMaskIntoConstraints="NO" id="Sp1-01-2008">
+                                    <rect key="frame" x="94" y="0.0" width="94" height="32"/>
+                                    <connections>
+                                        <action selector="alignChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-2054"/>
+                                    </connections>
+                                </stepper>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tilt +0" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-2009">
+                                    <rect key="frame" x="198" y="7" width="72" height="18"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="72" id="Wc1-01-2055"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <stepper opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" maximumValue="100" translatesAutoresizingMaskIntoConstraints="NO" id="Sp1-01-2010">
+                                    <rect key="frame" x="280" y="0.0" width="94" height="32"/>
+                                    <connections>
+                                        <action selector="tiltChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-2056"/>
+                                    </connections>
+                                </stepper>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-2016">
+                            <rect key="frame" x="0.0" y="125" width="449" height="34.5"/>
+                            <subviews>
+                                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Sw1-01-2012">
+                                    <rect key="frame" x="0.0" y="3.5" width="63" height="28"/>
+                                    <connections>
+                                        <action selector="autoSlantChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-2057"/>
+                                    </connections>
+                                </switch>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Auto Slant" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-2013">
+                                    <rect key="frame" x="73" y="8.5" width="70.5" height="18"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2014">
+                                    <rect key="frame" x="155.5" y="0.0" width="149" height="34.5"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2014"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <state key="normal" title="Denoise: Classic"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="Denoise: Classic">
+                                        <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
+                                        <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
+                                    </buttonConfiguration>
+                                </button>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2015">
+                                    <rect key="frame" x="316.5" y="0.0" width="132.5" height="34.5"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2015"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                                    <state key="normal" title="Zoom: Normal"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="Zoom: Normal">
+                                        <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
+                                        <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
+                                    </buttonConfiguration>
+                                </button>
+                            </subviews>
+                        </stackView>
+                    </subviews>
+                </stackView>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Pl1-01-2018">
+                    <rect key="frame" x="16" y="343.5" width="470" height="482.5"/>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                    <constraints>
+                        <constraint firstAttribute="width" constant="470" id="Wc1-01-2058"/>
+                    </constraints>
+                </view>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Pl1-01-2019">
+                    <rect key="frame" x="498" y="8" width="696" height="818"/>
+                    <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="Sa1-01-2021"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="Pl1-01-2000" firstAttribute="top" secondItem="Mv1-01-2020" secondAttribute="top" id="Rc1-01-2037"/>
+                <constraint firstItem="Pl1-01-2000" firstAttribute="leading" secondItem="Mv1-01-2020" secondAttribute="leading" id="Rc1-01-2038"/>
+                <constraint firstItem="Pl1-01-2000" firstAttribute="trailing" secondItem="Pl1-01-2018" secondAttribute="trailing" id="Rc1-01-2039"/>
+                <constraint firstItem="St1-01-2017" firstAttribute="top" secondItem="Pl1-01-2000" secondAttribute="bottom" constant="6" id="Rc1-01-2040"/>
+                <constraint firstItem="St1-01-2017" firstAttribute="leading" secondItem="Sa1-01-2021" secondAttribute="leading" constant="16" id="Rc1-01-2041"/>
+                <constraint firstItem="Pl1-01-2018" firstAttribute="top" secondItem="St1-01-2017" secondAttribute="bottom" constant="8" id="Rc1-01-2042"/>
+                <constraint firstItem="Pl1-01-2018" firstAttribute="leading" secondItem="Sa1-01-2021" secondAttribute="leading" constant="16" id="Rc1-01-2043"/>
+                <constraint firstAttribute="bottom" secondItem="Pl1-01-2018" secondAttribute="bottom" constant="8" id="Rc1-01-2044"/>
+                <constraint firstItem="Pl1-01-2019" firstAttribute="leading" secondItem="Pl1-01-2018" secondAttribute="trailing" constant="12" id="Rc1-01-2045"/>
+                <constraint firstItem="Sa1-01-2021" firstAttribute="trailing" secondItem="Pl1-01-2019" secondAttribute="trailing" constant="16" id="Rc1-01-2046"/>
+                <constraint firstItem="Pl1-01-2019" firstAttribute="top" secondItem="Mv1-01-2020" secondAttribute="top" constant="8" id="Rc1-01-2047"/>
+                <constraint firstAttribute="bottom" secondItem="Pl1-01-2019" secondAttribute="bottom" constant="8" id="Rc1-01-2048"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

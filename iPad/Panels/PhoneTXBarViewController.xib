@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.iPad.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="ipad11_0rounded" orientation="landscape" layout="fullscreen" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PhoneTXBarViewController" customModule="Shack6100" customModuleProvider="target">
+            <connections>
+                <outlet property="micGainLabel" destination="Lb1-01-705" id="Oc1-01-709"/>
+                <outlet property="micGainSlider" destination="Sl1-01-704" id="Oc1-01-710"/>
+                <outlet property="micLevelBar" destination="Pv1-01-700" id="Oc1-01-711"/>
+                <outlet property="txButton" destination="Bt1-01-701" id="Oc1-01-712"/>
+                <outlet property="view" destination="Mv1-01-707" id="Oc1-01-713"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Mv1-01-707">
+            <rect key="frame" x="0.0" y="0.0" width="1210" height="834"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="14" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-706">
+                    <rect key="frame" x="0.0" y="389" width="476" height="56"/>
+                    <subviews>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-702">
+                            <rect key="frame" x="0.0" y="0.0" width="140" height="56"/>
+                            <subviews>
+                                <progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Pv1-01-700">
+                                    <rect key="frame" x="0.0" y="0.0" width="140" height="4"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="140" id="Wc1-01-716"/>
+                                    </constraints>
+                                </progressView>
+                                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-701">
+                                    <rect key="frame" x="0.0" y="8" width="140" height="48"/>
+                                    <constraints>
+                                        <constraint firstAttribute="height" constant="48" id="Hc1-01-718"/>
+                                        <constraint firstAttribute="width" constant="140" id="Wc1-01-717"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="20"/>
+                                    <state key="normal" title="TX"/>
+                                    <buttonConfiguration key="configuration" style="filled" title="TX">
+                                        <fontDescription key="titleFontDescription" type="system" pointSize="20"/>
+                                    </buttonConfiguration>
+                                    <connections>
+                                        <action selector="toggleTransmit:" destination="-1" eventType="touchUpInside" id="Ac1-01-719"/>
+                                    </connections>
+                                </button>
+                            </subviews>
+                        </stackView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mic gain" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-703">
+                            <rect key="frame" x="154" y="18" width="64" height="20.5"/>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="Sl1-01-704">
+                            <rect key="frame" x="232" y="11" width="120" height="34"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="120" id="Wc1-01-720"/>
+                            </constraints>
+                            <connections>
+                                <action selector="micGainChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-721"/>
+                            </connections>
+                        </slider>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="+0 dB" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-705">
+                            <rect key="frame" x="406" y="18" width="70" height="20.5"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="70" id="Wc1-01-722"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="Sa1-01-708"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="St1-01-706" firstAttribute="leading" secondItem="Mv1-01-707" secondAttribute="leading" id="Rc1-01-714"/>
+                <constraint firstItem="St1-01-706" firstAttribute="centerY" secondItem="Mv1-01-707" secondAttribute="centerY" id="Rc1-01-715"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

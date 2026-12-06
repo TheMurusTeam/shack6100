@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch.iPad" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="ipad11_0rounded" orientation="landscape" layout="fullscreen" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25408"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="FilterViewController" customModule="Shack6100" customModuleProvider="target">
+            <connections>
+                <outlet property="highRow" destination="St1-01-1010" id="Oc1-01-1033"/>
+                <outlet property="highSlider" destination="Sl1-01-1008" id="Oc1-01-1034"/>
+                <outlet property="highValue" destination="Lb1-01-1009" id="Oc1-01-1035"/>
+                <outlet property="lowRow" destination="St1-01-1006" id="Oc1-01-1036"/>
+                <outlet property="lowSlider" destination="Sl1-01-1004" id="Oc1-01-1037"/>
+                <outlet property="lowValue" destination="Lb1-01-1005" id="Oc1-01-1038"/>
+                <outlet property="notchAutoSwitch" destination="Sw1-01-1019" id="Oc1-01-1039"/>
+                <outlet property="notchCenterSlider" destination="Sl1-01-1026" id="Oc1-01-1040"/>
+                <outlet property="notchCenterValue" destination="Lb1-01-1027" id="Oc1-01-1041"/>
+                <outlet property="notchSwitch" destination="Sw1-01-1017" id="Oc1-01-1042"/>
+                <outlet property="notchWidthSlider" destination="Sl1-01-1022" id="Oc1-01-1043"/>
+                <outlet property="notchWidthValue" destination="Lb1-01-1023" id="Oc1-01-1044"/>
+                <outlet property="noteLabel" destination="Lb1-01-1029" id="Oc1-01-1045"/>
+                <outlet property="presetsStack" destination="St1-01-1002" id="Oc1-01-1046"/>
+                <outlet property="shapeView" destination="Cv1-01-1000" id="Oc1-01-1047"/>
+                <outlet property="summaryLabel" destination="Lb1-01-1001" id="Oc1-01-1048"/>
+                <outlet property="view" destination="Mv1-01-1031" id="Oc1-01-1049"/>
+                <outlet property="widthRow" destination="St1-01-1014" id="Oc1-01-1050"/>
+                <outlet property="widthSlider" destination="Sl1-01-1012" id="Oc1-01-1051"/>
+                <outlet property="widthValue" destination="Lb1-01-1013" id="Oc1-01-1052"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Mv1-01-1031">
+            <rect key="frame" x="0.0" y="0.0" width="1194" height="834"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="leading" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1030">
+                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                    <subviews>
+                        <view contentMode="scaleToFill" customClass="FilterShapeView" customModule="Shack6100" customModuleProvider="target" translatesAutoresizingMaskIntoConstraints="NO" id="Cv1-01-1000">
+                            <rect key="frame" x="0.0" y="0.0" width="640" height="260"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="640" id="Wc1-01-1057"/>
+                                <constraint firstAttribute="height" constant="260" id="Hc1-01-1058"/>
+                            </constraints>
+                            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        </view>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Filter" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1001">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="20"/>
+                            <color key="textColor" systemColor="labelColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1002">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1006">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Low" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1003">
+                                    <rect key="frame" x="0.0" y="0.0" width="70" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="70" id="Wc1-01-1059"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="Sl1-01-1004">
+                                    <rect key="frame" x="0.0" y="0.0" width="440" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="440" id="Wc1-01-1060"/>
+                                    </constraints>
+                                    <connections>
+                                        <action selector="lowChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-1061"/>
+                                    </connections>
+                                </slider>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 Hz" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1005">
+                                    <rect key="frame" x="0.0" y="0.0" width="90" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="90" id="Wc1-01-1062"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1010">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="High" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1007">
+                                    <rect key="frame" x="0.0" y="0.0" width="70" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="70" id="Wc1-01-1063"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="Sl1-01-1008">
+                                    <rect key="frame" x="0.0" y="0.0" width="440" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="440" id="Wc1-01-1064"/>
+                                    </constraints>
+                                    <connections>
+                                        <action selector="highChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-1065"/>
+                                    </connections>
+                                </slider>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 Hz" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1009">
+                                    <rect key="frame" x="0.0" y="0.0" width="90" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="90" id="Wc1-01-1066"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1014">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Width" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1011">
+                                    <rect key="frame" x="0.0" y="0.0" width="70" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="70" id="Wc1-01-1067"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="Sl1-01-1012">
+                                    <rect key="frame" x="0.0" y="0.0" width="440" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="440" id="Wc1-01-1068"/>
+                                    </constraints>
+                                    <connections>
+                                        <action selector="widthChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-1069"/>
+                                    </connections>
+                                </slider>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 Hz" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1013">
+                                    <rect key="frame" x="0.0" y="0.0" width="90" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="90" id="Wc1-01-1070"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="NOTCH" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1015">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="13"/>
+                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1020">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Notch" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1016">
+                                    <rect key="frame" x="0.0" y="0.0" width="70" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="70" id="Wc1-01-1071"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Sw1-01-1017">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <connections>
+                                        <action selector="notchSwitched:" destination="-1" eventType="valueChanged" id="Ac1-01-1072"/>
+                                    </connections>
+                                </switch>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Auto" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1018">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="Sw1-01-1019">
+                                    <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                                    <connections>
+                                        <action selector="notchAutoSwitched:" destination="-1" eventType="valueChanged" id="Ac1-01-1073"/>
+                                    </connections>
+                                </switch>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1024">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Width" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1021">
+                                    <rect key="frame" x="0.0" y="0.0" width="70" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="70" id="Wc1-01-1074"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="Sl1-01-1022">
+                                    <rect key="frame" x="0.0" y="0.0" width="440" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="440" id="Wc1-01-1075"/>
+                                    </constraints>
+                                    <connections>
+                                        <action selector="notchWidthChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-1076"/>
+                                    </connections>
+                                </slider>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 Hz" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1023">
+                                    <rect key="frame" x="0.0" y="0.0" width="90" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="90" id="Wc1-01-1077"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <stackView opaque="NO" contentMode="scaleToFill" axis="horizontal" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-1028">
+                            <rect key="frame" x="0.0" y="0.0" width="100" height="34"/>
+                            <subviews>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Centre" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1025">
+                                    <rect key="frame" x="0.0" y="0.0" width="70" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="70" id="Wc1-01-1078"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                                <slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="Sl1-01-1026">
+                                    <rect key="frame" x="0.0" y="0.0" width="440" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="440" id="Wc1-01-1079"/>
+                                    </constraints>
+                                    <connections>
+                                        <action selector="notchCenterChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-1080"/>
+                                    </connections>
+                                </slider>
+                                <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="0 Hz" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="1" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1027">
+                                    <rect key="frame" x="0.0" y="0.0" width="90" height="34"/>
+                                    <constraints>
+                                        <constraint firstAttribute="width" constant="90" id="Wc1-01-1081"/>
+                                    </constraints>
+                                    <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                    <color key="textColor" systemColor="labelColor"/>
+                                    <nil key="highlightedColor"/>
+                                </label>
+                            </subviews>
+                        </stackView>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="tailTruncation" numberOfLines="3" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Lb1-01-1029">
+                            <rect key="frame" x="0.0" y="0.0" width="640" height="34"/>
+                            <constraints>
+                                <constraint firstAttribute="width" constant="640" id="Wc1-01-1082"/>
+                            </constraints>
+                            <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                            <color key="textColor" systemColor="secondaryLabelColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                </stackView>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="Sa1-01-1032"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="St1-01-1030" firstAttribute="top" secondItem="Mv1-01-1031" secondAttribute="top" constant="20" id="Rc1-01-1053"/>
+                <constraint firstItem="St1-01-1030" firstAttribute="leading" secondItem="Mv1-01-1031" secondAttribute="leading" constant="20" id="Rc1-01-1054"/>
+                <constraint firstItem="Mv1-01-1031" firstAttribute="trailing" secondItem="St1-01-1030" secondAttribute="trailing" constant="20" priority="999" id="Rc1-01-1055"/>
+                <constraint firstItem="Mv1-01-1031" firstAttribute="bottom" secondItem="St1-01-1030" secondAttribute="bottom" constant="20" priority="999" id="Rc1-01-1056"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="labelColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.92156862745098034" green="0.92156862745098034" blue="0.96078431372549022" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>

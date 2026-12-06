@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- App Sandbox: the app reaches only what is listed here. -->
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<!-- The radio over the LAN (UDP), DX Cluster / RBN (telnet), PSK Reporter
+	     (MQTT), propagation and space weather data, web pages (HTTPS). All
+	     connections are made by the app: nothing listens. -->
+	<key>com.apple.security.network.client</key>
+	<true/>
+	<!-- The microphone, for transmitting voice. -->
+	<key>com.apple.security.device.audio-input</key>
+	<true/>
+	<!-- ~/Pictures/X6100: SSTV and WEFAX pictures, received and to send. -->
+	<key>com.apple.security.assets.pictures.read-write</key>
+	<true/>
+	<!-- Files the user picks in an open or save panel (CHANNELS import and
+	     export) or drags into the app. -->
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+</dict>
+</plist>

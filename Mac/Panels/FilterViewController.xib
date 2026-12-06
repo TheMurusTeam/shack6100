@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="25408" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25408"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="FilterViewController" customModule="X6100" customModuleProvider="target">
+            <connections>
+                <outlet property="notchAutoCheckbox" destination="fRt-au-001" id="fRt-cn-012"/>
+                <outlet property="notchWidthSlider" destination="fRt-sl-001" id="fRt-cn-013"/>
+                <outlet property="presetButton" destination="fRt-pb-001" id="fRt-cn-010"/>
+                <outlet property="shapeView" destination="fRt-sh-001" id="fRt-cn-002"/>
+                <outlet property="view" destination="fRt-vw-001" id="fRt-cn-001"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView id="fRt-vw-001" userLabel="Filter Frame" customClass="FrameView" customModule="X6100" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="150" height="96"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <subviews>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fRt-sh-001" userLabel="Filter Shape" customClass="FilterShapeView" customModule="X6100" customModuleProvider="target">
+                    <rect key="frame" x="8" y="3" width="134" height="70"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                </customView>
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fRt-au-001" userLabel="Notch AUTO">
+                    <rect key="frame" x="6" y="72" width="78" height="18"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="check" title="AUTO NOTCH" bezelStyle="regularSquare" imagePosition="left" controlSize="mini" inset="2" id="fRt-au-002">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="miniSystem"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="toggleNotchAuto:" target="-2" id="fRt-ac-008"/>
+                    </connections>
+                </button>
+                <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fRt-sl-001" userLabel="Notch Width">
+                    <rect key="frame" x="90" y="73" width="34" height="15"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <sliderCell key="cell" controlSize="mini" continuous="YES" state="on" alignment="left" minValue="10" maxValue="100" doubleValue="50" tickMarkPosition="above" sliderType="linear" id="fRt-sl-002"/>
+                    <connections>
+                        <action selector="notchWidthChanged:" target="-2" id="fRt-ac-009"/>
+                    </connections>
+                </slider>
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="fRt-pb-001" userLabel="Preset Button">
+                    <rect key="frame" x="129" y="70" width="20" height="20"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="gearshape" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyDown" inset="2" id="fRt-pb-002">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <color key="contentTintColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                    <connections>
+                        <action selector="showPresets:" target="-2" id="fRt-ac-006"/>
+                    </connections>
+                </button>
+            </subviews>
+            <userDefinedRuntimeAttributes>
+                <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                    <real key="value" value="18"/>
+                </userDefinedRuntimeAttribute>
+            </userDefinedRuntimeAttributes>
+            <point key="canvasLocation" x="139" y="154"/>
+        </customView>
+    </objects>
+    <resources>
+        <image name="gearshape" catalog="system" width="16" height="16"/>
+    </resources>
+</document>

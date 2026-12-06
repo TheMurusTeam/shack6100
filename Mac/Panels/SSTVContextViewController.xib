@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="25408" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25408"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="SSTVContextViewController" customModule="X6100" customModuleProvider="target">
+            <connections>
+                <outlet property="addTextButton" destination="sTv-at-001" id="sTv-at-ou1"/>
+                <outlet property="alignmentControl" destination="sTv-al-001" id="sTv-al-ou1"/>
+                <outlet property="autoButton" destination="sTv-au-001" id="sTv-au-ou1"/>
+                <outlet property="browserFrame" destination="sTv-br-001" id="sTv-br-ou1"/>
+                <outlet property="clearButton" destination="sTv-cl-001" id="sTv-cl-ou1"/>
+                <outlet property="denoisePopup" destination="sTv-dp-001" id="sTv-dp-ou1"/>
+                <outlet property="fontButton" destination="sTv-fn-001" id="sTv-fn-ou1"/>
+                <outlet property="garbageCheckbox" destination="sTv-gb-001" id="sTv-gb-ou1"/>
+                <outlet property="macroPopup" destination="sTv-mc-001" id="sTv-mc-ou1"/>
+                <outlet property="manualButton" destination="sTv-mn-001" id="sTv-mn-ou1"/>
+                <outlet property="manualModePopup" destination="sTv-mp-001" id="sTv-mp-ou1"/>
+                <outlet property="outlineColorWell" destination="sTv-oc-001" id="sTv-oc-ou1"/>
+                <outlet property="outlineWidthPopup" destination="sTv-ow-001" id="sTv-ow-ou1"/>
+                <outlet property="rxFrame" destination="sTv-rx-001" id="sTv-rx-ou1"/>
+                <outlet property="rxOptionsButton" destination="sTv-op-001" id="sTv-o-op1"/>
+                <outlet property="rxOptionsView" destination="sTv-ov-001" id="sTv-ov-ou1"/>
+                <outlet property="textColorWell" destination="sTv-tc-001" id="sTv-tc-ou1"/>
+                <outlet property="txFrame" destination="sTv-tx-001" id="sTv-tx-ou1"/>
+                <outlet property="view" destination="sTv-vw-001" id="sTv-vw-ou1"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView id="sTv-vw-001" userLabel="SSTV">
+            <rect key="frame" x="0.0" y="0.0" width="1004" height="564"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <subviews>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-br-001" userLabel="Browser Frame" customClass="FrameView" customModule="X6100" customModuleProvider="target">
+                    <rect key="frame" x="506" y="406" width="498" height="158"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                            <real key="value" value="18"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </customView>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-tx-001" userLabel="TX Frame" customClass="FrameView" customModule="X6100" customModuleProvider="target">
+                    <rect key="frame" x="0.0" y="40" width="498" height="358"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                            <real key="value" value="18"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </customView>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-rx-001" userLabel="RX Frame" customClass="FrameView" customModule="X6100" customModuleProvider="target">
+                    <rect key="frame" x="506" y="40" width="498" height="358"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                            <real key="value" value="18"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </customView>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-au-001" userLabel="Auto RX Button">
+                    <rect key="frame" x="506" y="6" width="160" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <buttonCell key="cell" type="push" title="Auto RX" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="sTv-au-002">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="autoRX:" target="-2" id="sTv-au-003"/>
+                    </connections>
+                </button>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-mn-001" userLabel="Manual RX Button">
+                    <rect key="frame" x="678" y="6" width="160" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <buttonCell key="cell" type="push" title="Manual RX" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="sTv-mn-002">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="manualRX:" target="-2" id="sTv-mn-003"/>
+                    </connections>
+                </button>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-at-001" userLabel="Add Text Button">
+                    <rect key="frame" x="1" y="6" width="74" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <buttonCell key="cell" type="push" title="Add Txt" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="sTv-at-002">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="addText:" target="-2" id="sTv-at-003"/>
+                    </connections>
+                </button>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-fn-001" userLabel="Font Button">
+                    <rect key="frame" x="78" y="6" width="62" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <buttonCell key="cell" type="push" title="Font…" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="sTv-fn-002">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="showFont:" target="-2" id="sTv-fn-003"/>
+                    </connections>
+                </button>
+                <colorWell fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-tc-001" userLabel="Text Color Well">
+                    <rect key="frame" x="142" y="7" width="25" height="22"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <color key="color" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <connections>
+                        <action selector="textColorChanged:" target="-2" id="sTv-tc-003"/>
+                    </connections>
+                </colorWell>
+                <colorWell fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-oc-001" userLabel="Outline Color Well">
+                    <rect key="frame" x="168" y="7" width="25" height="22"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <color key="color" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                    <connections>
+                        <action selector="outlineColorChanged:" target="-2" id="sTv-oc-003"/>
+                    </connections>
+                </colorWell>
+                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-ow-001" userLabel="Outline Width Popup">
+                    <rect key="frame" x="197" y="6" width="84" height="25"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <popUpButtonCell key="cell" type="push" title="2 px" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="sTv-ow-004" id="sTv-ow-002">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="message"/>
+                        <menu key="menu" id="sTv-ow-003">
+                            <items>
+                                <menuItem title="2 px" state="on" id="sTv-ow-004"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <action selector="outlineWidthChanged:" target="-2" id="sTv-ow-005"/>
+                    </connections>
+                </popUpButton>
+                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-mc-001" userLabel="Macro Popup">
+                    <rect key="frame" x="379" y="6" width="117" height="25"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <popUpButtonCell key="cell" type="push" title="No macros" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="sTv-mc-004" id="sTv-mc-002">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="message"/>
+                        <menu key="menu" id="sTv-mc-003">
+                            <items>
+                                <menuItem title="No macros" state="on" id="sTv-mc-004"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <action selector="macroChosen:" target="-2" id="sTv-mc-005"/>
+                    </connections>
+                </popUpButton>
+                <segmentedControl verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-al-001" userLabel="Alignment Control">
+                    <rect key="frame" x="285" y="6" width="92" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <segmentedCell key="cell" borderStyle="border" alignment="left" style="rounded" trackingMode="selectOne" id="sTv-al-002">
+                        <font key="font" metaFont="system"/>
+                        <segments>
+                            <segment label="L" width="28"/>
+                            <segment label="C" width="28" selected="YES"/>
+                            <segment label="R" width="28"/>
+                        </segments>
+                    </segmentedCell>
+                    <connections>
+                        <action selector="alignmentChanged:" target="-2" id="sTv-al-003"/>
+                    </connections>
+                </segmentedControl>
+                <button toolTip="RX options: Manual RX mode, denoise, garbage" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-op-001" userLabel="RX Options Button">
+                    <rect key="frame" x="966" y="6" width="38" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <buttonCell key="cell" type="push" bezelStyle="rounded" image="gearshape" catalog="system" imagePosition="only" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="sTv-op-002">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="showRXOptions:" target="-2" id="sTv-op-003"/>
+                    </connections>
+                </button>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-cl-001" userLabel="Clear Button">
+                    <rect key="frame" x="850" y="6" width="78" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <buttonCell key="cell" type="push" title="Clear" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="sTv-cl-002">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="clearRX:" target="-2" id="sTv-cl-003"/>
+                    </connections>
+                </button>
+            </subviews>
+            <point key="canvasLocation" x="140" y="154"/>
+        </customView>
+        <customView id="sTv-ov-001" userLabel="RX Options">
+            <rect key="frame" x="0.0" y="0.0" width="200" height="118"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <subviews>
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-ol-001" userLabel="Manual Mode Label">
+                    <rect key="frame" x="10" y="92" width="180" height="16"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <textFieldCell key="cell" lineBreakMode="clipping" title="Manual RX mode" id="sTv-ol-002">
+                        <font key="font" metaFont="smallSystem"/>
+                        <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-mp-001" userLabel="Manual Mode Popup">
+                    <rect key="frame" x="9" y="64" width="182" height="25"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <popUpButtonCell key="cell" type="push" title="Autodetect" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="sTv-mp-004" id="sTv-mp-002">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="message"/>
+                        <menu key="menu" id="sTv-mp-003">
+                            <items>
+                                <menuItem title="Autodetect" state="on" id="sTv-mp-004"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <action selector="manualModeChosen:" target="-2" id="sTv-mp-005"/>
+                    </connections>
+                </popUpButton>
+                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-dp-001" userLabel="Denoise Popup">
+                    <rect key="frame" x="9" y="34" width="182" height="25"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <popUpButtonCell key="cell" type="push" title="Denoise: Classic" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="sTv-dp-004" id="sTv-dp-002">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="message"/>
+                        <menu key="menu" id="sTv-dp-003">
+                            <items>
+                                <menuItem title="Denoise: Classic" state="on" id="sTv-dp-004"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <action selector="denoiseChanged:" target="-2" id="sTv-dp-005"/>
+                    </connections>
+                </popUpButton>
+                <button fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-gb-001" userLabel="Discard Garbage Checkbox">
+                    <rect key="frame" x="10" y="12" width="180" height="18"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                    <buttonCell key="cell" type="check" title="Discard garbage" bezelStyle="regularSquare" imagePosition="left" controlSize="small" inset="2" id="sTv-gb-002">
+                        <behavior key="behavior" changeContents="YES" doesNotDimImage="YES" lightByContents="YES"/>
+                        <font key="font" metaFont="smallSystem"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="garbageChanged:" target="-2" id="sTv-gb-003"/>
+                    </connections>
+                </button>
+            </subviews>
+            <point key="canvasLocation" x="140" y="520"/>
+        </customView>
+    </objects>
+    <resources>
+        <image name="gearshape" catalog="system" width="16" height="16"/>
+    </resources>
+</document>

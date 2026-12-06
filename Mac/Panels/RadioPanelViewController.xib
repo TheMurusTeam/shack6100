@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="25408" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25408"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="RadioPanelViewController" customModule="X6100" customModuleProvider="target">
+            <connections>
+                <outlet property="agcButton" destination="aGc-Bt-001" id="aGc-Bt-ou1"/>
+                <outlet property="atuButton" destination="aTu-Bt-001" id="aTu-Bt-ou1"/>
+                <outlet property="ainrButton" destination="5CI-TS-psS" id="Qg2-8n-T5y"/>
+                <outlet property="ainrLevelLabel" destination="rPo-al-001" id="rPo-al-ou1"/>
+                <outlet property="ainrLevelSlider" destination="MP2-Wr-l3H" id="JRw-mR-DYD"/>
+                <outlet property="attButton" destination="dxQ-PT-ANA" id="EpM-yi-w0l"/>
+                <outlet property="bandPopup" destination="f3r-LE-Vap" id="wND-26-1Ra"/>
+                <outlet property="dnfButton" destination="8wA-BB-F0f" id="8ay-gb-RJB"/>
+                <outlet property="entryField" destination="06f-IP-dxQ" id="Wi1-4b-BVT"/>
+                <outlet property="filterContainer" destination="ZnZ-gQ-aqY" id="fiT-g6-Rlg"/>
+                <outlet property="frequencyView" destination="uUe-We-mJd" id="MPg-DH-EkA"/>
+                <outlet property="modePopup" destination="5vF-0h-xNC" id="tFE-xF-iW5"/>
+                <outlet property="muteButton" destination="UEt-8W-e2j" id="LEM-R0-dCq"/>
+                <outlet property="nbButton" destination="STW-gW-Xrx" id="9ht-x9-GFS"/>
+                <outlet property="nrButton" destination="xeQ-Ie-wpY" id="C2R-MH-yGF"/>
+                <outlet property="optionsView" destination="rPo-ov-001" id="rPo-ov-ou1"/>
+                <outlet property="powerLabel" destination="rPw-Vl-001" id="rPw-Vl-ou1"/>
+                <outlet property="powerSlider" destination="rPw-Sl-001" id="rPw-Sl-ou1"/>
+                <outlet property="preButton" destination="3ZZ-3e-SCY" id="fEK-Uo-IEV"/>
+                <outlet property="rfGainSlider" destination="frf-yT-S7l" id="Y1a-YE-bh7"/>
+                <outlet property="sMeterView" destination="1Jn-Bn-vO2" id="60k-IX-0eP"/>
+                <outlet property="squelchSlider" destination="Kq0-Dq-LTn" id="E3S-jb-oux"/>
+                <outlet property="stepPopup" destination="1OA-1Q-TPM" id="TzC-wU-Bnc"/>
+                <outlet property="view" destination="c22-O7-iKe" id="1w5-Ik-gte"/>
+                <outlet property="volumeSlider" destination="2cf-Bc-gNg" id="Cyz-oh-KJH"/>
+                <outlet property="zoomPopup" destination="Szj-A6-aNa" id="DXk-8P-5G7"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView id="c22-O7-iKe">
+            <rect key="frame" x="0.0" y="0.0" width="1024" height="96"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <subviews>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rPm-Fr-001" userLabel="Main Frame" customClass="FrameView" customModule="X6100" customModuleProvider="target">
+                    <rect key="frame" x="10" y="0.0" width="679" height="96"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMinY="YES"/>
+                    <subviews>
+                        <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1Jn-Bn-vO2" customClass="SMeterView" customModule="X6100" customModuleProvider="target">
+                            <rect key="frame" x="15" y="3" width="163" height="90"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="miniFontSize">
+                                    <real key="value" value="5"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="number" keyPath="miniRadius">
+                                    <real key="value" value="20"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                        </customView>
+                        <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="uUe-We-mJd" customClass="FrequencyView" customModule="X6100" customModuleProvider="target">
+                            <rect key="frame" x="189" y="6" width="316" height="65"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <userDefinedRuntimeAttributes>
+                                <userDefinedRuntimeAttribute type="number" keyPath="fontSize">
+                                    <real key="value" value="60"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="color" keyPath="textColor">
+                                    <color key="value" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="color" keyPath="disabledTextColor">
+                                    <color key="value" name="systemGrayColor" catalog="System" colorSpace="catalog"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="color" keyPath="highlightColor">
+                                    <color key="value" name="systemGreenColor" catalog="System" colorSpace="catalog"/>
+                                </userDefinedRuntimeAttribute>
+                                <userDefinedRuntimeAttribute type="number" keyPath="textAlignment">
+                                    <integer key="value" value="0"/>
+                                </userDefinedRuntimeAttribute>
+                            </userDefinedRuntimeAttributes>
+                        </customView>
+                        <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="3ZZ-3e-SCY">
+                            <rect key="frame" x="186" y="68" width="48" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="recessed" title="PRE" bezelStyle="recessed" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="uO8-3G-nbR">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
+                                <font key="font" metaFont="systemBold" size="12"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="togglePreamp:" target="-2" id="NOW-ZT-Szy"/>
+                            </connections>
+                        </button>
+                        <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dxQ-PT-ANA">
+                            <rect key="frame" x="242" y="68" width="48" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="recessed" title="ATT" bezelStyle="recessed" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="hh7-4g-oGZ">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
+                                <font key="font" metaFont="systemBold" size="12"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="toggleAttenuator:" target="-2" id="eQT-lx-9zG"/>
+                            </connections>
+                        </button>
+                        <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="xeQ-Ie-wpY">
+                            <rect key="frame" x="298" y="68" width="48" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="recessed" title="NR" bezelStyle="recessed" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="jWn-Gf-rai">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
+                                <font key="font" metaFont="systemBold" size="12"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="toggleNoiseReduction:" target="-2" id="IRf-a6-prE"/>
+                            </connections>
+                        </button>
+                        <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5CI-TS-psS">
+                            <rect key="frame" x="351" y="68" width="55" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="recessed" title="AINR" bezelStyle="recessed" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="hOG-p2-D3t">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
+                                <font key="font" metaFont="systemBold" size="12"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="toggleAINR:" target="-2" id="T1o-UO-CJQ"/>
+                            </connections>
+                        </button>
+                        <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="STW-gW-Xrx">
+                            <rect key="frame" x="410" y="68" width="48" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="recessed" title="NB" bezelStyle="recessed" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="ObX-MD-dV2">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
+                                <font key="font" metaFont="systemBold" size="12"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="toggleNoiseBlanker:" target="-2" id="vkN-2k-Hfz"/>
+                            </connections>
+                        </button>
+                        <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="8wA-BB-F0f">
+                            <rect key="frame" x="460" y="68" width="50" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="recessed" title="DNF" bezelStyle="recessed" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="6eU-I4-7E9">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
+                                <font key="font" metaFont="systemBold" size="12"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="toggleNotch:" target="-2" id="hca-4o-Byi"/>
+                            </connections>
+                        </button>
+                        <popUpButton fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="5vF-0h-xNC">
+                            <rect key="frame" x="531" y="6" width="60" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <popUpButtonCell key="cell" type="bevel" title="Mode" bezelStyle="regularSquare" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" arrowPosition="noArrow" selectedItem="n5f-Ka-Ogf" id="F6J-4F-jHc">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="message"/>
+                                <menu key="menu" id="R0v-ra-fbA">
+                                    <items>
+                                        <menuItem title="Mode" state="on" id="n5f-Ka-Ogf"/>
+                                        <menuItem title="Item 2" id="4Vr-fg-hTe"/>
+                                        <menuItem title="Item 3" id="HVs-B3-GLu"/>
+                                    </items>
+                                </menu>
+                            </popUpButtonCell>
+                            <color key="bezelColor" name="systemRedColor" catalog="System" colorSpace="catalog"/>
+                            <connections>
+                                <action selector="modeChanged:" target="-2" id="REY-aY-gui"/>
+                            </connections>
+                        </popUpButton>
+                        <popUpButton fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Szj-A6-aNa">
+                            <rect key="frame" x="599" y="6" width="60" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <popUpButtonCell key="cell" type="bevel" title="Zoom" bezelStyle="regularSquare" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" arrowPosition="noArrow" selectedItem="oV2-Vo-Hvb" id="OOw-aB-cPL">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="message"/>
+                                <menu key="menu" id="Dsr-N2-eZL">
+                                    <items>
+                                        <menuItem title="Zoom" state="on" id="oV2-Vo-Hvb"/>
+                                        <menuItem title="Item 2" id="e41-Yb-fNq"/>
+                                        <menuItem title="Item 3" id="xSE-Ty-vRx"/>
+                                    </items>
+                                </menu>
+                            </popUpButtonCell>
+                            <connections>
+                                <action selector="zoomChanged:" target="-2" id="9lC-Ra-Dcj"/>
+                            </connections>
+                        </popUpButton>
+                        <popUpButton fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="f3r-LE-Vap">
+                            <rect key="frame" x="531" y="33" width="60" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <popUpButtonCell key="cell" type="bevel" title="Band" bezelStyle="regularSquare" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" arrowPosition="noArrow" selectedItem="yre-89-8Bw" id="r1t-YR-8za">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="message"/>
+                                <menu key="menu" id="Bfv-9k-t9F">
+                                    <items>
+                                        <menuItem title="Band" state="on" id="yre-89-8Bw"/>
+                                        <menuItem title="Item 2" id="alM-WZ-BJI"/>
+                                        <menuItem title="Item 3" id="vgj-nE-R7T"/>
+                                    </items>
+                                </menu>
+                            </popUpButtonCell>
+                            <color key="bezelColor" name="systemBlueColor" catalog="System" colorSpace="catalog"/>
+                            <connections>
+                                <action selector="bandChosen:" target="-2" id="gRH-Iu-dqV"/>
+                            </connections>
+                        </popUpButton>
+                        <popUpButton fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="1OA-1Q-TPM">
+                            <rect key="frame" x="599" y="33" width="60" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <popUpButtonCell key="cell" type="bevel" title="Step" bezelStyle="regularSquare" alignment="center" lineBreakMode="truncatingTail" state="on" borderStyle="border" imageScaling="proportionallyDown" inset="2" arrowPosition="noArrow" selectedItem="sG7-iZ-MgL" id="Sp9-iz-I6P">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="message"/>
+                                <menu key="menu" id="wZt-q7-lfy">
+                                    <items>
+                                        <menuItem title="Step" state="on" id="sG7-iZ-MgL"/>
+                                        <menuItem title="Item 2" id="QQf-Xm-wP5"/>
+                                        <menuItem title="Item 3" id="2UY-1B-9gC"/>
+                                    </items>
+                                </menu>
+                            </popUpButtonCell>
+                            <connections>
+                                <action selector="stepChanged:" target="-2" id="BgD-oa-Xwi"/>
+                            </connections>
+                        </popUpButton>
+                        <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aGc-Bt-001" userLabel="AGC Button">
+                            <rect key="frame" x="513" y="69" width="59" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="recessed" title="AGC" bezelStyle="recessed" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="aGc-Bt-002">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
+                                <font key="font" metaFont="smallSystemBold"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="cycleAGC:" target="-2" id="aGc-Bt-003"/>
+                            </connections>
+                        </button>
+                        <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="aTu-Bt-001" userLabel="ATU Button">
+                            <rect key="frame" x="578" y="69" width="50" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="recessed" title="ATU" bezelStyle="recessed" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="aTu-Bt-002">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
+                                <font key="font" metaFont="systemBold" size="12"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="toggleATU:" target="-2" id="aTu-Bt-003"/>
+                            </connections>
+                        </button>
+                        <button toolTip="AINR level, go to frequency" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rPo-gb-001" userLabel="Options Button">
+                            <rect key="frame" x="653" y="70" width="20" height="20"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="square" bezelStyle="shadowlessSquare" image="gearshape" catalog="system" imagePosition="only" alignment="center" imageScaling="proportionallyDown" inset="2" id="rPo-gb-002">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                                <font key="font" metaFont="system"/>
+                            </buttonCell>
+                            <color key="contentTintColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                            <connections>
+                                <action selector="showOptions:" target="-2" id="rPo-gb-003"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                            <real key="value" value="18"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </customView>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rPs-Fr-001" userLabel="Sliders Frame" customClass="FrameView" customModule="X6100" customModuleProvider="target">
+                    <rect key="frame" x="852" y="0.0" width="162" height="96"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
+                    <subviews>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="gxC-2f-Qab">
+                            <rect key="frame" x="8" y="7" width="48" height="15"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" title="AF Gain" id="xwl-84-9zC">
+                                <font key="font" metaFont="cellTitle"/>
+                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="f06-ec-fal">
+                            <rect key="frame" x="8" y="29" width="48" height="15"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" title="RF Gain" id="iNK-GA-nUZ">
+                                <font key="font" metaFont="cellTitle"/>
+                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Nql-jM-grW">
+                            <rect key="frame" x="8" y="74" width="50" height="15"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" title="Squelch" id="B7L-Ib-sGg">
+                                <font key="font" metaFont="cellTitle"/>
+                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="2cf-Bc-gNg">
+                            <rect key="frame" x="71" y="7" width="52" height="16"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <sliderCell key="cell" controlSize="mini" continuous="YES" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="above" sliderType="linear" id="ek3-Hh-PUP"/>
+                            <connections>
+                                <action selector="volumeChanged:" target="-2" id="D4A-sP-dVP"/>
+                            </connections>
+                        </slider>
+                        <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="frf-yT-S7l">
+                            <rect key="frame" x="71" y="29" width="52" height="16"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <sliderCell key="cell" controlSize="mini" continuous="YES" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="above" sliderType="linear" id="fuP-se-Ht9"/>
+                            <connections>
+                                <action selector="rfGainChanged:" target="-2" id="15t-2s-a82"/>
+                            </connections>
+                        </slider>
+                        <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Kq0-Dq-LTn">
+                            <rect key="frame" x="71" y="74" width="52" height="16"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <sliderCell key="cell" controlSize="mini" continuous="YES" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="above" sliderType="linear" id="RC4-0A-1N1"/>
+                            <connections>
+                                <action selector="squelchChanged:" target="-2" id="H9h-dJ-brL"/>
+                            </connections>
+                        </slider>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rPw-Lb-001" userLabel="Power Label">
+                            <rect key="frame" x="8" y="52" width="57" height="15"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" title="RF Power" id="rPw-Lb-002">
+                                <font key="font" metaFont="cellTitle"/>
+                                <color key="textColor" name="labelColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rPw-Sl-001" userLabel="Power Slider">
+                            <rect key="frame" x="71" y="52" width="52" height="16"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <sliderCell key="cell" controlSize="mini" continuous="YES" state="on" alignment="left" minValue="1" maxValue="100" doubleValue="50" tickMarkPosition="above" sliderType="linear" id="rPw-Sl-002"/>
+                            <connections>
+                                <action selector="powerChanged:" target="-2" id="rPw-Sl-003"/>
+                            </connections>
+                        </slider>
+                        <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rPw-Vl-001" userLabel="Power Value">
+                            <rect key="frame" x="127" y="52" width="26" height="15"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <textFieldCell key="cell" lineBreakMode="clipping" alignment="right" title="5.0" id="rPw-Vl-002">
+                                <font key="font" metaFont="cellTitle"/>
+                                <color key="textColor" name="systemOrangeColor" catalog="System" colorSpace="catalog"/>
+                                <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                            </textFieldCell>
+                        </textField>
+                        <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="UEt-8W-e2j">
+                            <rect key="frame" x="126" y="3" width="29" height="24"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                            <buttonCell key="cell" type="recessed" bezelStyle="recessed" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="63z-YR-Axe">
+                                <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES" changeBackground="YES" changeGray="YES"/>
+                                <font key="font" metaFont="systemBold" size="12"/>
+                            </buttonCell>
+                            <connections>
+                                <action selector="toggleMute:" target="-2" id="Qtc-O5-bPV"/>
+                            </connections>
+                        </button>
+                    </subviews>
+                    <userDefinedRuntimeAttributes>
+                        <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                            <real key="value" value="18"/>
+                        </userDefinedRuntimeAttribute>
+                    </userDefinedRuntimeAttributes>
+                </customView>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="ZnZ-gQ-aqY">
+                    <rect key="frame" x="692" y="0.0" width="156" height="96"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMinX="YES" flexibleMinY="YES"/>
+                </customView>
+            </subviews>
+            <point key="canvasLocation" x="139" y="154"/>
+        </customView>
+        <customView id="rPo-ov-001" userLabel="Radio Options">
+            <rect key="frame" x="0.0" y="0.0" width="220" height="122"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <subviews>
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rPo-al-001" userLabel="AINR Level Label">
+                    <rect key="frame" x="10" y="98" width="200" height="16"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <textFieldCell key="cell" lineBreakMode="clipping" title="AINR: noise lowered by up to 40 dB" id="rPo-al-002">
+                        <font key="font" metaFont="smallSystem"/>
+                        <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="MP2-Wr-l3H">
+                    <rect key="frame" x="8" y="74" width="204" height="20"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <sliderCell key="cell" state="on" alignment="left" maxValue="100" doubleValue="50" tickMarkPosition="above" sliderType="linear" id="wx9-G9-zSY">
+                        <font key="font" size="12" name="Helvetica"/>
+                    </sliderCell>
+                    <connections>
+                        <action selector="ainrLevelChanged:" target="-2" id="85O-3l-Bzi"/>
+                    </connections>
+                </slider>
+                <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="rPo-fl-001" userLabel="Frequency Label">
+                    <rect key="frame" x="10" y="46" width="200" height="16"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <textFieldCell key="cell" lineBreakMode="clipping" title="Go to frequency (kHz or MHz)" id="rPo-fl-002">
+                        <font key="font" metaFont="smallSystem"/>
+                        <color key="textColor" name="secondaryLabelColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                </textField>
+                <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" textCompletion="NO" translatesAutoresizingMaskIntoConstraints="NO" id="06f-IP-dxQ">
+                    <rect key="frame" x="10" y="14" width="200" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" allowsUndo="NO" sendsActionOnEndEditing="YES" borderStyle="bezel" alignment="center" placeholderString="kHz or MHz" drawsBackground="YES" id="CE0-rA-dYo">
+                        <font key="font" metaFont="system"/>
+                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
+                        <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
+                    </textFieldCell>
+                    <connections>
+                        <action selector="goToFrequency:" target="-2" id="UMV-Ep-aNl"/>
+                    </connections>
+                </textField>
+            </subviews>
+            <point key="canvasLocation" x="139" y="360"/>
+        </customView>
+    </objects>
+    <resources>
+        <image name="gearshape" catalog="system" width="16" height="16"/>
+    </resources>
+</document>

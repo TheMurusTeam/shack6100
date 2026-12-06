@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.Cocoa.XIB" version="3.0" toolsVersion="25408" targetRuntime="MacOSX.Cocoa" propertyAccessControl="none" useAutolayout="YES" customObjectInstantitationMethod="direct">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.CocoaPlugin" version="25408"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <customObject id="-2" userLabel="File's Owner" customClass="DSCContextViewController" customModule="X6100" customModuleProvider="target">
+            <connections>
+                <outlet property="channelPopup" destination="dSc-ch-001" id="dSc-ch-ou1"/>
+                <outlet property="clearButton" destination="dSc-cl-001" id="dSc-cl-ou1"/>
+                <outlet property="detailFrame" destination="dSc-dt-001" id="dSc-dt-ou1"/>
+                <outlet property="filterPopup" destination="dSc-fl-001" id="dSc-fl-ou1"/>
+                <outlet property="listFrame" destination="dSc-ls-001" id="dSc-ls-ou1"/>
+                <outlet property="view" destination="dSc-vw-001" id="dSc-vw-ou1"/>
+            </connections>
+        </customObject>
+        <customObject id="-1" userLabel="First Responder" customClass="FirstResponder"/>
+        <customObject id="-3" userLabel="Application" customClass="NSObject"/>
+        <customView id="dSc-vw-001" userLabel="DSC">
+            <rect key="frame" x="0.0" y="0.0" width="1004" height="564"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+            <subviews>
+                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dSc-ch-001" userLabel="Channel Popup">
+                    <rect key="frame" x="-3" y="373" width="266" height="25"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <popUpButtonCell key="cell" type="push" title="8414.5 kHz  8 MHz" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="dSc-ch-004" id="dSc-ch-002">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="message"/>
+                        <menu key="menu" id="dSc-ch-003">
+                            <items>
+                                <menuItem title="8414.5 kHz  8 MHz" state="on" id="dSc-ch-004"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <action selector="channelChanged:" target="-2" id="dSc-ch-005"/>
+                    </connections>
+                </popUpButton>
+                <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dSc-cl-001" userLabel="Clear Button">
+                    <rect key="frame" x="266" y="373" width="72" height="24"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <buttonCell key="cell" type="push" title="Clear" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="dSc-cl-002">
+                        <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="system"/>
+                    </buttonCell>
+                    <connections>
+                        <action selector="clearCalls:" target="-2" id="dSc-cl-003"/>
+                    </connections>
+                </button>
+                <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dSc-fl-001" userLabel="Filter Popup">
+                    <rect key="frame" x="341" y="373" width="160" height="25"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
+                    <popUpButtonCell key="cell" type="push" title="Show all calls" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="dSc-fl-004" id="dSc-fl-002">
+                        <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
+                        <font key="font" metaFont="message"/>
+                        <menu key="menu" id="dSc-fl-003">
+                            <items>
+                                <menuItem title="Show all calls" state="on" id="dSc-fl-004"/>
+                            </items>
+                        </menu>
+                    </popUpButtonCell>
+                    <connections>
+                        <action selector="filterChanged:" target="-2" id="dSc-fl-005"/>
+                    </connections>
+                </popUpButton>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dSc-dt-001" userLabel="Detail Frame">
+                    <rect key="frame" x="0.0" y="0.0" width="498" height="366"/>
+                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" heightSizable="YES"/>
+                </customView>
+                <customView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="dSc-ls-001" userLabel="Calls Frame">
+                    <rect key="frame" x="506" y="0.0" width="498" height="564"/>
+                    <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                </customView>
+            </subviews>
+            <point key="canvasLocation" x="140" y="154"/>
+        </customView>
+    </objects>
+</document>
