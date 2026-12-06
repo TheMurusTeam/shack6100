@@ -78,7 +78,7 @@ Config/                   Info.plist keys (and the Mac's entitlements)
 Tools/fake_x6100.py       fake radio for development
 ```
 
-## Testing without the app
+## Command-line tests
 
 ```sh
 cd X6100Kit
@@ -87,6 +87,8 @@ swift run x6100-cli 192.168.1.50             # talk to the radio (with the app c
 swift run x6100-cli 192.168.1.50 --freq 7074000 --mode USB-D --seconds 10
 swift run x6100-cli 192.168.1.50 --record rx.wav --seconds 30
 ```
+
+## Without the radio
 
 `Tools/fake_x6100.py` imitates the firmware's network server (handshake,
 CI-V commands, a synthetic scope with a few signals, receive audio with a
