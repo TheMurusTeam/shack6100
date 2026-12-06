@@ -28,7 +28,7 @@
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <popUpButtonCell key="cell" type="push" title="Macros" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" borderStyle="border" imageScaling="proportionallyDown" inset="2" pullsDown="YES" id="Rb1-Cl-p1b">
                         <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
-                        <font key="font" metaFont="system"/>
+                        <font key="font" metaFont="message"/>
                         <menu key="menu" id="Rb1-Mn-m1c">
                             <items>
                                 <menuItem title="Macros" hidden="YES" id="Rb1-It-i1d"/>
@@ -48,7 +48,7 @@
                         <color key="backgroundColor" name="textBackgroundColor" catalog="System" colorSpace="catalog"/>
                     </textFieldCell>
                 </textField>
-                <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" customClass="CallsignField" customModule="X6100" customModuleProvider="target" id="Rb3-Dx-f1d" userLabel="DX Field">
+                <textField focusRingType="none" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Rb3-Dx-f1d" userLabel="DX Field" customClass="CallsignField" customModule="X6100" customModuleProvider="target">
                     <rect key="frame" x="142" y="13" width="96" height="22"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" scrollable="YES" lineBreakMode="clipping" selectable="YES" editable="YES" sendsActionOnEndEditing="YES" borderStyle="bezel" drawsBackground="YES" id="Rb3-Cl-f1e">
@@ -83,13 +83,13 @@
                 <slider verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Rb6-Lv-s1d" userLabel="Level Slider">
                     <rect key="frame" x="298" y="10" width="80" height="28"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
-                    <sliderCell key="cell" continuous="YES" state="on" alignment="left" minValue="-30" maxValue="0" doubleValue="-10" tickMarkPosition="above" sliderType="linear" id="Rb6-Cl-s1e"/>
+                    <sliderCell key="cell" continuous="YES" state="on" alignment="left" minValue="-30" doubleValue="-10" tickMarkPosition="above" sliderType="linear" id="Rb6-Cl-s1e"/>
                     <connections>
                         <action selector="levelChanged:" target="-2" id="Rb6-Ac-a6h"/>
                     </connections>
                 </slider>
                 <textField focusRingType="none" horizontalHuggingPriority="251" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Rb7-Lv-l1e" userLabel="Level Value">
-                    <rect key="frame" x="380" y="16" width="46" height="16"/>
+                    <rect key="frame" x="380" y="16" width="58" height="16"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMinY="YES"/>
                     <textFieldCell key="cell" lineBreakMode="truncatingTail" alignment="left" title="−10 dB" id="Rb7-Cl-l1f">
                         <font key="font" metaFont="system"/>
