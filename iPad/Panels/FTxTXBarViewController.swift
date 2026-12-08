@@ -31,9 +31,10 @@ final class FTxTXBarViewController: UIViewController, RadioObserver {
     private var observer: NSObjectProtocol?
     private var messageUntil = 0.0
 
-    init(panel: FTxContextViewController) {
+    /// `nibName`: the iPad's XIB, or the iPhone's (Pocket, PocketFTxTXBar).
+    init(panel: FTxContextViewController, nibName: String = "FTxTXBarViewController") {
         self.panel = panel
-        super.init(nibName: "FTxTXBarViewController", bundle: nil)
+        super.init(nibName: nibName, bundle: nil)
     }
 
     required init?(coder: NSCoder) {
@@ -110,7 +111,20 @@ final class FTxTXBarViewController: UIViewController, RadioObserver {
     /// grey when idle, white bold title, large corners.
     private func style(_ b: UIButton?, _ title: String, color: UIColor?) {
         guard let b else { return }
-        b.configuration = .footer(title, color: color)
+        var c = UIButton.Configuration.footer(title, color: color)
+        // iPhone: three buttons in a row; a smaller title on one line, so
+        // "Enable TX" does not wrap.
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            c.titleLineBreakMode = .byClipping
+            c.contentInsets.leading = 4
+            c.contentInsets.trailing = 4
+            c.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { a in
+                var a = a
+                a.font = .systemFont(ofSize: 16, weight: .bold)
+                return a
+            }
+        }
+        b.configuration = c
     }
 
     private func update() {

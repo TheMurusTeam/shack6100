@@ -36,10 +36,13 @@ extension AppPanel {
 /// XIB: FTxContextViewController.xib (File's Owner: FTxContextViewController)
 ///   - modeControl: UISegmentedControl → modeChanged: (FT8 / FT4 / FT2)
 ///   - bandButton, showButton, txMessageButton: UIButton (menus filled in code)
-///   - autoSwitch → autoChanged:, holdFreqSwitch → holdFreqChanged:,
+///   - autoSwitch → autoChanged:, holdFreqSwitch → holdFreqChanged:, or
+///     instead autoButton → toggleAuto:, holdFreqButton → toggleHoldFreq:,
 ///     Clear button → clearMessages: (the message list)
 ///   - messagesFrame, mapFrame: views (e.g. FrameView) the message list
 ///     and the map are built in, filling them
+///   - mapButton → showMap: (the iPhone, Pocket, which has no map frame:
+///     `onShowMap` shows the map in a sheet, through `showMap(in:)`)
 /// All outlets are optional.
 @MainActor
 final class FTxContextViewController: UIViewController, AppPanel, RadioObserver {
@@ -51,6 +54,13 @@ final class FTxContextViewController: UIViewController, AppPanel, RadioObserver 
     @IBOutlet private var holdFreqSwitch: UISwitch?
     @IBOutlet private var messagesFrame: UIView?
     @IBOutlet private var mapFrame: UIView?
+    @IBOutlet private var mapButton: UIButton?
+    /// On/off buttons in place of the switches (the iPhone): filled when on.
+    @IBOutlet private var autoButton: UIButton?
+    @IBOutlet private var holdFreqButton: UIButton?
+
+    /// The Map button (the iPhone): the screen shows the map its own way.
+    var onShowMap: (() -> Void)?
 
     private var model: AppModel { .shared }
     private var radio: Radio { model.radio }
@@ -77,6 +87,7 @@ final class FTxContextViewController: UIViewController, AppPanel, RadioObserver 
         fillModeControl()
         autoSwitch?.isOn = ftx.auto
         holdFreqSwitch?.isOn = ftx.holdFreq
+        updateToggleButtons()
         list.log.showAll = ftx.showAll
         updateShowButton()
 
@@ -109,7 +120,10 @@ final class FTxContextViewController: UIViewController, AppPanel, RadioObserver 
         ftx.onSpots = { [weak self] in self?.refreshMap() }
         ftx.onPSKState = { [weak self] state in self?.map.connectionState = state }
         stateObserver = NotificationCenter.default.addObserver(forName: FTxSession.stateChanged, object: ftx, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated { self?.updateTXMessageButton() }
+            MainActor.assumeIsolated {
+                self?.updateTXMessageButton()
+                self?.updateToggleButtons()
+            }
         }
         let mapTimer = Timer(timeInterval: 30, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated { self?.refreshMap() }
@@ -127,6 +141,22 @@ final class FTxContextViewController: UIViewController, AppPanel, RadioObserver 
         super.viewDidLayoutSubviews()
         map.layOutLabels()
     }
+
+    // MARK: Map elsewhere (the iPhone)
+
+    @IBAction func showMap(_ sender: Any) { onShowMap?() }
+
+    /// Builds the map in `container` (the iPhone's Map sheet), with the
+    /// stations heard so far.
+    func showMap(in container: UIView) {
+        map.install(in: container)
+        mapKey = ""
+        mapPlace = ""
+        refreshMap()
+    }
+
+    /// The map's labels, when the sheet lays out.
+    func layOutMap() { map.layOutLabels() }
 
     func appWillClose() {
         guard !closed else { return }
@@ -245,6 +275,27 @@ final class FTxContextViewController: UIViewController, AppPanel, RadioObserver 
 
     @IBAction func holdFreqChanged(_ sender: UISwitch) {
         ftx.holdFreq = sender.isOn
+    }
+
+    @IBAction func toggleAuto(_ sender: Any) {
+        ftx.auto.toggle()
+        updateToggleButtons()
+    }
+
+    @IBAction func toggleHoldFreq(_ sender: Any) {
+        ftx.holdFreq.toggle()
+        updateToggleButtons()
+    }
+
+    /// Auto and Hold as on/off buttons: filled when on, grey when off.
+    private func updateToggleButtons() {
+        for (button, title, on) in [(autoButton, "Auto", ftx.auto), (holdFreqButton, "Hold", ftx.holdFreq)] {
+            guard let button else { continue }
+            var c: UIButton.Configuration = on ? .filled() : .gray()
+            c.title = title
+            c.titleLineBreakMode = .byClipping
+            button.configuration = c
+        }
     }
 
     /// Clear (right of Hold Freq.): the message list emptied.

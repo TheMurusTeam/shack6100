@@ -35,14 +35,19 @@ import X6100Kit
 ///     nextChannelButton → nextChannel: (the CHANNELS list, round)
 @MainActor
 final class RadioPanelViewController: UIViewController, RadioObserver {
-    @IBOutlet private var sMeterView: SMeterView!
+    /// The analog meter; or, instead (the iPhone's FT8 strip, Pocket), the
+    /// digital one (bars for S, or PWR, SWR and ALC in transmit).
+    @IBOutlet private var sMeterView: SMeterView?
+    @IBOutlet private var digitalMeter: DigitalMeterView?
     /// The App menu; none on the iPhone (Pocket), whose tabs choose the app.
     @IBOutlet private var appButton: UIButton?
     @IBOutlet private var frequencyLabel: UILabel!
-    @IBOutlet private var stepControl: UISegmentedControl!
-    @IBOutlet private var modeControl: UISegmentedControl!
-    @IBOutlet private var filterPreview: FilterShapeView!
-    @IBOutlet private var volumeSlider: UISlider!
+    // Optional: the iPhone's compact strip in FT8 (Pocket,
+    // PocketRadioStrip.xib) has none of them.
+    @IBOutlet private var stepControl: UISegmentedControl?
+    @IBOutlet private var modeControl: UISegmentedControl?
+    @IBOutlet private var filterPreview: FilterShapeView?
+    @IBOutlet private var volumeSlider: UISlider?
     @IBOutlet private var muteSwitch: UISwitch?
     @IBOutlet private var muteButton: UIButton?
     @IBOutlet private var channelsButton: UIButton?
@@ -90,9 +95,9 @@ final class RadioPanelViewController: UIViewController, RadioObserver {
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .black
-        filterPreview.takesTouches = false
-        filterPreview.framed = true             // the AF scopes' frame
-        filterPreview.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(filterTapped)))
+        filterPreview?.takesTouches = false
+        filterPreview?.framed = true             // the AF scopes' frame
+        filterPreview?.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(filterTapped)))
         // The XIB's font (size and weight), with digits all the same width
         // so the frequency does not jump.
         let f = frequencyLabel.font ?? .systemFont(ofSize: 48, weight: .semibold)
@@ -104,16 +109,16 @@ final class RadioPanelViewController: UIViewController, RadioObserver {
         frequencyLabel.addGestureRecognizer(UIPanGestureRecognizer(target: self, action: #selector(dragFrequency(_:))))
         frequencyLabel.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(typeFrequency(_:))))
 
-        stepControl.removeAllSegments()
-        for (i, title) in Self.stepTitles.enumerated() { stepControl.insertSegment(withTitle: title, at: i, animated: false) }
-        stepControl.selectedSegmentIndex = Self.steps.firstIndex(of: model.step) ?? 1
+        stepControl?.removeAllSegments()
+        for (i, title) in Self.stepTitles.enumerated() { stepControl?.insertSegment(withTitle: title, at: i, animated: false) }
+        stepControl?.selectedSegmentIndex = Self.steps.firstIndex(of: model.step) ?? 1
 
-        modeControl.removeAllSegments()
-        for (i, mode) in Self.modes.enumerated() { modeControl.insertSegment(withTitle: mode.label, at: i, animated: false) }
+        modeControl?.removeAllSegments()
+        for (i, mode) in Self.modes.enumerated() { modeControl?.insertSegment(withTitle: mode.label, at: i, animated: false) }
 
-        volumeSlider.minimumValue = 0
-        volumeSlider.maximumValue = 1
-        volumeSlider.value = model.volume
+        volumeSlider?.minimumValue = 0
+        volumeSlider?.maximumValue = 1
+        volumeSlider?.value = model.volume
         muteSwitch?.isOn = model.isMuted
         updateMuteButton()
 
@@ -171,7 +176,7 @@ final class RadioPanelViewController: UIViewController, RadioObserver {
         nextChannelButton?.isEnabled = channels
         scanButton?.isEnabled = app == .voice
         // The mode is the app's outside PHONE.
-        modeControl.isEnabled = app == .voice
+        modeControl?.isEnabled = app == .voice
         scanner.isActive = app == .voice
         updateScanButton()
     }
@@ -399,12 +404,14 @@ final class RadioPanelViewController: UIViewController, RadioObserver {
     }
 
     @objc private func filterTapped() {
+        guard let filterPreview else { return }
         FilterViewController.present(from: filterPreview, in: self)
     }
 
     /// The filter display: not touched here, it only shows.
     private func showFilter() {
         let connected = radio.state.isConnected
+        guard let filterPreview else { return }
         filterPreview.mode = connected ? radio.mode : nil
         filterPreview.dial = connected ? radio.frequency : nil
         filterPreview.cwPitch = radio.cwPitch
@@ -445,25 +452,28 @@ final class RadioPanelViewController: UIViewController, RadioObserver {
 
     private func showMode() {
         if let mode = radio.mode, let i = Self.modes.firstIndex(of: mode) {
-            modeControl.selectedSegmentIndex = i
+            modeControl?.selectedSegmentIndex = i
         } else {
-            modeControl.selectedSegmentIndex = UISegmentedControl.noSegment
+            modeControl?.selectedSegmentIndex = UISegmentedControl.noSegment
         }
     }
 
     // MARK: Meter
 
     private func showMeter() {
-        sMeterView.level = radio.state.isConnected ? radio.sMeter : nil
+        sMeterView?.level = radio.state.isConnected ? radio.sMeter : nil
+        digitalMeter?.level = radio.state.isConnected ? radio.sMeter : nil
     }
 
     /// The meter becomes power, SWR and ALC while the radio transmits.
     private func showTXMeter() {
-        if let m = radio.txMeter, m.isTransmitting {
-            sMeterView.transmit = m
-        } else if sMeterView.transmit != nil {
-            sMeterView.transmit = nil
+        let m = radio.txMeter.flatMap { $0.isTransmitting ? $0 : nil }
+        if let m {
+            sMeterView?.transmit = m
+        } else if sMeterView?.transmit != nil {
+            sMeterView?.transmit = nil
         }
+        digitalMeter?.transmit = m
     }
 
     // MARK: Audio
@@ -500,7 +510,7 @@ final class RadioPanelViewController: UIViewController, RadioObserver {
     func radioDidUpdateFrequency(_ radio: Radio) {
         showFrequency()
         if radio.frequency != shownNameFrequency { showChannelName() }
-        filterPreview.dial = radio.frequency
+        filterPreview?.dial = radio.frequency
     }
 
     func radioDidUpdateMode(_ radio: Radio) {
@@ -513,7 +523,7 @@ final class RadioPanelViewController: UIViewController, RadioObserver {
         showFilter()
         updateATUButton()
     }
-    func radio(_ radio: Radio, didReceive scope: ScopeFrame) { filterPreview.showSpectrum(scope) }
+    func radio(_ radio: Radio, didReceive scope: ScopeFrame) { filterPreview?.showSpectrum(scope) }
     func radio(_ radio: Radio, didChangeState state: TransportState) {
         showChannelName()
         updateATUButton()

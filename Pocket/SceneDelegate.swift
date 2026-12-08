@@ -40,6 +40,7 @@ final class PocketSceneDelegate: UIResponder, UIWindowSceneDelegate, RadioObserv
             firmwareKnown()
         case .disconnected, .failed:
             AudioSession.deactivate()
+            (window?.rootViewController as? PocketMainViewController)?.closeApp()
             if !(window?.rootViewController is ConnectViewController) { show(Self.makeConnectScreen()) }
         case .connecting:
             break

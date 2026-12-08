@@ -32,6 +32,14 @@ final class FTxMessageListView: UIView, UITableViewDataSource, UITableViewDelega
         ("Message", 0, .left), ("Country", 150, .left), ("km", 52, .right),
     ]
     static let spacing: CGFloat = 8
+
+    /// The columns shown: all on the iPad; on the iPhone (Pocket) only dB,
+    /// Message and Country, the country narrower.
+    static let shownColumns: [Int] = isPhone ? [1, 4, 5] : Array(columns.indices)
+    private static var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
+    private static func width(of i: Int) -> CGFloat {
+        isPhone && i == 5 ? 104 : columns[i].width
+    }
     static let rowHeight: CGFloat = 22
 
     private let header = HeaderView()
@@ -75,13 +83,15 @@ final class FTxMessageListView: UIView, UITableViewDataSource, UITableViewDelega
         table.frame = CGRect(x: 0, y: 22, width: bounds.width, height: max(bounds.height - 22, 0))
     }
 
-    /// Frames of the columns across `width`.
+    /// Frames of the columns across `width`, one per column; the columns
+    /// not shown (`shownColumns`) get an empty frame.
     static func columnFrames(width: CGFloat, height: CGFloat) -> [CGRect] {
-        let fixed = columns.reduce(0) { $0 + $1.width } + spacing * CGFloat(columns.count + 1)
+        let fixed = shownColumns.reduce(0) { $0 + Self.width(of: $1) } + spacing * CGFloat(shownColumns.count + 1)
         let flexible = max(width - fixed, 80)
         var x = spacing
-        return columns.map { c in
-            let w = c.width == 0 ? flexible : c.width
+        return columns.indices.map { i in
+            guard shownColumns.contains(i) else { return .zero }
+            let w = Self.width(of: i) == 0 ? flexible : Self.width(of: i)
             defer { x += w + spacing }
             return CGRect(x: x, y: 0, width: w, height: height)
         }
