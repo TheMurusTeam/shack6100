@@ -36,7 +36,8 @@ import X6100Kit
 @MainActor
 final class RadioPanelViewController: UIViewController, RadioObserver {
     @IBOutlet private var sMeterView: SMeterView!
-    @IBOutlet private var appButton: UIButton!
+    /// The App menu; none on the iPhone (Pocket), whose tabs choose the app.
+    @IBOutlet private var appButton: UIButton?
     @IBOutlet private var frequencyLabel: UILabel!
     @IBOutlet private var stepControl: UISegmentedControl!
     @IBOutlet private var modeControl: UISegmentedControl!
@@ -56,6 +57,10 @@ final class RadioPanelViewController: UIViewController, RadioObserver {
 
     /// The app chosen in the App menu.
     var onSelectApp: ((RadioApp) -> Void)?
+
+    /// Levels, when the screen shows its own sheet (the iPhone: levels,
+    /// AINR and AGC together); nil: the Levels popover.
+    var onShowLevels: ((UIButton) -> Void)?
 
     /// The app shown (the App button's title and the menu's check mark).
     var app: RadioApp = .voice {
@@ -112,7 +117,7 @@ final class RadioPanelViewController: UIViewController, RadioObserver {
         muteSwitch?.isOn = model.isMuted
         updateMuteButton()
 
-        appButton.showsMenuAsPrimaryAction = true
+        appButton?.showsMenuAsPrimaryAction = true
         updateAppButton()
 
         scanner.onState = { [weak self] in self?.updateScanButton() }
@@ -138,6 +143,7 @@ final class RadioPanelViewController: UIViewController, RadioObserver {
     /// "PHONE" (the app's name) and the menu of the apps, the current one checked. Only
     /// the title changes: the style is the XIB's (Attributes inspector).
     private func updateAppButton() {
+        guard let appButton else { return }
         let title = app.title
         appButton.setStyledTitle(title)
         appButton.menu = UIMenu(children: RadioApp.allCases.map { a in
@@ -308,7 +314,12 @@ final class RadioPanelViewController: UIViewController, RadioObserver {
     }
 
     private func updateScanButton() {
-        scanButton?.setStyledTitle(scanner.isRunning ? "Stop Scan" : "Scan AM")
+        // Short on the iPhone (Pocket), whose button is a quarter of the row.
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            scanButton?.setStyledTitle(scanner.isRunning ? "Stop" : "Scan")
+        } else {
+            scanButton?.setStyledTitle(scanner.isRunning ? "Stop Scan" : "Scan AM")
+        }
     }
 
     /// The scan options, as on the Mac: channels, wait, level, audio.
@@ -407,6 +418,10 @@ final class RadioPanelViewController: UIViewController, RadioObserver {
     }
 
     @IBAction func showLevels(_ sender: UIButton) {
+        if let onShowLevels {
+            onShowLevels(sender)
+            return
+        }
         LevelsViewController.present(from: sender, in: self)
     }
 

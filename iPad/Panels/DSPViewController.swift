@@ -13,17 +13,20 @@ import X6100Kit
 ///   - agcControl: UISegmentedControl (segments set in code) → agcChanged:
 ///   - ainrButton → toggleAINR:, ainrSlider → ainrLevelChanged:, ainrValue: UILabel
 ///   - noteLabel: UILabel
+/// Every outlet is optional: on the iPhone (Pocket) the quick buttons
+/// (PocketDSPBar.xib) have only the five buttons, and the Levels sheet
+/// (PocketDSPExtras.xib) only the AINR amount and AGC.
 @MainActor
 final class DSPViewController: UIViewController, RadioObserver {
-    @IBOutlet private var preButton: UIButton!
-    @IBOutlet private var attButton: UIButton!
-    @IBOutlet private var nbButton: UIButton!
-    @IBOutlet private var nrButton: UIButton!
-    @IBOutlet private var agcControl: UISegmentedControl!
-    @IBOutlet private var ainrButton: UIButton!
-    @IBOutlet private var ainrSlider: UISlider!
-    @IBOutlet private var ainrValue: UILabel!
-    @IBOutlet private var noteLabel: UILabel!
+    @IBOutlet private var preButton: UIButton?
+    @IBOutlet private var attButton: UIButton?
+    @IBOutlet private var nbButton: UIButton?
+    @IBOutlet private var nrButton: UIButton?
+    @IBOutlet private var agcControl: UISegmentedControl?
+    @IBOutlet private var ainrButton: UIButton?
+    @IBOutlet private var ainrSlider: UISlider?
+    @IBOutlet private var ainrValue: UILabel?
+    @IBOutlet private var noteLabel: UILabel?
 
     private var model: AppModel { .shared }
     private var radio: Radio { model.radio }
@@ -39,11 +42,11 @@ final class DSPViewController: UIViewController, RadioObserver {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        agcControl.removeAllSegments()
-        for (i, a) in Self.agcModes.enumerated() { agcControl.insertSegment(withTitle: a.title, at: i, animated: false) }
-        ainrSlider.minimumValue = Float(AppModel.noiseReductionRange.lowerBound)
-        ainrSlider.maximumValue = Float(AppModel.noiseReductionRange.upperBound)
-        ainrValue.font = .monospacedDigitSystemFont(ofSize: 17, weight: .regular)
+        agcControl?.removeAllSegments()
+        for (i, a) in Self.agcModes.enumerated() { agcControl?.insertSegment(withTitle: a.title, at: i, animated: false) }
+        ainrSlider?.minimumValue = Float(AppModel.noiseReductionRange.lowerBound)
+        ainrSlider?.maximumValue = Float(AppModel.noiseReductionRange.upperBound)
+        ainrValue?.font = .monospacedDigitSystemFont(ofSize: 17, weight: .regular)
         ainrObserver = NotificationCenter.default.addObserver(forName: AppModel.noiseReductionChanged, object: nil,
                                                               queue: .main) { [weak self] _ in
             MainActor.assumeIsolated { self?.update() }
@@ -75,7 +78,7 @@ final class DSPViewController: UIViewController, RadioObserver {
 
     @IBAction func ainrLevelChanged(_ sender: UISlider) {
         model.noiseReductionDB = Double(sender.value).rounded()
-        ainrValue.text = "\(Int(model.noiseReductionDB)) dB"
+        ainrValue?.text = "\(Int(model.noiseReductionDB)) dB"
     }
 
     private func toggle(_ f: RadioFunction) {
@@ -93,9 +96,23 @@ final class DSPViewController: UIViewController, RadioObserver {
 
     // MARK: Display
 
-    private func show(_ button: UIButton, title: String, on: Bool, enabled: Bool) {
+    private func show(_ button: UIButton?, title: String, on: Bool, enabled: Bool) {
+        guard let button else { return }
         var c: UIButton.Configuration = on ? .filled() : .gray()
         c.title = title
+        // One line: on the narrow iPhone "AINR" would wrap.
+        c.titleLineBreakMode = .byClipping
+        // iPhone: five buttons in a row; a slightly smaller title and
+        // narrower side insets, so "AINR" fits.
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            c.contentInsets.leading = 4
+            c.contentInsets.trailing = 4
+            c.titleTextAttributesTransformer = UIConfigurationTextAttributesTransformer { a in
+                var a = a
+                a.font = .systemFont(ofSize: 15, weight: .medium)
+                return a
+            }
+        }
         button.configuration = c
         button.isEnabled = enabled
     }
@@ -109,15 +126,15 @@ final class DSPViewController: UIViewController, RadioObserver {
         show(nbButton, title: "NB", on: f[.noiseBlanker] == true, enabled: free)
         show(nrButton, title: "NR", on: f[.noiseReduction] == true, enabled: free)
         show(ainrButton, title: "AINR", on: model.noiseReduction, enabled: free)
-        if !ainrSlider.isTracking { ainrSlider.value = Float(model.noiseReductionDB) }
-        ainrValue.text = "\(Int(model.noiseReductionDB)) dB"
+        if let s = ainrSlider, !s.isTracking { s.value = Float(model.noiseReductionDB) }
+        ainrValue?.text = "\(Int(model.noiseReductionDB)) dB"
 
         if let a = radio.agc, let i = Self.agcModes.firstIndex(of: a) {
-            agcControl.selectedSegmentIndex = i
+            agcControl?.selectedSegmentIndex = i
         } else {
-            agcControl.selectedSegmentIndex = UISegmentedControl.noSegment
+            agcControl?.selectedSegmentIndex = UISegmentedControl.noSegment
         }
-        agcControl.isEnabled = radio.canSetAGC && radio.agc != nil
+        agcControl?.isEnabled = radio.canSetAGC && radio.agc != nil
 
         var notes: [String] = []
         if !connected {
@@ -126,8 +143,8 @@ final class DSPViewController: UIViewController, RadioObserver {
             if !radio.hasFirmwareExtensions { notes.append("AGC needs the 1KO125 firmware") }
             if model.isDigitalApp { notes.append("The open app holds NB, NR and AINR") }
         }
-        noteLabel.text = notes.isEmpty ? nil : notes.joined(separator: "\n")
-        noteLabel.isHidden = notes.isEmpty
+        noteLabel?.text = notes.isEmpty ? nil : notes.joined(separator: "\n")
+        noteLabel?.isHidden = notes.isEmpty
     }
 
     // MARK: RadioObserver

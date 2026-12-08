@@ -24,7 +24,11 @@ final class ConnectViewController: UIViewController, RadioObserver {
     private var model: AppModel { .shared }
     private var radio: Radio { model.radio }
 
-    override var supportedInterfaceOrientations: UIInterfaceOrientationMask { .landscape }
+    /// Landscape on the iPad, portrait on the iPhone (the Pocket target
+    /// shares this class, with its own XIB).
+    override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
+        UIDevice.current.userInterfaceIdiom == .phone ? .portrait : .landscape
+    }
 
     override func viewDidLoad() {
         super.viewDidLoad()

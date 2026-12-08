@@ -46,7 +46,14 @@ final class ChannelsViewController: UITableViewController, UISearchResultsUpdati
         super.viewDidLoad()
         title = "Channels"
         tableView.allowsMultipleSelectionDuringEditing = true
-        tableView.rowHeight = 52
+        // 52 on the iPad; on the iPhone (Pocket) as tall as the name and
+        // details need (larger text and margins there).
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            tableView.rowHeight = UITableView.automaticDimension
+            tableView.estimatedRowHeight = 52
+        } else {
+            tableView.rowHeight = 52
+        }
         search.searchResultsUpdater = self
         search.obscuresBackgroundDuringPresentation = false
         search.searchBar.placeholder = "Name or kHz"

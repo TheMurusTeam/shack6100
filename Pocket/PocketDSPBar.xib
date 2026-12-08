@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="DSPViewController" customModuleProvider="target">
+            <connections>
+                <outlet property="ainrButton" destination="Db-157-158" id="Oc-177-178"/>
+                <outlet property="attButton" destination="Db-149-150" id="Oc-179-180"/>
+                <outlet property="nbButton" destination="Db-153-154" id="Oc-181-182"/>
+                <outlet property="nrButton" destination="Db-155-156" id="Oc-183-184"/>
+                <outlet property="preButton" destination="Db-151-152" id="Oc-185-186"/>
+                <outlet property="view" destination="Db-145-146" id="Oc-187-188"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Db-145-146">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="44"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="6" translatesAutoresizingMaskIntoConstraints="NO" id="Db-147-148">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<subviews>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Db-149-150">
+<rect key="frame" x="0" y="0" width="60" height="36"/>
+<buttonConfiguration key="configuration" style="gray" title="ATT"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+<connections><action selector="toggleAttenuator:" destination="-1" eventType="touchUpInside" id="Ac-159-160"/></connections>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Db-151-152">
+<rect key="frame" x="0" y="0" width="60" height="36"/>
+<buttonConfiguration key="configuration" style="gray" title="PRE"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+<connections><action selector="togglePreamp:" destination="-1" eventType="touchUpInside" id="Ac-161-162"/></connections>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Db-153-154">
+<rect key="frame" x="0" y="0" width="60" height="36"/>
+<buttonConfiguration key="configuration" style="gray" title="NB"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+<connections><action selector="toggleNoiseBlanker:" destination="-1" eventType="touchUpInside" id="Ac-163-164"/></connections>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Db-155-156">
+<rect key="frame" x="0" y="0" width="60" height="36"/>
+<buttonConfiguration key="configuration" style="gray" title="NR"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+<connections><action selector="toggleNoiseReduction:" destination="-1" eventType="touchUpInside" id="Ac-165-166"/></connections>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Db-157-158">
+<rect key="frame" x="0" y="0" width="60" height="36"/>
+<buttonConfiguration key="configuration" style="gray" title="AINR"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+<connections><action selector="toggleAINR:" destination="-1" eventType="touchUpInside" id="Ac-167-168"/></connections>
+</button>
+</subviews>
+</stackView>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="Db-147-148" firstAttribute="leading" secondItem="Db-145-146" secondAttribute="leading" constant="12" id="Rc-169-170"/>
+                <constraint firstItem="Db-145-146" firstAttribute="trailing" secondItem="Db-147-148" secondAttribute="trailing" constant="12" id="Rc-171-172"/>
+                <constraint firstItem="Db-147-148" firstAttribute="top" secondItem="Db-145-146" secondAttribute="top" constant="4" id="Rc-173-174"/>
+                <constraint firstItem="Db-145-146" firstAttribute="bottom" secondItem="Db-147-148" secondAttribute="bottom" constant="4" id="Rc-175-176"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGrayColor">
+            <color red="0.5568627451" green="0.5568627451" blue="0.57647058819999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

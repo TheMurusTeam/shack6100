@@ -19,7 +19,9 @@ final class BandViewController: UIViewController {
     private var radio: Radio { model.radio }
 
     /// Bands per row of buttons.
-    private static let perRow = 6
+    /// Bands per row: 6 on the iPad, 4 on the iPhone (Pocket), whose
+    /// narrower sheet would truncate the titles.
+    private static var perRow: Int { UIDevice.current.userInterfaceIdiom == .phone ? 4 : 6 }
 
     /// Shows it as a popover from `source`, sized to its content.
     static func present(from source: UIView, in host: UIViewController) {

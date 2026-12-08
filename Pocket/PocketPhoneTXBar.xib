@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PhoneTXBarViewController" customModuleProvider="target">
+            <connections>
+                <outlet property="micGainLabel" destination="Tx-203-204" id="Oc-223-224"/>
+                <outlet property="micGainSlider" destination="Tx-201-202" id="Oc-225-226"/>
+                <outlet property="micLevelBar" destination="Tx-195-196" id="Oc-227-228"/>
+                <outlet property="txButton" destination="Tx-197-198" id="Oc-229-230"/>
+                <outlet property="view" destination="Tx-189-190" id="Oc-231-232"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Tx-189-190">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="64"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="Tx-191-192">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" alignment="center" spacing="4" translatesAutoresizingMaskIntoConstraints="NO" id="Tx-193-194">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<subviews>
+<progressView opaque="NO" contentMode="scaleToFill" verticalHuggingPriority="750" translatesAutoresizingMaskIntoConstraints="NO" id="Tx-195-196">
+<rect key="frame" x="0" y="0" width="110" height="4"/><constraints><constraint firstAttribute="width" constant="110" id="Wc-205-206"/></constraints>
+</progressView>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Tx-197-198">
+<rect key="frame" x="0" y="8" width="110" height="48"/><constraints><constraint firstAttribute="width" constant="110" id="Wc-207-208"/><constraint firstAttribute="height" constant="48" id="Hc-209-210"/></constraints>
+<buttonConfiguration key="configuration" style="filled" title="TX"><fontDescription key="titleFontDescription" type="system" pointSize="20"/></buttonConfiguration>
+<connections><action selector="toggleTransmit:" destination="-1" eventType="touchUpInside" id="Ac-211-212"/></connections>
+</button>
+</subviews>
+</stackView>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Mic" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tx-199-200">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" pointSize="15"/><nil key="highlightedColor"/>
+</label>
+<slider opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" value="0.5" minValue="0.0" maxValue="1" translatesAutoresizingMaskIntoConstraints="NO" id="Tx-201-202">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<connections><action selector="micGainChanged:" destination="-1" eventType="valueChanged" id="Ac-213-214"/></connections>
+</slider>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="+0 dB" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Tx-203-204">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" pointSize="15"/><nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="Tx-191-192" firstAttribute="leading" secondItem="Tx-189-190" secondAttribute="leading" constant="12" id="Rc-215-216"/>
+                <constraint firstItem="Tx-189-190" firstAttribute="trailing" secondItem="Tx-191-192" secondAttribute="trailing" constant="12" id="Rc-217-218"/>
+                <constraint firstItem="Tx-191-192" firstAttribute="top" secondItem="Tx-189-190" secondAttribute="top" constant="4" id="Rc-219-220"/>
+                <constraint firstItem="Tx-189-190" firstAttribute="bottom" secondItem="Tx-191-192" secondAttribute="bottom" constant="4" id="Rc-221-222"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGrayColor">
+            <color red="0.5568627451" green="0.5568627451" blue="0.57647058819999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
