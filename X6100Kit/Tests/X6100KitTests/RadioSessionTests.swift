@@ -47,9 +47,9 @@ final class RadioSessionTests: XCTestCase {
         XCTAssertEqual(Session.Profile.phone(at: 7_100_000).mode, .fixed(.lsb))
         XCTAssertEqual(Session.Profile.phone(at: 7_100_000).filter, .edges(FilterEdges(low: 100, high: 3000)))
         XCTAssertEqual(Session.Profile.phone(at: 6_070_000).mode, .fixed(.am))
-        XCTAssertEqual(Session.Profile.phone(at: 6_070_000).filter, .edges(FilterEdges(low: 0, high: 3000)))
+        XCTAssertEqual(Session.Profile.phone(at: 6_070_000).filter, .edges(FilterEdges(low: 0, high: 5000)))
         XCTAssertEqual(Session.Profile.phone(at: 8_414_500).mode, .fixed(.am))
-        XCTAssertEqual(Session.Profile.phone(at: 8_414_500).filter, .edges(FilterEdges(low: 0, high: 3000)))
+        XCTAssertEqual(Session.Profile.phone(at: 8_414_500).filter, .edges(FilterEdges(low: 0, high: 5000)))
         XCTAssertEqual(Session.Bands.kind(of: 27_205_000), .cb)
         XCTAssertEqual(Session.Profile.phone(at: 27_205_000).mode, .fixed(.usb))
         XCTAssertEqual(Session.Profile.phone(at: 27_555_000).mode, .fixed(.usb))     // freeband
