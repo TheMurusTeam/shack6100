@@ -90,6 +90,22 @@ final class RadioSessionTests: XCTestCase {
         }
     }
 
+    /// SSTV: LSB-D on 40 m, USB-D on 20 m, following the frequency.
+    func testSSTVSideband() {
+        MainActor.assumeIsolated {
+            let fake = FakeX6100(frequency: 7_165_000, mode: .usbData)
+            let radio = connected(fake)
+            let session = Session(radio: radio)
+            session.enter(.sstv)
+            wait(3)
+            check(fake, mode: .lsbData, filter: (1000, 2500), nr: false, "SSTV on 40 m")
+            radio.setFrequency(14_230_000)
+            wait(3)
+            check(fake, mode: .usbData, filter: (1000, 2500), nr: false, "SSTV on 20 m")
+            session.exit()
+        }
+    }
+
     /// PHONE sets once: then the user's filter stays.
     func testPhoneThenUser() {
         MainActor.assumeIsolated {

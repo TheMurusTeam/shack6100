@@ -24,6 +24,10 @@ public final class RadioSettingsSession {
     public enum ModeRule: Equatable, Sendable {
         /// This mode (the others accepted too: CW-R in CW).
         case fixed(OperatingMode, alsoAccepted: Set<OperatingMode> = [])
+        /// A data mode on the sideband of the frequency the radio is on:
+        /// LSB-D below 10 MHz (but 60 m), USB-D above (SSTV, 2026-12-08).
+        /// Checked again when the frequency changes.
+        case dataBySideband
     }
 
     public enum FilterRule: Equatable, Sendable {
@@ -52,8 +56,10 @@ public final class RadioSettingsSession {
             Profile(mode: .fixed(mode), filter: filter.map { .edges($0) }, dspOff: true)
         }
 
-        /// SSTV: USB-D on every band, 1000–2500 Hz, DSP off.
-        public static let sstv = digital(.usbData, filter: FilterEdges(low: 1000, high: 2500))
+        /// SSTV: LSB-D on 80 and 40 m, USB-D from 20 m up (as the band's
+        /// voice sideband), 1000–2500 Hz, DSP off.
+        public static let sstv = Profile(mode: .dataBySideband, filter: .edges(FilterEdges(low: 1000, high: 2500)),
+                                         dspOff: true)
         public static let cw = Profile(mode: .fixed(.cw, alsoAccepted: [.cwr]), filter: .cwWidth(500), dspOff: false)
 
         /// PHONE's filters: SSB up to 3000 Hz, AM up to 5000 Hz (broadcast).
@@ -208,13 +214,22 @@ public final class RadioSettingsSession {
 
     /// The mode the app wants.
     private func wantedMode() -> OperatingMode? {
-        guard case .fixed(let m, _) = profile?.mode else { return nil }
-        return m
+        switch profile?.mode {
+        case .fixed(let m, _): return m
+        case .dataBySideband:
+            guard let f = radio.frequency else { return nil }
+            return Bands.sideband(at: f) == .lsb ? .lsbData : .usbData
+        case nil: return nil
+        }
     }
 
     private func accepts(_ m: OperatingMode?) -> Bool {
-        guard case .fixed(let mode, let also) = profile?.mode, let m else { return false }
-        return m == mode || also.contains(m)
+        guard let m else { return false }
+        switch profile?.mode {
+        case .fixed(let mode, let also): return m == mode || also.contains(m)
+        case .dataBySideband: return m == wantedMode()
+        case nil: return false
+        }
     }
 
     /// The radio left the app's mode (a band change brings the band's own
@@ -380,6 +395,9 @@ extension RadioSettingsSession: RadioObserver {
             // Only after the last of a series of changes (tuning steps).
             guard let self, g == self.generation, change == self.frequencyChanges, self.profile != nil else { return }
             self.radio.readMode()
+            // SSTV: the sideband may change with the frequency even if the
+            // radio's mode did not.
+            if case .dataBySideband = self.profile?.mode { self.keepMode() }
         }
     }
 }
