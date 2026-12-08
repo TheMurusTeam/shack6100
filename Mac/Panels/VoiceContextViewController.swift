@@ -83,7 +83,7 @@ final class VoiceContextViewController: PanelViewController {
         NotificationCenter.default.addObserver(self, selector: #selector(layOutScopes),
                                                name: NSView.frameDidChangeNotification, object: view)
         // Coming from another app: the mode and filter of the band (USB/LSB
-        // 100–3000 on an amateur or CB band, AM 0–3000 elsewhere); then the
+        // 100–3000 on an amateur or CB band, AM 0–5000 elsewhere); then the
         // user's. Not at connection.
         AppModel.shared.session.enterPhone()
         let timer = Timer(timeInterval: Self.frameInterval, repeats: true) { [weak self] timer in

@@ -15,7 +15,7 @@ import Dispatch
 ///   `onFilterFailed` is called.
 /// - PHONE (`enterPhone`), only when coming from another app: on an amateur
 ///   or CB band LSB (below 10 MHz, but 60 m) or USB, 100–3000 Hz;
-///   elsewhere AM, 0–3000 Hz (2026-12-04). Then the user's. The same on a
+///   elsewhere AM, 0–5000 Hz (2026-12-08; 0–3000 before). Then the user's. The same on a
 ///   band PHONE goes to for the first time (`enterPhoneBand`, BandMemory).
 ///
 /// The filter needs 1KO125 (7E 01): without it the filter is left alone.
@@ -56,12 +56,12 @@ public final class RadioSettingsSession {
         public static let sstv = digital(.usbData, filter: FilterEdges(low: 1000, high: 2500))
         public static let cw = Profile(mode: .fixed(.cw, alsoAccepted: [.cwr]), filter: .cwWidth(500), dspOff: false)
 
-        /// PHONE's filters: SSB and AM up to 3000 Hz.
+        /// PHONE's filters: SSB up to 3000 Hz, AM up to 5000 Hz (broadcast).
         public static let phoneSSBFilter = FilterEdges(low: 100, high: 3000)
-        public static let phoneAMFilter = FilterEdges(low: 0, high: 3000)
+        public static let phoneAMFilter = FilterEdges(low: 0, high: 5000)
 
         /// PHONE on `hz`: set once, the DSP the user's. Amateur and CB
-        /// bands: the sideband, 100–3000 Hz; elsewhere AM, 0–3000 Hz.
+        /// bands: the sideband, 100–3000 Hz; elsewhere AM, 0–5000 Hz.
         public static func phone(at hz: Int) -> Profile {
             switch Bands.kind(of: hz) {
             case .amateur, .cb:

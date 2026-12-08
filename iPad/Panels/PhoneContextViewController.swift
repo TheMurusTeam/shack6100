@@ -74,7 +74,7 @@ final class PhoneContextViewController: UIViewController, RadioObserver {
         setUpDXCluster()
         setUpBandConditions()
         // Coming from another app: the mode and filter of the band (USB/LSB
-        // 100–3000 on an amateur or CB band, AM 0–3000 elsewhere); then the
+        // 100–3000 on an amateur or CB band, AM 0–5000 elsewhere); then the
         // user's. Not at connection. As the Mac's VoiceContextViewController.
         AppModel.shared.session.enterPhone()
     }
