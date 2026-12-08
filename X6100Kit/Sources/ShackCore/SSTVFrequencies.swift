@@ -1,7 +1,7 @@
 import Foundation
 
 /// The usual SSTV calling frequencies (dial, kHz), for the footer's band
-/// popup. SSTV is always USB-D here (RadioSettingsSession.Profile.sstv):
+/// popup. SSTV is LSB-D on 80 and 40 m, USB-D above (RadioSettingsSession.Profile.sstv):
 /// choosing one only tunes.
 public enum SSTVFrequencies {
     public struct Entry: Equatable, Sendable {

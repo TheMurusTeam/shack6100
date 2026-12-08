@@ -12,7 +12,7 @@ import X6100Kit
 ///   - modeButton: UIButton (menu filled in code: the 7 TX modes)
 ///   - bandButton: "SSTV Freq", right of TX and styled as it (menu filled
 ///     in code: the SSTV frequencies, SSTVFrequencies, the one the dial is
-///     on ticked); choosing one only tunes (the app keeps USB-D)
+///     on ticked); choosing one only tunes (the app keeps LSB-D / USB-D)
 ///   - callField: UITextField → callEdited: (Editing Changed): DX call, {CALL}
 ///   - levelSlider → levelChanged:, levelLabel: "−10 dB"
 ///   - infoLabel: size and time on the air; while sending the time left and
@@ -203,7 +203,7 @@ final class SSTVTXBarViewController: UIViewController, RadioObserver, UITextFiel
         let here = SSTVFrequencies.entry(at: radio.frequency)
         b.menu = UIMenu(children: SSTVFrequencies.all.map { e in
             UIAction(title: e.title, state: e == here ? .on : .off) { [weak self] _ in
-                self?.radio.setFrequency(e.hz)                 // the app keeps USB-D
+                self?.radio.setFrequency(e.hz)                 // the app keeps LSB-D / USB-D
             }
         })
         b.showsMenuAsPrimaryAction = true

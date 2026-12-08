@@ -119,7 +119,7 @@ final class SSTVTXBarViewController: PanelViewController {
     @IBAction func bandChosen(_ sender: NSPopUpButton) {
         let i = sender.indexOfSelectedItem - 1
         guard SSTVFrequencies.all.indices.contains(i) else { return }
-        radio.setFrequency(SSTVFrequencies.all[i].hz)     // the app keeps USB-D
+        radio.setFrequency(SSTVFrequencies.all[i].hz)     // the app keeps LSB-D / USB-D
         updateBandPopup()
     }
 

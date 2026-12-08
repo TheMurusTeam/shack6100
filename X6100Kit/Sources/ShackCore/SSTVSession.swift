@@ -97,7 +97,7 @@ public final class SSTVSession: RadioObserver {
         receiver.denoise = denoise
         receiver.discardGarbage = discardGarbage
         self.receiver = receiver
-        // USB-D on every band, 1000–2500 Hz, NR, NB and notch off.
+        // LSB-D on 80 and 40 m, USB-D above, 1000–2500 Hz, NR, NB and notch off.
         model.session.enter(.sstv)
         let gate = rxGate
         radio.audio.setSink { samples in

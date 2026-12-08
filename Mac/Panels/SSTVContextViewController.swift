@@ -295,7 +295,7 @@ final class SSTVContextViewController: PanelViewController {
             SSTVNeuralDenoiser.modelURL = Bundle.main.url(forResource: "sstv_dnn", withExtension: "bin")
         }
         receiver.denoise = denoise
-        // USB-D on every band, 1000–2500 Hz, NR, NB and notch off while it
+        // LSB-D on 80 and 40 m, USB-D above, 1000–2500 Hz, NR, NB and notch off while it
         // is open.
         AppModel.shared.session.enter(.sstv)
         receiver.discardGarbage = discardGarbage
