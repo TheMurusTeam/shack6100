@@ -12,6 +12,9 @@ final class BandConditionsView: UIView {
     var locator = "" { didSet { if locator != oldValue { setNeedsDisplay() } } }
     var error: String? { didSet { setNeedsDisplay() } }
 
+    /// The text under the picture instead of on its right: the iPhone's
+    /// BANDS (Pocket), set in PocketBands.xib. Off on the iPad.
+    @IBInspectable var stacked: Bool = false { didSet { setNeedsDisplay() } }
     @IBInspectable var titleColor: UIColor = .secondaryLabel
     @IBInspectable var textColor: UIColor = .label
     @IBInspectable var goodColor: UIColor = UIColor(red: 0.3, green: 0.85, blue: 0.4, alpha: 1)
@@ -78,9 +81,9 @@ final class BandConditionsView: UIView {
             }
         }
 
-        // Right column.
-        let x = max(bounds.width * 0.55, 300)
-        var y = top
+        // Right column (under the groups, stacked).
+        let x = stacked ? 8 : max(bounds.width * 0.55, 300)
+        var y = stacked ? top + 4 * rowH + (isDay == nil ? 8 : 0) + 14 : top
         func line(_ s: String, size: CGFloat = 13, weight: UIFont.Weight = .regular, color: UIColor? = nil) {
             draw(s, at: CGPoint(x: x, y: y), size: size, weight: weight, color: color ?? textColor)
             y += size + 8

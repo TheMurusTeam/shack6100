@@ -90,9 +90,25 @@ final class MUFMapView: YUpView {
     @IBInspectable var oceanColor: UIColor = UIColor(red: 0.05, green: 0.10, blue: 0.17, alpha: 1)
     @IBInspectable var landColor: UIColor = UIColor(red: 0.20, green: 0.24, blue: 0.29, alpha: 1)
     @IBInspectable var coastColor: UIColor = UIColor(red: 0.35, green: 0.40, blue: 0.47, alpha: 1)
+    /// The text under the picture instead of on its right: the iPhone's
+    /// BANDS (Pocket), set in PocketBands.xib. Off on the iPad.
+    @IBInspectable var stacked: Bool = false { didSet { setNeedsDisplay() } }
 
     /// The latitudes shown (no Antarctica, little Arctic).
     static let latitudes = -60.0 ... 80.0
+
+    /// The map: as tall as the view, on the left; stacked (the iPhone), as
+    /// wide as the view, at the top (y up).
+    static func mapRect(in bounds: CGRect, lat: ClosedRange<Double>, stacked: Bool) -> CGRect {
+        let span = lat.upperBound - lat.lowerBound
+        if stacked {
+            let w = bounds.width - 8
+            let h = (w * span / 360).rounded()
+            return CGRect(x: 4, y: bounds.height - 4 - h, width: w, height: h)
+        }
+        let h = bounds.height - 8
+        return CGRect(x: 4, y: 4, width: (h * 360 / span).rounded(), height: h)
+    }
 
     /// MUF colour, by the highest band it opens.
     static func color(_ muf: Double) -> UIColor {
@@ -111,8 +127,7 @@ final class MUFMapView: YUpView {
     override func drawYUp(_ ctx: CGContext) {
         let now = Date()
         let lat = Self.latitudes
-        let h = bounds.height - 8
-        let map = CGRect(x: 4, y: 4, width: (h * 360 / (lat.upperBound - lat.lowerBound)).rounded(), height: h)
+        let map = Self.mapRect(in: bounds, lat: lat, stacked: stacked)
         WorldLand.draw(in: map, lat: lat, now: now, ctx: ctx, ocean: oceanColor, land: landColor, coast: coastColor)
 
         let me = locator.isEmpty ? nil : Maidenhead.coordinates(locator)
@@ -141,9 +156,9 @@ final class MUFMapView: YUpView {
         if let me { stationCross(at: WorldLand.point(me.latitude, me.longitude, in: map, lat: lat)) }
         ctx.restoreGState()
 
-        // Right column, from the top.
-        let x = map.maxX + 16
-        var y = bounds.height - 18
+        // Right column, from the top (under the map, stacked).
+        let x = stacked ? 8 : map.maxX + 16
+        var y = stacked ? map.minY - 22 : bounds.height - 18
         func line(_ s: String, size: CGFloat = 12, weight: UIFont.Weight = .regular, color: UIColor? = nil) {
             text(s, at: CGPoint(x: x, y: y), size: size, weight: weight, color: color ?? textColor)
             y -= 16
@@ -202,6 +217,9 @@ final class IonosphereMapView: YUpView {
     @IBInspectable var titleColor: UIColor = .secondaryLabel
     @IBInspectable var textColor: UIColor = .label
     @IBInspectable var backColor: UIColor = UIColor(red: 0.05, green: 0.10, blue: 0.17, alpha: 1)
+    /// The text under the picture instead of on its right: the iPhone's
+    /// BANDS (Pocket), set in PocketBands.xib. Off on the iPad.
+    @IBInspectable var stacked: Bool = false { didSet { setNeedsDisplay() } }
 
     /// foF2 class n (n to n + 1 MHz): blue (low) to red (high).
     static func color(_ n: Int) -> UIColor {
@@ -247,8 +265,7 @@ final class IonosphereMapView: YUpView {
     override func drawYUp(_ ctx: CGContext) {
         let now = Date()
         let lat = MUFMapView.latitudes
-        let h = bounds.height - 8
-        let rect = CGRect(x: 4, y: 4, width: (h * 360 / (lat.upperBound - lat.lowerBound)).rounded(), height: h)
+        let rect = MUFMapView.mapRect(in: bounds, lat: lat, stacked: stacked)
         let me = locator.isEmpty ? nil : Maidenhead.coordinates(locator)
 
         ctx.saveGState()
@@ -268,9 +285,9 @@ final class IonosphereMapView: YUpView {
         if let me { stationCross(at: WorldLand.point(me.latitude, me.longitude, in: rect, lat: lat)) }
         ctx.restoreGState()
 
-        // Right column.
-        let x = rect.maxX + 16
-        var y = bounds.height - 18
+        // Right column (under the map, stacked).
+        let x = stacked ? 8 : rect.maxX + 16
+        var y = stacked ? rect.minY - 22 : bounds.height - 18
         func line(_ s: String, size: CGFloat = 12, weight: UIFont.Weight = .regular, color: UIColor? = nil) {
             text(s, at: CGPoint(x: x, y: y), size: size, weight: weight, color: color ?? textColor)
             y -= 16
@@ -328,6 +345,9 @@ final class SpaceWeatherView: YUpView {
     @IBInspectable var textColor: UIColor = .label
     @IBInspectable var plotColor: UIColor = UIColor(red: 0.05, green: 0.10, blue: 0.17, alpha: 1)
     @IBInspectable var gridColor: UIColor = UIColor(white: 1, alpha: 0.12)
+    /// The text under the picture instead of on its right: the iPhone's
+    /// BANDS (Pocket), set in PocketBands.xib. Off on the iPad.
+    @IBInspectable var stacked: Bool = false { didSet { setNeedsDisplay() } }
 
     static let quiet = UIColor(red: 0.35, green: 0.80, blue: 0.40, alpha: 1)
     static let unsettled = UIColor(red: 1.00, green: 0.80, blue: 0.25, alpha: 1)
@@ -343,7 +363,10 @@ final class SpaceWeatherView: YUpView {
 
     override func drawYUp(_ ctx: CGContext) {
         let h = bounds.height
-        let chartTop = h - 18, chartBottom: CGFloat = 16
+        // Stacked (the iPhone): the two charts side by side at the top, 140
+        // high, the text under them.
+        let chartTop = h - 18
+        let chartBottom: CGFloat = stacked ? max(h - 18 - 140, 16) : 16
         if kp.isEmpty, xray.isEmpty, scales == nil {
             text(error.map { "Space weather not available: \($0)" } ?? "Loading space weather…",
                  at: CGPoint(x: 8, y: h - 20), size: 12, color: titleColor)
@@ -351,7 +374,8 @@ final class SpaceWeatherView: YUpView {
         }
 
         // Kp, 7 days.
-        let kr = CGRect(x: 4, y: chartBottom, width: 250, height: chartTop - chartBottom)
+        let chartW: CGFloat = stacked ? ((bounds.width - 8 - 12) / 2).rounded(.down) : 250
+        let kr = CGRect(x: 4, y: chartBottom, width: chartW, height: chartTop - chartBottom)
         text("Kp · 7 days", at: CGPoint(x: kr.minX + 2, y: chartTop + 2), size: 10, weight: .semibold, color: titleColor)
         plot(kr)
         let inner = kr.insetBy(dx: 4, dy: 4)
@@ -380,14 +404,14 @@ final class SpaceWeatherView: YUpView {
             while day <= last {
                 if day >= start {
                     let x = inner.minX + CGFloat(day.timeIntervalSince(start) / (3 * 3600)) * barW
-                    text(f.string(from: day), at: CGPoint(x: x, y: 2), size: 9, color: titleColor, centered: true)
+                    text(f.string(from: day), at: CGPoint(x: x, y: chartBottom - 14), size: 9, color: titleColor, centered: true)
                 }
                 day = day.addingTimeInterval(86400)
             }
         }
 
         // X-ray, 6 hours, log 1e-8…1e-3.
-        let xr = CGRect(x: kr.maxX + 12, y: chartBottom, width: 200, height: chartTop - chartBottom)
+        let xr = CGRect(x: kr.maxX + 12, y: chartBottom, width: stacked ? chartW : 200, height: chartTop - chartBottom)
         text("X-rays · 6 hours", at: CGPoint(x: xr.minX + 2, y: chartTop + 2), size: 10, weight: .semibold, color: titleColor)
         plot(xr)
         let xi = xr.insetBy(dx: 4, dy: 4)
@@ -414,13 +438,13 @@ final class SpaceWeatherView: YUpView {
             path.lineWidth = 1.25
             UIColor(red: 1.0, green: 0.65, blue: 0.25, alpha: 1).setStroke()
             path.stroke()
-            text("−6 h", at: CGPoint(x: xi.minX, y: 2), size: 9, color: titleColor)
-            text("now", at: CGPoint(x: xi.maxX, y: 2), size: 9, color: titleColor, right: true)
+            text("−6 h", at: CGPoint(x: xi.minX, y: chartBottom - 14), size: 9, color: titleColor)
+            text("now", at: CGPoint(x: xi.maxX, y: chartBottom - 14), size: 9, color: titleColor, right: true)
         }
 
-        // Right column.
-        let x = xr.maxX + 14
-        var y = h - 26
+        // Right column (under the charts, stacked).
+        let x = stacked ? 8 : xr.maxX + 14
+        var y = stacked ? chartBottom - 40 : h - 26
         if let sc = scales {
             var bx = x
             for (name, n) in [("R", sc.r), ("S", sc.s), ("G", sc.g)] {

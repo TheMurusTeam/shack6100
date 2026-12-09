@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="DSCContextViewController" customModuleProvider="target">
+            <connections>
+                <outlet property="channelButton" destination="Dc-111-112" id="Oc-173-174"/>
+                <outlet property="clearButton" destination="Dc-115-116" id="Oc-175-176"/>
+                <outlet property="detailFrame" destination="Dc-125-126" id="Oc-177-178"/>
+                <outlet property="filterButton" destination="Dc-113-114" id="Oc-179-180"/>
+                <outlet property="listFrame" destination="Dc-123-124" id="Oc-181-182"/>
+                <outlet property="pageControl" destination="Dc-119-120" id="Oc-183-184"/>
+                <outlet property="view" destination="Dc-105-106" id="Oc-185-186"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Dc-105-106">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="500"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Dc-107-108">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Dc-109-110">
+<rect key="frame" x="0" y="0" width="100" height="34"/>
+<edgeInsets key="layoutMargins" top="0.0" left="12" bottom="0.0" right="12"/>
+<subviews>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dc-111-112">
+<rect key="frame" x="0" y="0" width="60" height="36"/>
+<buttonConfiguration key="configuration" style="gray" title="Channel"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dc-113-114">
+<rect key="frame" x="0" y="0" width="110" height="32"/><constraints><constraint firstAttribute="width" constant="110" id="Wc-129-130"/><constraint firstAttribute="height" constant="32" id="Hc-131-132"/></constraints>
+<buttonConfiguration key="configuration" style="gray" title="Filter"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Dc-115-116">
+<rect key="frame" x="0" y="0" width="36" height="32"/><constraints><constraint firstAttribute="width" constant="36" id="Wc-135-136"/><constraint firstAttribute="height" constant="32" id="Hc-137-138"/></constraints>
+<buttonConfiguration key="configuration" style="plain" image="trash" catalog="system"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+<connections><action selector="clearCalls:" destination="-1" eventType="touchUpInside" id="Ac-139-140"/></connections>
+</button>
+</subviews><constraints><constraint firstAttribute="height" constant="34" id="Hc-141-142"/></constraints>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Dc-117-118">
+<rect key="frame" x="0" y="0" width="100" height="32"/>
+<edgeInsets key="layoutMargins" top="0.0" left="12" bottom="0.0" right="12"/>
+<subviews>
+<segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Dc-119-120">
+<rect key="frame" x="0" y="0" width="100" height="32"/><constraints><constraint firstAttribute="height" constant="32" id="Hc-143-144"/></constraints>
+<segments><segment title="First"/><segment title="Second"/></segments>
+<connections><action selector="pageChanged:" destination="-1" eventType="valueChanged" id="Ac-145-146"/></connections>
+</segmentedControl>
+</subviews><constraints><constraint firstAttribute="height" constant="32" id="Hc-147-148"/></constraints>
+</stackView>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dc-121-122">
+<rect key="frame" x="0" y="0" width="393" height="380"/>
+<subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dc-123-124">
+<rect key="frame" x="0" y="0" width="393" height="380"/>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+</view>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Dc-125-126">
+<rect key="frame" x="0" y="0" width="393" height="380"/>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+</view>
+</subviews>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+<constraints><constraint firstItem="Dc-123-124" firstAttribute="leading" secondItem="Dc-121-122" secondAttribute="leading" id="Oc-149-150"/><constraint firstItem="Dc-123-124" firstAttribute="trailing" secondItem="Dc-121-122" secondAttribute="trailing" id="Oc-151-152"/><constraint firstItem="Dc-123-124" firstAttribute="top" secondItem="Dc-121-122" secondAttribute="top" id="Oc-153-154"/><constraint firstItem="Dc-123-124" firstAttribute="bottom" secondItem="Dc-121-122" secondAttribute="bottom" id="Oc-155-156"/><constraint firstItem="Dc-125-126" firstAttribute="leading" secondItem="Dc-121-122" secondAttribute="leading" id="Oc-157-158"/><constraint firstItem="Dc-125-126" firstAttribute="trailing" secondItem="Dc-121-122" secondAttribute="trailing" id="Oc-159-160"/><constraint firstItem="Dc-125-126" firstAttribute="top" secondItem="Dc-121-122" secondAttribute="top" id="Oc-161-162"/><constraint firstItem="Dc-125-126" firstAttribute="bottom" secondItem="Dc-121-122" secondAttribute="bottom" id="Oc-163-164"/></constraints>
+</view>
+</subviews>
+</stackView>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="Dc-107-108" firstAttribute="leading" secondItem="Dc-105-106" secondAttribute="leading" constant="0" id="Rc-165-166"/>
+                <constraint firstItem="Dc-105-106" firstAttribute="trailing" secondItem="Dc-107-108" secondAttribute="trailing" constant="0" id="Rc-167-168"/>
+                <constraint firstItem="Dc-107-108" firstAttribute="top" secondItem="Dc-105-106" secondAttribute="top" constant="4" id="Rc-169-170"/>
+                <constraint firstItem="Dc-105-106" firstAttribute="bottom" secondItem="Dc-107-108" secondAttribute="bottom" constant="4" id="Rc-171-172"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="trash" catalog="system" width="117" height="128"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGrayColor">
+            <color red="0.5568627451" green="0.5568627451" blue="0.57647058819999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

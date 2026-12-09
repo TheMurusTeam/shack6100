@@ -35,7 +35,9 @@ final class CWContextViewController: UIViewController, AppPanel {
     let cw = CWSession()
     private var closed = false
 
-    static let textFont = UIFont.monospacedSystemFont(ofSize: 15, weight: .regular)
+    /// 15 points on the iPad, 13 on the iPhone (Pocket).
+    static let textFont = UIFont.monospacedSystemFont(ofSize: UIDevice.current.userInterfaceIdiom == .phone ? 13 : 15,
+                                                      weight: .regular)
 
     var scopePanel: UIViewController? { nil }
 

@@ -11,7 +11,7 @@ import X6100Kit
 ///     Auto, Hold, Clear, Map; the PSK Reporter map in a sheet);
 ///   - the TX bar: the iPad's FTxTXBarViewController with PocketFTxTXBar.xib.
 @MainActor
-final class PocketFT8ViewController: UIViewController {
+final class PocketFT8ViewController: UIViewController, PocketAppBody {
     private let strip = RadioPanelViewController(nibName: "PocketRadioStrip", bundle: nil)
     private let panel = FTxContextViewController(nibName: "PocketFTxPanel", bundle: nil)
     private lazy var txBar = FTxTXBarViewController(panel: panel, nibName: "PocketFTxTXBar")

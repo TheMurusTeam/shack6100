@@ -24,24 +24,27 @@ import X6100Kit
 ///   - mufView: MUFMapView, ionosphereView: IonosphereMapView,
 ///     spaceWeatherView: SpaceWeatherView
 /// The tab views share the same place; one shows at a time.
+/// All outlets are optional: the iPhone's BANDS (Pocket, PocketBands.xib)
+/// has no tab control and no AF scopes; there every area shows, one under
+/// the other, and the activity is kept up to date.
 @MainActor
 final class PhoneContextViewController: UIViewController, RadioObserver {
-    @IBOutlet private var oscilloscopeView: AFOscilloscopeView!
-    @IBOutlet private var spectrumView: AFSpectrumView!
-    @IBOutlet private var tabsControl: UISegmentedControl!
-    @IBOutlet private var dxPanel: UIView!
-    @IBOutlet private var dxShowSwitch: UISwitch!
-    @IBOutlet private var dxClusterSwitch: UISwitch!
-    @IBOutlet private var dxRBNCWSwitch: UISwitch!
-    @IBOutlet private var dxRBNDigitalSwitch: UISwitch!
-    @IBOutlet private var dxNodeButton: UIButton!
-    @IBOutlet private var dxAgeButton: UIButton!
-    @IBOutlet private var dxStatusLabel: UILabel!
-    @IBOutlet private var activityView: BandActivityView!
-    @IBOutlet private var bandConditionsView: BandConditionsView!
-    @IBOutlet private var mufView: MUFMapView!
-    @IBOutlet private var ionosphereView: IonosphereMapView!
-    @IBOutlet private var spaceWeatherView: SpaceWeatherView!
+    @IBOutlet private var oscilloscopeView: AFOscilloscopeView?
+    @IBOutlet private var spectrumView: AFSpectrumView?
+    @IBOutlet private var tabsControl: UISegmentedControl?
+    @IBOutlet private var dxPanel: UIView?
+    @IBOutlet private var dxShowSwitch: UISwitch?
+    @IBOutlet private var dxClusterSwitch: UISwitch?
+    @IBOutlet private var dxRBNCWSwitch: UISwitch?
+    @IBOutlet private var dxRBNDigitalSwitch: UISwitch?
+    @IBOutlet private var dxNodeButton: UIButton?
+    @IBOutlet private var dxAgeButton: UIButton?
+    @IBOutlet private var dxStatusLabel: UILabel?
+    @IBOutlet private var activityView: BandActivityView?
+    @IBOutlet private var bandConditionsView: BandConditionsView?
+    @IBOutlet private var mufView: MUFMapView?
+    @IBOutlet private var ionosphereView: IonosphereMapView?
+    @IBOutlet private var spaceWeatherView: SpaceWeatherView?
 
     private var radio: Radio { AppModel.shared.radio }
     private let analyzer = AFAnalyzer()
@@ -55,14 +58,18 @@ final class PhoneContextViewController: UIViewController, RadioObserver {
     private var dx: DXClusterModel { DXClusterModel.shared }
 
     /// The tabs, in order: identifier (saved, as on the Mac), title, view.
-    private lazy var tabs: [(id: String, title: String, view: UIView)] = [
-        ("dx", "DX Cluster", dxPanel),
-        ("activity", "Activity", activityView),
-        ("bands", "Bands", bandConditionsView),
-        ("muf", "MUF", mufView),
-        ("iono", "Ionosphere", ionosphereView),
-        ("spacewx", "Space Wx", spaceWeatherView),
-    ]
+    /// Those the XIB has (all of them on the iPad).
+    private lazy var tabs: [(id: String, title: String, view: UIView)] = {
+        let all: [(String, String, UIView?)] = [
+            ("dx", "DX Cluster", dxPanel),
+            ("activity", "Activity", activityView),
+            ("bands", "Bands", bandConditionsView),
+            ("muf", "MUF", mufView),
+            ("iono", "Ionosphere", ionosphereView),
+            ("spacewx", "Space Wx", spaceWeatherView),
+        ]
+        return all.compactMap { t in t.2.map { (id: t.0, title: t.1, view: $0) } }
+    }()
     private static let tabKey = "PhoneInfoTab"
 
     override func viewDidLoad() {
@@ -92,6 +99,12 @@ final class PhoneContextViewController: UIViewController, RadioObserver {
     // MARK: Info tabs
 
     private func setUpTabs() {
+        // No tab control (the iPhone's BANDS, PocketBands.xib): all the
+        // areas show, one under the other.
+        guard let tabsControl else {
+            for t in tabs { t.view.isHidden = false }
+            return
+        }
         tabsControl.removeAllSegments()
         for (i, t) in tabs.enumerated() { tabsControl.insertSegment(withTitle: t.title, at: i, animated: false) }
         let saved = UserDefaults.standard.string(forKey: Self.tabKey) ?? "bands"
@@ -108,31 +121,32 @@ final class PhoneContextViewController: UIViewController, RadioObserver {
     private func showTab(_ i: Int) {
         guard tabs.indices.contains(i) else { return }
         for (j, t) in tabs.enumerated() { t.view.isHidden = j != i }
-        tabsControl.selectedSegmentIndex = i
+        tabsControl?.selectedSegmentIndex = i
         updateActivity()
     }
 
     private var shownTab: String? {
-        tabs.indices.contains(tabsControl.selectedSegmentIndex) ? tabs[tabsControl.selectedSegmentIndex].id : nil
+        guard let c = tabsControl else { return nil }
+        return tabs.indices.contains(c.selectedSegmentIndex) ? tabs[c.selectedSegmentIndex].id : nil
     }
 
     // MARK: DX Cluster
 
     private func setUpDXCluster() {
         dx.start()
-        dxStatusLabel.numberOfLines = 4
-        dxStatusLabel.font = .systemFont(ofSize: 12)
+        dxStatusLabel?.numberOfLines = 4
+        dxStatusLabel?.font = .systemFont(ofSize: 12)
         observe(DXClusterModel.stateChanged) { $0.syncDXCluster() }
         observe(DXClusterModel.spotsChanged) { $0.syncDXCluster() }
         syncDXCluster()
     }
 
     private func syncDXCluster() {
-        dxShowSwitch.isOn = dx.showSpots
-        dxClusterSwitch.isOn = dx.useCluster
-        dxRBNCWSwitch.isOn = dx.useRBNCW
-        dxRBNDigitalSwitch.isOn = dx.useRBNDigital
-        dxStatusLabel.text = dx.statusText
+        dxShowSwitch?.isOn = dx.showSpots
+        dxClusterSwitch?.isOn = dx.useCluster
+        dxRBNCWSwitch?.isOn = dx.useRBNCW
+        dxRBNDigitalSwitch?.isOn = dx.useRBNDigital
+        dxStatusLabel?.text = dx.statusText
         makeMenus()
         updateActivity()
     }
@@ -162,18 +176,18 @@ final class PhoneContextViewController: UIViewController, RadioObserver {
             })
         }
         items.append(UIMenu(options: .displayInline, children: edit))
-        dxNodeButton.menu = UIMenu(children: items)
-        dxNodeButton.showsMenuAsPrimaryAction = true
-        dxNodeButton.setTitle(current.map { "Node: \($0.name)" } ?? "Node", for: .normal)
+        dxNodeButton?.menu = UIMenu(children: items)
+        dxNodeButton?.showsMenuAsPrimaryAction = true
+        dxNodeButton?.setTitle(current.map { "Node: \($0.name)" } ?? "Node", for: .normal)
 
-        dxAgeButton.menu = UIMenu(children: DXClusterModel.ages.map { m in
+        dxAgeButton?.menu = UIMenu(children: DXClusterModel.ages.map { m in
             UIAction(title: "Last \(m) min", state: m == dx.maxAgeMinutes ? .on : .off) { [weak self] _ in
                 self?.dx.maxAgeMinutes = m
                 self?.syncDXCluster()
             }
         })
-        dxAgeButton.showsMenuAsPrimaryAction = true
-        dxAgeButton.setTitle("Last \(dx.maxAgeMinutes) min", for: .normal)
+        dxAgeButton?.showsMenuAsPrimaryAction = true
+        dxAgeButton?.setTitle("Last \(dx.maxAgeMinutes) min", for: .normal)
     }
 
     @IBAction func dxShowChanged(_ sender: UISwitch) {
@@ -220,7 +234,7 @@ final class PhoneContextViewController: UIViewController, RadioObserver {
 
     /// The Activity tab, only while it shows (the spots change often).
     private func updateActivity() {
-        guard shownTab == "activity" else { return }
+        guard tabsControl == nil || shownTab == "activity", let activityView else { return }
         let call = (radio.station?.callsign ?? "").trimmingCharacters(in: .whitespaces)
         let from = call.isEmpty ? nil : DXCC.shared.lookup(call)?.continent
         activityView.from = from
@@ -244,9 +258,9 @@ final class PhoneContextViewController: UIViewController, RadioObserver {
         // Day/night, the next change and the night shading move on by themselves.
         let t = Timer(timeInterval: 60, repeats: true) { [weak self] _ in
             MainActor.assumeIsolated {
-                self?.bandConditionsView.setNeedsDisplay()
-                self?.mufView.setNeedsDisplay()
-                self?.ionosphereView.setNeedsDisplay()
+                self?.bandConditionsView?.setNeedsDisplay()
+                self?.mufView?.setNeedsDisplay()
+                self?.ionosphereView?.setNeedsDisplay()
             }
         }
         RunLoop.main.add(t, forMode: .common)
@@ -256,29 +270,29 @@ final class PhoneContextViewController: UIViewController, RadioObserver {
 
     private func updateBandConditions() {
         let m = SolarConditionsModel.shared
-        bandConditionsView.conditions = m.conditions
-        bandConditionsView.error = m.conditions == nil ? m.error : nil
+        bandConditionsView?.conditions = m.conditions
+        bandConditionsView?.error = m.conditions == nil ? m.error : nil
         let locator = radio.station?.locator ?? ""
-        bandConditionsView.locator = locator
+        bandConditionsView?.locator = locator
         let iono = IonosondeModel.shared
-        mufView.stations = iono.stations
-        mufView.error = iono.error
-        mufView.locator = locator
+        mufView?.stations = iono.stations
+        mufView?.error = iono.error
+        mufView?.locator = locator
         let im = IonosphereMapModel.shared
-        ionosphereView.map = im.map
-        ionosphereView.made = im.made
-        ionosphereView.error = im.error
-        ionosphereView.locator = locator
+        ionosphereView?.map = im.map
+        ionosphereView?.made = im.made
+        ionosphereView?.error = im.error
+        ionosphereView?.locator = locator
         let sw = SpaceWeatherModel.shared
-        spaceWeatherView.kp = sw.kp
-        spaceWeatherView.xray = sw.xray
-        spaceWeatherView.scales = sw.scales
-        spaceWeatherView.flux = sw.flux
-        spaceWeatherView.windSpeed = sw.windSpeed
-        spaceWeatherView.bz = sw.bz
-        spaceWeatherView.absorption = sw.absorption
-        spaceWeatherView.locator = locator
-        spaceWeatherView.error = sw.hasData ? nil : sw.error
+        spaceWeatherView?.kp = sw.kp
+        spaceWeatherView?.xray = sw.xray
+        spaceWeatherView?.scales = sw.scales
+        spaceWeatherView?.flux = sw.flux
+        spaceWeatherView?.windSpeed = sw.windSpeed
+        spaceWeatherView?.bz = sw.bz
+        spaceWeatherView?.absorption = sw.absorption
+        spaceWeatherView?.locator = locator
+        spaceWeatherView?.error = sw.hasData ? nil : sw.error
     }
 
     func radioDidUpdateStation(_ radio: Radio) {
@@ -304,6 +318,7 @@ final class PhoneContextViewController: UIViewController, RadioObserver {
 
     /// No drawing in the background: nobody sees it.
     private func render() {
+        guard let oscilloscopeView, let spectrumView else { return }      // none on the iPhone
         guard radio.state.isConnected, view.window != nil,
               UIApplication.shared.applicationState != .background else {
             if showing { clear() }
@@ -320,8 +335,8 @@ final class PhoneContextViewController: UIViewController, RadioObserver {
     private func clear() {
         showing = false
         analyzer.reset()
-        oscilloscopeView.trace = []
-        spectrumView.clear()
+        oscilloscopeView?.trace = []
+        spectrumView?.clear()
     }
 
     func radio(_ radio: Radio, didChangeState state: TransportState) {

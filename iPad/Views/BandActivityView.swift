@@ -13,6 +13,9 @@ final class BandActivityView: UIView {
     /// Why there are no spots (feeds off…), nil when they come in.
     var notice: String? { didSet { setNeedsDisplay() } }
 
+    /// The text under the picture instead of on its right: the iPhone's
+    /// BANDS (Pocket), set in PocketBands.xib. Off on the iPad.
+    @IBInspectable var stacked: Bool = false { didSet { setNeedsDisplay() } }
     @IBInspectable var titleColor: UIColor = .secondaryLabel
     @IBInspectable var textColor: UIColor = .label
     @IBInspectable var cellColor: UIColor = UIColor(red: 0.05, green: 0.10, blue: 0.17, alpha: 1)
@@ -38,7 +41,8 @@ final class BandActivityView: UIView {
 
     override func draw(_ rect: CGRect) {
         let bands = BandActivity.bands, conts = BandActivity.continents
-        let grid = CGRect(x: 4, y: 4, width: min(330, bounds.width * 0.62), height: bounds.height - 8)
+        let grid = stacked ? CGRect(x: 4, y: 4, width: bounds.width - 8, height: 220)
+            : CGRect(x: 4, y: 4, width: min(330, bounds.width * 0.62), height: bounds.height - 8)
         let labelW: CGFloat = 26, headerH: CGFloat = 16
         let cw = (grid.width - labelW) / CGFloat(bands.count)
         let ch = (grid.height - headerH) / CGFloat(conts.count)
@@ -67,9 +71,9 @@ final class BandActivityView: UIView {
             }
         }
 
-        // Right column.
-        let x = grid.maxX + 14
-        var y: CGFloat = 4
+        // Right column (under the grid, stacked).
+        let x = stacked ? 8 : grid.maxX + 14
+        var y: CGFloat = stacked ? grid.maxY + 12 : 4
         /// A line, wrapped to the width left.
         func line(_ s: String, size: CGFloat = 12, weight: UIFont.Weight = .regular, color: UIColor? = nil) {
             let a: [NSAttributedString.Key: Any] = [.font: UIFont.systemFont(ofSize: size, weight: weight),

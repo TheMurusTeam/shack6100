@@ -39,19 +39,24 @@ final class PocketPhoneViewController: UIViewController {
         PocketLayout.embed(dspBar, in: dspBarContainer, parent: self)
         PocketLayout.embed(scope, in: scopeContainer, parent: self)
         PocketLayout.embed(txBar, in: txBarContainer, parent: self)
-        // The spectrum half as tall as on the iPad (75 points in its XIB):
-        // more room for the waterfall on small iPhones.
-        if let spectrum = scope.view.subviews.first(where: { $0 is ScopeSpectrumView }),
-           let height = spectrum.constraints.first(where: { $0.firstAttribute == .height && $0.secondItem == nil }) {
-            height.constant = (height.constant / 2).rounded()
-        }
+        PocketLayout.halveSpectrum(of: scope)
         // Levels: levels, AINR and AGC together (no DSP sheet on the iPhone).
         radioPanel.onShowLevels = { [weak self] button in
             guard let self else { return }
             PocketLevelsViewController.present(from: button, in: self)
         }
         radioPanel.app = .voice
+        // Coming from another app: the mode and filter of the band (as the
+        // iPad's PhoneContextViewController, which the iPhone has not).
+        AppModel.shared.session.enterPhone()
     }
+}
+
+/// An app's screen that must give the radio back when it closes (FT8,
+/// NAVTEX…), as the iPad's AppPanel.appWillClose.
+@MainActor
+protocol PocketAppBody: AnyObject {
+    func appWillClose()
 }
 
 /// The containers of the iPhone's screens: plain views in a column, the
@@ -90,6 +95,15 @@ enum PocketLayout {
         child.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         container.addSubview(child.view)
         child.didMove(toParent: parent)
+    }
+
+    /// The spectrum half as tall as on the iPad (75 points in its XIB):
+    /// more room for the waterfall on small iPhones.
+    static func halveSpectrum(of scope: ScopeViewController) {
+        if let spectrum = scope.view.subviews.first(where: { $0 is ScopeSpectrumView }),
+           let height = spectrum.constraints.first(where: { $0.firstAttribute == .height && $0.secondItem == nil }) {
+            height.constant = (height.constant / 2).rounded()
+        }
     }
 
     static func remove(_ child: UIViewController) {

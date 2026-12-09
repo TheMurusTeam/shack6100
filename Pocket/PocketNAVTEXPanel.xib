@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="NAVTEXContextViewController" customModuleProvider="target">
+            <connections>
+                <outlet property="clearButton" destination="Nx-13-014" id="Oc-87-088"/>
+                <outlet property="detailFrame" destination="Nx-23-024" id="Oc-89-090"/>
+                <outlet property="frequencyButton" destination="Nx-07-008" id="Oc-91-092"/>
+                <outlet property="listFrame" destination="Nx-21-022" id="Oc-93-094"/>
+                <outlet property="pageControl" destination="Nx-17-018" id="Oc-95-096"/>
+                <outlet property="rawFrame" destination="Nx-25-026" id="Oc-97-098"/>
+                <outlet property="scanButton" destination="Nx-09-010" id="Oc-99-100"/>
+                <outlet property="view" destination="Nx-01-002" id="Oc-101-102"/>
+                <outlet property="waitButton" destination="Nx-11-012" id="Oc-103-104"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Nx-01-002">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="500"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Nx-03-004">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Nx-05-006">
+<rect key="frame" x="0" y="0" width="100" height="34"/>
+<edgeInsets key="layoutMargins" top="0.0" left="12" bottom="0.0" right="12"/>
+<subviews>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Nx-07-008">
+<rect key="frame" x="0" y="0" width="60" height="36"/>
+<buttonConfiguration key="configuration" style="gray" title="Frequency"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Nx-09-010">
+<rect key="frame" x="0" y="0" width="72" height="32"/><constraints><constraint firstAttribute="width" constant="72" id="Wc-29-030"/><constraint firstAttribute="height" constant="32" id="Hc-31-032"/></constraints>
+<buttonConfiguration key="configuration" style="gray" title="Scan"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+<connections><action selector="scan:" destination="-1" eventType="touchUpInside" id="Ac-33-034"/></connections>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Nx-11-012">
+<rect key="frame" x="0" y="0" width="92" height="32"/><constraints><constraint firstAttribute="width" constant="92" id="Wc-35-036"/><constraint firstAttribute="height" constant="32" id="Hc-37-038"/></constraints>
+<buttonConfiguration key="configuration" style="gray" title="Wait"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Nx-13-014">
+<rect key="frame" x="0" y="0" width="36" height="32"/><constraints><constraint firstAttribute="width" constant="36" id="Wc-41-042"/><constraint firstAttribute="height" constant="32" id="Hc-43-044"/></constraints>
+<buttonConfiguration key="configuration" style="plain" image="trash" catalog="system"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+<connections><action selector="clearText:" destination="-1" eventType="touchUpInside" id="Ac-45-046"/></connections>
+</button>
+</subviews><constraints><constraint firstAttribute="height" constant="34" id="Hc-47-048"/></constraints>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Nx-15-016">
+<rect key="frame" x="0" y="0" width="100" height="32"/>
+<edgeInsets key="layoutMargins" top="0.0" left="12" bottom="0.0" right="12"/>
+<subviews>
+<segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Nx-17-018">
+<rect key="frame" x="0" y="0" width="100" height="32"/><constraints><constraint firstAttribute="height" constant="32" id="Hc-49-050"/></constraints>
+<segments><segment title="First"/><segment title="Second"/></segments>
+<connections><action selector="pageChanged:" destination="-1" eventType="valueChanged" id="Ac-51-052"/></connections>
+</segmentedControl>
+</subviews><constraints><constraint firstAttribute="height" constant="32" id="Hc-53-054"/></constraints>
+</stackView>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nx-19-020">
+<rect key="frame" x="0" y="0" width="393" height="380"/>
+<subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nx-21-022">
+<rect key="frame" x="0" y="0" width="393" height="380"/>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+</view>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nx-23-024">
+<rect key="frame" x="0" y="0" width="393" height="380"/>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+</view>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Nx-25-026">
+<rect key="frame" x="0" y="0" width="393" height="380"/>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+</view>
+</subviews>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+<constraints><constraint firstItem="Nx-21-022" firstAttribute="leading" secondItem="Nx-19-020" secondAttribute="leading" id="Oc-55-056"/><constraint firstItem="Nx-21-022" firstAttribute="trailing" secondItem="Nx-19-020" secondAttribute="trailing" id="Oc-57-058"/><constraint firstItem="Nx-21-022" firstAttribute="top" secondItem="Nx-19-020" secondAttribute="top" id="Oc-59-060"/><constraint firstItem="Nx-21-022" firstAttribute="bottom" secondItem="Nx-19-020" secondAttribute="bottom" id="Oc-61-062"/><constraint firstItem="Nx-23-024" firstAttribute="leading" secondItem="Nx-19-020" secondAttribute="leading" id="Oc-63-064"/><constraint firstItem="Nx-23-024" firstAttribute="trailing" secondItem="Nx-19-020" secondAttribute="trailing" id="Oc-65-066"/><constraint firstItem="Nx-23-024" firstAttribute="top" secondItem="Nx-19-020" secondAttribute="top" id="Oc-67-068"/><constraint firstItem="Nx-23-024" firstAttribute="bottom" secondItem="Nx-19-020" secondAttribute="bottom" id="Oc-69-070"/><constraint firstItem="Nx-25-026" firstAttribute="leading" secondItem="Nx-19-020" secondAttribute="leading" id="Oc-71-072"/><constraint firstItem="Nx-25-026" firstAttribute="trailing" secondItem="Nx-19-020" secondAttribute="trailing" id="Oc-73-074"/><constraint firstItem="Nx-25-026" firstAttribute="top" secondItem="Nx-19-020" secondAttribute="top" id="Oc-75-076"/><constraint firstItem="Nx-25-026" firstAttribute="bottom" secondItem="Nx-19-020" secondAttribute="bottom" id="Oc-77-078"/></constraints>
+</view>
+</subviews>
+</stackView>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="Nx-03-004" firstAttribute="leading" secondItem="Nx-01-002" secondAttribute="leading" constant="0" id="Rc-79-080"/>
+                <constraint firstItem="Nx-01-002" firstAttribute="trailing" secondItem="Nx-03-004" secondAttribute="trailing" constant="0" id="Rc-81-082"/>
+                <constraint firstItem="Nx-03-004" firstAttribute="top" secondItem="Nx-01-002" secondAttribute="top" constant="4" id="Rc-83-084"/>
+                <constraint firstItem="Nx-01-002" firstAttribute="bottom" secondItem="Nx-03-004" secondAttribute="bottom" constant="4" id="Rc-85-086"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="trash" catalog="system" width="117" height="128"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGrayColor">
+            <color red="0.5568627451" green="0.5568627451" blue="0.57647058819999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

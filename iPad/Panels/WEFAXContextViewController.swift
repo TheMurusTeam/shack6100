@@ -22,6 +22,10 @@ import X6100Kit
 /// before this view by MainViewController's PanelFooterViewController):
 ///   - stationButton: UIButton (menu filled in code)
 ///   - autoButton → autoRX:, manualButton → manualRX:, clearButton → clearFax:
+/// On the iPhone (Pocket, PocketWEFAXPanel.xib) the fax and the schedule
+/// share one place, one at a time, and the buttons have short titles:
+///   - pageControl: UISegmentedControl → pageChanged: (Fax, Schedule;
+///     segments set in code)
 /// All outlets are optional.
 @MainActor
 final class WEFAXContextViewController: UIViewController, AppPanel {
@@ -39,6 +43,7 @@ final class WEFAXContextViewController: UIViewController, AppPanel {
     @IBOutlet private var zoomButton: UIButton?
     @IBOutlet private var scheduleFrame: UIView?
     @IBOutlet private var faxFrame: UIView?
+    @IBOutlet private var pageControl: UISegmentedControl?
 
     let wefax = WEFAXSession()
     private let faxView = FaxView()
@@ -76,8 +81,19 @@ final class WEFAXContextViewController: UIViewController, AppPanel {
         wefax.onFrequency = { [weak self] in self?.updateStationButton() }
         wefax.onProcessed = { [weak self] in self?.updateFax() }
 
+        if let c = pageControl {
+            c.removeAllSegments()
+            for (i, t) in ["Fax", "Schedule"].enumerated() { c.insertSegment(withTitle: t, at: i, animated: false) }
+        }
+
         wefax.start()
-        faxView.zoom = wefax.zoomIsFull ? .full : .normal
+        // The iPhone (pages): no Zoom menu, the fax pinched instead.
+        if pageControl != nil {
+            faxView.pinchZooms = true
+            faxView.zoom = .normal
+        } else {
+            faxView.zoom = wefax.zoomIsFull ? .full : .normal
+        }
         schedule.station = wefax.currentStation
         autoSlantSwitch?.isOn = wefax.autoSlant
         updateStationButton()
@@ -86,6 +102,20 @@ final class WEFAXContextViewController: UIViewController, AppPanel {
         updateButtons()
         updateAlignTilt()
         updateFax()
+        showPage(0)
+    }
+
+    // MARK: Pages (the iPhone)
+
+    @IBAction func pageChanged(_ sender: UISegmentedControl) { showPage(sender.selectedSegmentIndex) }
+
+    /// 0: the fax, 1: the schedule. Nothing without a page control (the
+    /// iPad shows both).
+    private func showPage(_ i: Int) {
+        guard let c = pageControl else { return }
+        c.selectedSegmentIndex = i
+        faxFrame?.isHidden = i != 0
+        scheduleFrame?.isHidden = i != 1
     }
 
     func appWillClose() {
@@ -160,8 +190,14 @@ final class WEFAXContextViewController: UIViewController, AppPanel {
     /// One decoder at a time: while one runs the other cannot start.
     private func updateButtons() {
         let mode = wefax.mode
-        if let b = autoButton { setTitle(b, mode == .auto ? "Stop Auto RX" : "Start Auto RX") }
-        if let b = manualButton { setTitle(b, mode == .manual ? "Stop Manual RX" : "Start Manual RX") }
+        // Short on the iPhone (pages), whose buttons share a row.
+        let short = pageControl != nil
+        if let b = autoButton {
+            setTitle(b, mode == .auto ? (short ? "Stop" : "Stop Auto RX") : (short ? "Auto" : "Start Auto RX"))
+        }
+        if let b = manualButton {
+            setTitle(b, mode == .manual ? (short ? "Stop" : "Stop Manual RX") : (short ? "Manual" : "Start Manual RX"))
+        }
         autoButton?.isEnabled = mode != .manual
         manualButton?.isEnabled = mode != .auto
         clearButton?.isEnabled = wefax.canClear
@@ -280,7 +316,10 @@ final class WEFAXContextViewController: UIViewController, AppPanel {
         guard let f = faxFrame else { return }
         hideWork?.cancel()
         statusLabel.text = text
-        let size = statusLabel.sizeThatFits(CGSize(width: f.bounds.width - 200, height: 40))
+        // The iPad leaves room for Original / Processed at the right; the
+        // iPhone's fax is too narrow for that.
+        let room: CGFloat = pageControl == nil ? 200 : 24
+        let size = statusLabel.sizeThatFits(CGSize(width: f.bounds.width - room, height: 40))
         statusLabel.frame = CGRect(x: 12, y: 12, width: size.width, height: size.height)
         statusLabel.autoresizingMask = [.flexibleRightMargin, .flexibleBottomMargin]
         statusLabel.isHidden = false

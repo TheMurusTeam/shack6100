@@ -20,6 +20,21 @@ final class FaxView: UIView {
     var zoom = Zoom.normal { didSet { if zoom != oldValue { layOut(follow: true) } } }
     var onDoubleTap: (() -> Void)?
 
+    /// The iPhone (Pocket): pinch to enlarge the fax (Normal only), never
+    /// below the view's width; double tap: back to the width, or 2.5× there.
+    /// The iPad leaves it off (its Zoom menu and double tap stay).
+    var pinchZooms = false {
+        didSet {
+            pinch.isEnabled = pinchZooms
+            if !pinchZooms { magnification = 1 }
+        }
+    }
+    /// How much wider than the view the picture is (Normal, pinch).
+    private var magnification: CGFloat = 1
+    private static let maxMagnification: CGFloat = 6
+    private lazy var pinch = UIPinchGestureRecognizer(target: self, action: #selector(pinched(_:)))
+    private var pinchStart: CGFloat = 1
+
     override init(frame: CGRect) {
         super.init(frame: frame)
         build()
@@ -44,12 +59,51 @@ final class FaxView: UIView {
         page.layer.minificationFilter = .trilinear
         page.backgroundColor = .black
         scrollView.addSubview(page)
-        let tap = UITapGestureRecognizer(target: self, action: #selector(doubleTapped))
+        let tap = UITapGestureRecognizer(target: self, action: #selector(doubleTapped(_:)))
         tap.numberOfTapsRequired = 2
         addGestureRecognizer(tap)
+        pinch.isEnabled = false
+        addGestureRecognizer(pinch)
     }
 
-    @objc private func doubleTapped() { onDoubleTap?() }
+    @objc private func doubleTapped(_ g: UITapGestureRecognizer) {
+        guard pinchZooms else {
+            onDoubleTap?()
+            return
+        }
+        magnify(to: magnification > 1 ? 1 : 2.5, around: g.location(in: self))
+    }
+
+    @objc private func pinched(_ g: UIPinchGestureRecognizer) {
+        switch g.state {
+        case .began:
+            pinchStart = magnification
+        case .changed:
+            magnify(to: pinchStart * g.scale, around: g.location(in: self))
+        default:
+            break
+        }
+    }
+
+    /// The picture `m` times the view's width (1…6), the point under
+    /// `point` (in this view) kept there.
+    private func magnify(to m: CGFloat, around point: CGPoint) {
+        guard zoom == .normal, rows > 0 else { return }
+        let m = min(max(m, 1), Self.maxMagnification)
+        guard m != magnification else { return }
+        // Where the point is in the picture, as fractions.
+        let inContent = CGPoint(x: point.x + scrollView.contentOffset.x, y: point.y + scrollView.contentOffset.y)
+        let old = page.frame
+        let fx = old.width > 0 ? (inContent.x - old.minX) / old.width : 0
+        let fy = old.height > 0 ? (inContent.y - old.minY) / old.height : 0
+        magnification = m
+        layOut(follow: false)
+        let new = page.frame
+        let target = CGPoint(x: new.minX + fx * new.width - point.x, y: new.minY + fy * new.height - point.y)
+        let maxX = max(0, scrollView.contentSize.width - scrollView.bounds.width)
+        let maxY = max(0, scrollView.contentSize.height - scrollView.bounds.height)
+        scrollView.contentOffset = CGPoint(x: min(max(target.x, 0), maxX), y: min(max(target.y, 0), maxY))
+    }
 
     /// Shows `image` (the fax, or the cleaned one), `rows` tall.
     func show(_ image: CGImage?, rows: Int) {
@@ -92,12 +146,16 @@ final class FaxView: UIView {
             scrollView.contentSize = view
             scrollView.contentOffset = .zero
         case .normal:
-            let pictureHeight = (n * view.width / w).rounded()
+            // Wider than the view when pinched (the iPhone).
+            let width = (view.width * magnification).rounded()
+            let pictureHeight = (n * width / w).rounded()
             let height = max(pictureHeight, view.height)
-            page.frame = CGRect(x: 0, y: height - pictureHeight, width: view.width, height: pictureHeight)
-            scrollView.contentSize = CGSize(width: view.width, height: height)
+            page.frame = CGRect(x: 0, y: height - pictureHeight, width: width, height: pictureHeight)
+            scrollView.contentSize = CGSize(width: width, height: height)
             if follow {
-                scrollView.contentOffset = CGPoint(x: 0, y: max(0, height - view.height))
+                // Down to the newest lines; sideways where the user left it.
+                let x = min(scrollView.contentOffset.x, max(0, width - view.width))
+                scrollView.contentOffset = CGPoint(x: max(0, x), y: max(0, height - view.height))
             }
         }
     }

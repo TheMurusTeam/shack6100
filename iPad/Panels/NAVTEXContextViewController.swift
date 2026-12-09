@@ -21,6 +21,10 @@ import X6100Kit
 ///   - frequencyButton, waitButton: UIButton (menus filled in code)
 ///   - scanButton → scan: (touch and hold: from the lowest frequency)
 ///   - clearButton → clearText:
+/// On the iPhone (Pocket, PocketNAVTEXPanel.xib) the three areas share one
+/// place, one at a time:
+///   - pageControl: UISegmentedControl → pageChanged: (Bulletins, Bulletin,
+///     Text; segments set in code); opening a bulletin shows "Bulletin"
 /// All outlets are optional.
 @MainActor
 final class NAVTEXContextViewController: UIViewController, AppPanel {
@@ -32,6 +36,7 @@ final class NAVTEXContextViewController: UIViewController, AppPanel {
     @IBOutlet private var listFrame: UIView?
     @IBOutlet private var rawFrame: UIView?
     @IBOutlet private var detailFrame: UIView?
+    @IBOutlet private var pageControl: UISegmentedControl?
 
     let navtex = NAVTEXSession(folder: NAVTEXContextViewController.folder)
     private let grid = NAVTEXBulletinGrid()
@@ -66,7 +71,13 @@ final class NAVTEXContextViewController: UIViewController, AppPanel {
         }
         if let f = rawFrame { buildRaw(in: f) }
         if let f = detailFrame { buildDetail(in: f) }
-        grid.rows = 2
+        // Pages (the iPhone): one column of wide cards, four in view.
+        grid.rows = pageControl == nil ? 2 : 4
+        if pageControl != nil { grid.columns = 1 }
+        if let c = pageControl {
+            c.removeAllSegments()
+            for (i, t) in ["Bulletins", "Bulletin", "Text"].enumerated() { c.insertSegment(withTitle: t, at: i, animated: false) }
+        }
         grid.emptyText = "No NAVTEX bulletins yet"
         grid.onOpen = { [weak self] it in self?.open(it) }
         grid.menuProvider = { [weak self] it in self?.bulletinMenu(it) }
@@ -93,6 +104,22 @@ final class NAVTEXContextViewController: UIViewController, AppPanel {
         if let b = scanButton {
             b.addGestureRecognizer(UILongPressGestureRecognizer(target: self, action: #selector(scanFromLowest(_:))))
         }
+        showPage(0)
+    }
+
+    // MARK: Pages (the iPhone)
+
+    @IBAction func pageChanged(_ sender: UISegmentedControl) { showPage(sender.selectedSegmentIndex) }
+
+    /// 0: the bulletins, 1: the one open, 2: the plain text. Nothing without
+    /// a page control (the iPad shows the three side by side).
+    private func showPage(_ i: Int) {
+        guard let c = pageControl else { return }
+        c.selectedSegmentIndex = i
+        listFrame?.isHidden = i != 0
+        detailFrame?.isHidden = i != 1
+        rawFrame?.isHidden = i != 2
+        if i == 2 { scrollRawToEnd() }
     }
 
     func appWillClose() {
@@ -199,7 +226,7 @@ final class NAVTEXContextViewController: UIViewController, AppPanel {
         emptyDetail.isHidden = shown
     }
 
-    private func open(_ it: NAVTEXStore.Item) {
+    private func open(_ it: NAVTEXStore.Item, showingIt: Bool = true) {
         guard let b = navtex.store.bulletin(it) else {
             show("Cannot read \(it.file)")
             return
@@ -212,6 +239,7 @@ final class NAVTEXContextViewController: UIViewController, AppPanel {
         bodyView.setContentOffset(.zero, animated: false)
         showDetail(it)
         grid.select(it.file)
+        if showingIt { showPage(1) }
     }
 
     private func closeBulletin() {
@@ -223,7 +251,7 @@ final class NAVTEXContextViewController: UIViewController, AppPanel {
     private func received(_ item: NAVTEXStore.Item) {
         grid.show(navtex.store.items)
         grid.select(openFile)
-        if item.file == openFile { open(item) }     // received again: improved
+        if item.file == openFile { open(item, showingIt: false) }     // received again: improved
     }
 
     private func bulletinMenu(_ it: NAVTEXStore.Item) -> UIMenu {

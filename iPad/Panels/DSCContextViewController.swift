@@ -18,6 +18,10 @@ import X6100Kit
 ///   - clearButton → clearCalls:
 ///   - scopeGuide: a view the scope is laid over (top left, as wide as the
 ///     list); the detail can then go up to the radio panel
+/// On the iPhone (Pocket, PocketDSCPanel.xib) the list and the detail share
+/// one place, one at a time:
+///   - pageControl: UISegmentedControl → pageChanged: (Calls, Call;
+///     segments set in code); tapping a call shows "Call"
 /// All outlets are optional.
 @MainActor
 final class DSCContextViewController: UIViewController, AppPanel {
@@ -26,6 +30,7 @@ final class DSCContextViewController: UIViewController, AppPanel {
     @IBOutlet private var clearButton: UIButton?
     @IBOutlet private var listFrame: UIView?
     @IBOutlet private var detailFrame: UIView?
+    @IBOutlet private var pageControl: UISegmentedControl?
     /// Where the scope goes: over the list's column, above the channel row.
     @IBOutlet var scopeGuide: UIView?
 
@@ -54,6 +59,13 @@ final class DSCContextViewController: UIViewController, AppPanel {
             f.addSubview(detail)
         }
         detail.presenter = self
+        // Pages (the iPhone): the list taller, four calls.
+        if let c = pageControl {
+            list.cardsShown = 4
+            c.removeAllSegments()
+            for (i, t) in ["Calls", "Call"].enumerated() { c.insertSegment(withTitle: t, at: i, animated: false) }
+            list.onTap = { [weak self] _ in self?.showPage(1) }
+        }
         list.onSelect = { [weak self] e in self?.detail.show(e) }
         list.filter = dsc.callFilter
         list.set(dsc.entries)
@@ -66,6 +78,20 @@ final class DSCContextViewController: UIViewController, AppPanel {
         dsc.start(database: Self.databasePath)
         updateFilterButton()
         updateChannel()
+        showPage(0)
+    }
+
+    // MARK: Pages (the iPhone)
+
+    @IBAction func pageChanged(_ sender: UISegmentedControl) { showPage(sender.selectedSegmentIndex) }
+
+    /// 0: the calls, 1: the one selected. Nothing without a page control
+    /// (the iPad shows both side by side).
+    private func showPage(_ i: Int) {
+        guard let c = pageControl else { return }
+        c.selectedSegmentIndex = i
+        listFrame?.isHidden = i != 0
+        detailFrame?.isHidden = i != 1
     }
 
     func appWillClose() {

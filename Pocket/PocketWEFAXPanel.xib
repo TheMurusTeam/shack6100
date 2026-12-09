@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="WEFAXContextViewController" customModuleProvider="target">
+            <connections>
+                <outlet property="alignLabel" destination="Wf-203-204" id="Oc-297-298"/>
+                <outlet property="alignStepper" destination="Wf-205-206" id="Oc-299-300"/>
+                <outlet property="autoButton" destination="Wf-195-196" id="Oc-301-302"/>
+                <outlet property="autoSlantSwitch" destination="Wf-217-218" id="Oc-303-304"/>
+                <outlet property="clearButton" destination="Wf-199-200" id="Oc-305-306"/>
+                <outlet property="denoiseButton" destination="Wf-219-220" id="Oc-307-308"/>
+                <outlet property="faxFrame" destination="Wf-229-230" id="Oc-309-310"/>
+                <outlet property="manualButton" destination="Wf-197-198" id="Oc-311-312"/>
+                <outlet property="pageControl" destination="Wf-225-226" id="Oc-313-314"/>
+                <outlet property="scheduleFrame" destination="Wf-231-232" id="Oc-315-316"/>
+                <outlet property="stationButton" destination="Wf-193-194" id="Oc-317-318"/>
+                <outlet property="tiltLabel" destination="Wf-209-210" id="Oc-319-320"/>
+                <outlet property="tiltStepper" destination="Wf-211-212" id="Oc-321-322"/>
+                <outlet property="view" destination="Wf-187-188" id="Oc-323-324"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Wf-187-188">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="560"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-189-190">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-191-192">
+<rect key="frame" x="0" y="0" width="100" height="34"/>
+<edgeInsets key="layoutMargins" top="0.0" left="12" bottom="0.0" right="12"/>
+<subviews>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-193-194">
+<rect key="frame" x="0" y="0" width="60" height="36"/>
+<buttonConfiguration key="configuration" style="gray" title="Station"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-195-196">
+<rect key="frame" x="0" y="0" width="72" height="32"/><constraints><constraint firstAttribute="width" constant="72" id="Wc-235-236"/><constraint firstAttribute="height" constant="32" id="Hc-237-238"/></constraints>
+<buttonConfiguration key="configuration" style="gray" title="Auto"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+<connections><action selector="autoRX:" destination="-1" eventType="touchUpInside" id="Ac-239-240"/></connections>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-197-198">
+<rect key="frame" x="0" y="0" width="80" height="32"/><constraints><constraint firstAttribute="width" constant="80" id="Wc-241-242"/><constraint firstAttribute="height" constant="32" id="Hc-243-244"/></constraints>
+<buttonConfiguration key="configuration" style="gray" title="Manual"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+<connections><action selector="manualRX:" destination="-1" eventType="touchUpInside" id="Ac-245-246"/></connections>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-199-200">
+<rect key="frame" x="0" y="0" width="36" height="32"/><constraints><constraint firstAttribute="width" constant="36" id="Wc-247-248"/><constraint firstAttribute="height" constant="32" id="Hc-249-250"/></constraints>
+<buttonConfiguration key="configuration" style="plain" image="trash" catalog="system"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+<connections><action selector="clearFax:" destination="-1" eventType="touchUpInside" id="Ac-251-252"/></connections>
+</button>
+</subviews><constraints><constraint firstAttribute="height" constant="34" id="Hc-253-254"/></constraints>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-201-202">
+<rect key="frame" x="0" y="0" width="100" height="34"/>
+<edgeInsets key="layoutMargins" top="0.0" left="12" bottom="0.0" right="12"/>
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Align +0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-203-204">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" pointSize="15"/><nil key="highlightedColor"/>
+</label>
+<stepper opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" maximumValue="100" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-205-206">
+<rect key="frame" x="0" y="0" width="94" height="32"/>
+<connections><action selector="alignChanged:" destination="-1" eventType="valueChanged" id="Ac-255-256"/></connections>
+</stepper>
+<view contentMode="scaleToFill" horizontalHuggingPriority="1" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-207-208">
+<rect key="frame" x="0" y="0" width="10" height="10"/>
+<color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+</view>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Tilt +0" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-209-210">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" pointSize="15"/><nil key="highlightedColor"/>
+</label>
+<stepper opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" maximumValue="100" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-211-212">
+<rect key="frame" x="0" y="0" width="94" height="32"/>
+<connections><action selector="tiltChanged:" destination="-1" eventType="valueChanged" id="Ac-257-258"/></connections>
+</stepper>
+</subviews><constraints><constraint firstAttribute="height" constant="34" id="Hc-259-260"/></constraints>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-213-214">
+<rect key="frame" x="0" y="0" width="100" height="34"/>
+<edgeInsets key="layoutMargins" top="0.0" left="12" bottom="0.0" right="12"/>
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Slant" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-215-216">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" pointSize="15"/><nil key="highlightedColor"/>
+</label>
+<switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-217-218">
+<rect key="frame" x="0" y="0" width="51" height="31"/>
+<connections><action selector="autoSlantChanged:" destination="-1" eventType="valueChanged" id="Ac-261-262"/></connections>
+</switch>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-219-220">
+<rect key="frame" x="0" y="0" width="60" height="36"/>
+<buttonConfiguration key="configuration" style="gray" title="Denoise"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+</button>
+</subviews><constraints><constraint firstAttribute="height" constant="34" id="Hc-265-266"/></constraints>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-223-224">
+<rect key="frame" x="0" y="0" width="100" height="32"/>
+<edgeInsets key="layoutMargins" top="0.0" left="12" bottom="0.0" right="12"/>
+<subviews>
+<segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-225-226">
+<rect key="frame" x="0" y="0" width="100" height="32"/><constraints><constraint firstAttribute="height" constant="32" id="Hc-267-268"/></constraints>
+<segments><segment title="First"/><segment title="Second"/></segments>
+<connections><action selector="pageChanged:" destination="-1" eventType="valueChanged" id="Ac-269-270"/></connections>
+</segmentedControl>
+</subviews><constraints><constraint firstAttribute="height" constant="32" id="Hc-271-272"/></constraints>
+</stackView>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-227-228">
+<rect key="frame" x="0" y="0" width="393" height="380"/>
+<subviews>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-229-230">
+<rect key="frame" x="0" y="0" width="393" height="380"/>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+</view>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Wf-231-232">
+<rect key="frame" x="0" y="0" width="393" height="380"/>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+</view>
+</subviews>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+<constraints><constraint firstItem="Wf-229-230" firstAttribute="leading" secondItem="Wf-227-228" secondAttribute="leading" id="Oc-273-274"/><constraint firstItem="Wf-229-230" firstAttribute="trailing" secondItem="Wf-227-228" secondAttribute="trailing" id="Oc-275-276"/><constraint firstItem="Wf-229-230" firstAttribute="top" secondItem="Wf-227-228" secondAttribute="top" id="Oc-277-278"/><constraint firstItem="Wf-229-230" firstAttribute="bottom" secondItem="Wf-227-228" secondAttribute="bottom" id="Oc-279-280"/><constraint firstItem="Wf-231-232" firstAttribute="leading" secondItem="Wf-227-228" secondAttribute="leading" id="Oc-281-282"/><constraint firstItem="Wf-231-232" firstAttribute="trailing" secondItem="Wf-227-228" secondAttribute="trailing" id="Oc-283-284"/><constraint firstItem="Wf-231-232" firstAttribute="top" secondItem="Wf-227-228" secondAttribute="top" id="Oc-285-286"/><constraint firstItem="Wf-231-232" firstAttribute="bottom" secondItem="Wf-227-228" secondAttribute="bottom" id="Oc-287-288"/></constraints>
+</view>
+</subviews>
+</stackView>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="Wf-189-190" firstAttribute="leading" secondItem="Wf-187-188" secondAttribute="leading" constant="0" id="Rc-289-290"/>
+                <constraint firstItem="Wf-187-188" firstAttribute="trailing" secondItem="Wf-189-190" secondAttribute="trailing" constant="0" id="Rc-291-292"/>
+                <constraint firstItem="Wf-189-190" firstAttribute="top" secondItem="Wf-187-188" secondAttribute="top" constant="4" id="Rc-293-294"/>
+                <constraint firstItem="Wf-187-188" firstAttribute="bottom" secondItem="Wf-189-190" secondAttribute="bottom" constant="4" id="Rc-295-296"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="trash" catalog="system" width="117" height="128"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGrayColor">
+            <color red="0.5568627451" green="0.5568627451" blue="0.57647058819999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

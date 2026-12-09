@@ -43,7 +43,10 @@ final class RTTYContextViewController: UIViewController, AppPanel {
 
     /// Received text kept (characters).
     private static let maxText = 50_000
-    static let textFont = UIFont.monospacedSystemFont(ofSize: 15, weight: .regular)
+    /// 15 points on the iPad; 11 on the iPhone (Pocket), so that more of a
+    /// line fits the narrow screen before wrapping.
+    static let textFont = UIFont.monospacedSystemFont(ofSize: UIDevice.current.userInterfaceIdiom == .phone ? 11 : 15,
+                                                      weight: .regular)
     static let rxColor = UIColor.white
     /// Colour of the transmitted text in the receive window.
     static let echoColor = UIColor.systemRed

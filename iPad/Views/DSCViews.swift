@@ -261,6 +261,9 @@ final class DSCCallCardView: UIView {
 @MainActor
 final class DSCCallListView: UIView, UITableViewDataSource, UITableViewDelegate {
     var onSelect: ((DSCEntry?) -> Void)?
+    /// A call tapped by the user (not selected by the app): the iPhone
+    /// (Pocket) then shows it.
+    var onTap: ((DSCEntry) -> Void)?
     /// Panels in view at once.
     var cardsShown = 3 { didSet { setNeedsLayout() } }
     private var cardHeight: CGFloat = 88
@@ -387,7 +390,9 @@ final class DSCCallListView: UIView, UITableViewDataSource, UITableViewDelegate 
 
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.deselectRow(at: indexPath, animated: false)
-        select(shown[indexPath.row].call.id)
+        let e = shown[indexPath.row]
+        select(e.call.id)
+        onTap?(e)
     }
 
     private final class Cell: UITableViewCell {

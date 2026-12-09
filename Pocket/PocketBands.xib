@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="dark"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="PhoneContextViewController" customModuleProvider="target">
+            <connections>
+                <outlet property="activityView" destination="Bd-563-564" id="Oc-635-636"/>
+                <outlet property="bandConditionsView" destination="Bd-567-568" id="Oc-637-638"/>
+                <outlet property="dxAgeButton" destination="Bd-555-556" id="Oc-639-640"/>
+                <outlet property="dxClusterSwitch" destination="Bd-537-538" id="Oc-641-642"/>
+                <outlet property="dxNodeButton" destination="Bd-553-554" id="Oc-643-644"/>
+                <outlet property="dxPanel" destination="Bd-525-526" id="Oc-645-646"/>
+                <outlet property="dxRBNCWSwitch" destination="Bd-543-544" id="Oc-647-648"/>
+                <outlet property="dxRBNDigitalSwitch" destination="Bd-549-550" id="Oc-649-650"/>
+                <outlet property="dxShowSwitch" destination="Bd-531-532" id="Oc-651-652"/>
+                <outlet property="dxStatusLabel" destination="Bd-559-560" id="Oc-653-654"/>
+                <outlet property="ionosphereView" destination="Bd-575-576" id="Oc-655-656"/>
+                <outlet property="mufView" destination="Bd-571-572" id="Oc-657-658"/>
+                <outlet property="spaceWeatherView" destination="Bd-579-580" id="Oc-659-660"/>
+                <outlet property="view" destination="Bd-519-520" id="Oc-661-662"/>
+            </connections>
+        </placeholder>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="Bd-519-520">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="1700"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-521-522">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Hx-605-606">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<edgeInsets key="layoutMargins" top="0.0" left="16" bottom="0.0" right="16"/>
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="DX CLUSTER" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-523-524">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/><color key="textColor" systemColor="secondaryLabelColor"/><nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" axis="vertical" spacing="4" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-525-526">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<edgeInsets key="layoutMargins" top="0.0" left="16" bottom="0.0" right="16"/>
+<subviews>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-527-528">
+<rect key="frame" x="0" y="0" width="100" height="34"/>
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="Spots on the waterfall" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-529-530">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" pointSize="15"/><nil key="highlightedColor"/>
+</label>
+<switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-531-532">
+<rect key="frame" x="0" y="0" width="51" height="31"/>
+<connections><action selector="dxShowChanged:" destination="-1" eventType="valueChanged" id="Ac-581-582"/></connections>
+</switch>
+</subviews><constraints><constraint firstAttribute="height" constant="34" id="Hc-583-584"/></constraints>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-533-534">
+<rect key="frame" x="0" y="0" width="100" height="34"/>
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="DX Cluster" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-535-536">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" pointSize="15"/><nil key="highlightedColor"/>
+</label>
+<switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-537-538">
+<rect key="frame" x="0" y="0" width="51" height="31"/>
+<connections><action selector="dxSourceChanged:" destination="-1" eventType="valueChanged" id="Ac-585-586"/></connections>
+</switch>
+</subviews><constraints><constraint firstAttribute="height" constant="34" id="Hc-587-588"/></constraints>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-539-540">
+<rect key="frame" x="0" y="0" width="100" height="34"/>
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="RBN CW" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-541-542">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" pointSize="15"/><nil key="highlightedColor"/>
+</label>
+<switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-543-544">
+<rect key="frame" x="0" y="0" width="51" height="31"/>
+<connections><action selector="dxSourceChanged:" destination="-1" eventType="valueChanged" id="Ac-589-590"/></connections>
+</switch>
+</subviews><constraints><constraint firstAttribute="height" constant="34" id="Hc-591-592"/></constraints>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-545-546">
+<rect key="frame" x="0" y="0" width="100" height="34"/>
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="RBN Digital" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-547-548">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" pointSize="15"/><nil key="highlightedColor"/>
+</label>
+<switch opaque="NO" contentMode="scaleToFill" horizontalHuggingPriority="750" verticalHuggingPriority="750" contentHorizontalAlignment="center" contentVerticalAlignment="center" on="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-549-550">
+<rect key="frame" x="0" y="0" width="51" height="31"/>
+<connections><action selector="dxSourceChanged:" destination="-1" eventType="valueChanged" id="Ac-593-594"/></connections>
+</switch>
+</subviews><constraints><constraint firstAttribute="height" constant="34" id="Hc-595-596"/></constraints>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-551-552">
+<rect key="frame" x="0" y="0" width="100" height="34"/>
+<subviews>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-553-554">
+<rect key="frame" x="0" y="0" width="120" height="32"/>
+<fontDescription key="fontDescription" type="system" pointSize="15"/>
+<state key="normal" title="Node"/>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="leading" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-555-556">
+<rect key="frame" x="0" y="0" width="120" height="32"/>
+<fontDescription key="fontDescription" type="system" pointSize="15"/>
+<state key="normal" title="Last 30 min"/>
+</button>
+<button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-557-558">
+<rect key="frame" x="0" y="0" width="36" height="32"/><constraints><constraint firstAttribute="width" constant="36" id="Wc-597-598"/><constraint firstAttribute="height" constant="32" id="Hc-599-600"/></constraints>
+<buttonConfiguration key="configuration" style="plain" image="trash" catalog="system"><fontDescription key="titleFontDescription" type="system" pointSize="15"/></buttonConfiguration>
+<connections><action selector="dxClear:" destination="-1" eventType="touchUpInside" id="Ac-601-602"/></connections>
+</button>
+</subviews><constraints><constraint firstAttribute="height" constant="34" id="Hc-603-604"/></constraints>
+</stackView>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="" textAlignment="natural" lineBreakMode="wordWrap" numberOfLines="4" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-559-560">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" pointSize="12"/><color key="textColor" systemColor="secondaryLabelColor"/><nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Hx-607-608">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<edgeInsets key="layoutMargins" top="0.0" left="16" bottom="0.0" right="16"/>
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="ACTIVITY" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-561-562">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/><color key="textColor" systemColor="secondaryLabelColor"/><nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-563-564" customClass="BandActivityView" customModuleProvider="target">
+<rect key="frame" x="0" y="0" width="100" height="400"/><constraints><constraint firstAttribute="height" constant="400" id="Hc-609-610"/></constraints>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+<userDefinedRuntimeAttributes>
+<userDefinedRuntimeAttribute type="boolean" keyPath="stacked" value="YES"/>
+</userDefinedRuntimeAttributes>
+</view>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Hx-611-612">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<edgeInsets key="layoutMargins" top="0.0" left="16" bottom="0.0" right="16"/>
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="BAND CONDITIONS" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-565-566">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/><color key="textColor" systemColor="secondaryLabelColor"/><nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-567-568" customClass="BandConditionsView" customModuleProvider="target">
+<rect key="frame" x="0" y="0" width="100" height="260"/><constraints><constraint firstAttribute="height" constant="260" id="Hc-613-614"/></constraints>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+<userDefinedRuntimeAttributes>
+<userDefinedRuntimeAttribute type="boolean" keyPath="stacked" value="YES"/>
+</userDefinedRuntimeAttributes>
+</view>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Hx-615-616">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<edgeInsets key="layoutMargins" top="0.0" left="16" bottom="0.0" right="16"/>
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="MUF" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-569-570">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/><color key="textColor" systemColor="secondaryLabelColor"/><nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-571-572" customClass="MUFMapView" customModuleProvider="target">
+<rect key="frame" x="0" y="0" width="100" height="330"/><constraints><constraint firstAttribute="height" constant="330" id="Hc-617-618"/></constraints>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+<userDefinedRuntimeAttributes>
+<userDefinedRuntimeAttribute type="boolean" keyPath="stacked" value="YES"/>
+</userDefinedRuntimeAttributes>
+</view>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Hx-619-620">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<edgeInsets key="layoutMargins" top="0.0" left="16" bottom="0.0" right="16"/>
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="IONOSPHERE (foF2)" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-573-574">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/><color key="textColor" systemColor="secondaryLabelColor"/><nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-575-576" customClass="IonosphereMapView" customModuleProvider="target">
+<rect key="frame" x="0" y="0" width="100" height="330"/><constraints><constraint firstAttribute="height" constant="330" id="Hc-621-622"/></constraints>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+<userDefinedRuntimeAttributes>
+<userDefinedRuntimeAttribute type="boolean" keyPath="stacked" value="YES"/>
+</userDefinedRuntimeAttributes>
+</view>
+<stackView opaque="NO" contentMode="scaleToFill" spacing="8" layoutMarginsRelativeArrangement="YES" translatesAutoresizingMaskIntoConstraints="NO" id="Hx-623-624">
+<rect key="frame" x="0" y="0" width="100" height="30"/>
+<edgeInsets key="layoutMargins" top="0.0" left="16" bottom="0.0" right="16"/>
+<subviews>
+<label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="249" verticalHuggingPriority="251" text="SPACE WEATHER" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-577-578">
+<rect key="frame" x="0" y="0" width="100" height="20"/>
+<fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/><color key="textColor" systemColor="secondaryLabelColor"/><nil key="highlightedColor"/>
+</label>
+</subviews>
+</stackView>
+<view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Bd-579-580" customClass="SpaceWeatherView" customModuleProvider="target">
+<rect key="frame" x="0" y="0" width="100" height="340"/><constraints><constraint firstAttribute="height" constant="340" id="Hc-625-626"/></constraints>
+<color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+<userDefinedRuntimeAttributes>
+<userDefinedRuntimeAttribute type="boolean" keyPath="stacked" value="YES"/>
+</userDefinedRuntimeAttributes>
+</view>
+</subviews>
+</stackView>
+            </subviews>
+            <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <constraints>
+                <constraint firstItem="Bd-521-522" firstAttribute="leading" secondItem="Bd-519-520" secondAttribute="leading" constant="0" id="Rc-627-628"/>
+                <constraint firstItem="Bd-519-520" firstAttribute="trailing" secondItem="Bd-521-522" secondAttribute="trailing" constant="0" id="Rc-629-630"/>
+                <constraint firstItem="Bd-521-522" firstAttribute="top" secondItem="Bd-519-520" secondAttribute="top" constant="12" id="Rc-631-632"/>
+                <constraint firstItem="Bd-519-520" firstAttribute="bottom" secondItem="Bd-521-522" secondAttribute="bottom" constant="24" id="Rc-633-634"/>
+            </constraints>
+            <point key="canvasLocation" x="0.0" y="0.0"/>
+        </view>
+    </objects>
+    <resources>
+        <image name="trash" catalog="system" width="117" height="128"/>
+        <systemColor name="secondaryLabelColor">
+            <color red="0.23529411759999999" green="0.23529411759999999" blue="0.26274509800000001" alpha="0.59999999999999998" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+        <systemColor name="systemGrayColor">
+            <color red="0.5568627451" green="0.5568627451" blue="0.57647058819999997" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>
