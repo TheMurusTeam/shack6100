@@ -8,7 +8,7 @@ import X6100Kit
 /// bring a signal onto the pitch.
 ///
 /// While it runs the radio is in CW (CW-R stays CW-R) with a 500 Hz filter
-/// on the pitch and the user's DSP (AppModel's settings session); `stop()`
+/// on the pitch and the DSP off (NR, NB, notch, AINR) (AppModel's settings session); `stop()`
 /// gives the radio back.
 @MainActor
 public final class CWSession: RadioObserver {
@@ -76,7 +76,9 @@ public final class CWSession: RadioObserver {
         }
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
-        // CW (CW-R stays), 500 Hz on the pitch, the user's DSP.
+        // CW (CW-R stays), 500 Hz on the pitch, the radio's NR, NB and notch
+        // off; the app's AINR off too, as in the digital apps.
+        model.setNoiseReduction(false)
         model.session.enter(.cw)
         updatePitch()
     }

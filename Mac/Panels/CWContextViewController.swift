@@ -69,7 +69,8 @@ final class CWContextViewController: PanelViewController {
         tuningView?.onTune = { [weak self] hz in self?.centre(onAudio: hz) }
         tuningView?.onNudge = { [weak self] hz in self?.moveDial(by: hz) }
 
-        // CW (CW-R stays), 500 Hz on the pitch, the user's DSP.
+        // CW (CW-R stays), 500 Hz on the pitch, DSP off (NR, NB, notch, AINR).
+        AppModel.shared.setNoiseReduction(false)
         AppModel.shared.session.enter(.cw)
         updatePitch()
 

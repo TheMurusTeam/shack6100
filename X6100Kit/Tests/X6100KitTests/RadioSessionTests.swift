@@ -220,7 +220,7 @@ final class RadioSessionTests: XCTestCase {
             let session = Session(radio: radio)
             session.enter(.cw)
             wait(4)
-            check(fake, mode: .cw, filter: (350, 850), nr: true, "CW: 500 Hz on the pitch, the user's DSP")
+            check(fake, mode: .cw, filter: (350, 850), nr: false, "CW: 500 Hz on the pitch, DSP off")
         }
     }
 
