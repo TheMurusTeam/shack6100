@@ -60,7 +60,9 @@ public final class RadioSettingsSession {
         /// voice sideband), 1000–2500 Hz, DSP off.
         public static let sstv = Profile(mode: .dataBySideband, filter: .edges(FilterEdges(low: 1000, high: 2500)),
                                          dspOff: true)
-        public static let cw = Profile(mode: .fixed(.cw, alsoAccepted: [.cwr]), filter: .cwWidth(500), dspOff: false)
+        /// CW: CW (CW-R stays), 500 Hz on the pitch, DSP off as in the
+        /// digital apps (2026-12-09: it spoils the decoding).
+        public static let cw = Profile(mode: .fixed(.cw, alsoAccepted: [.cwr]), filter: .cwWidth(500), dspOff: true)
 
         /// PHONE's filters: SSB up to 3000 Hz, AM up to 5000 Hz (broadcast).
         public static let phoneSSBFilter = FilterEdges(low: 100, high: 3000)
