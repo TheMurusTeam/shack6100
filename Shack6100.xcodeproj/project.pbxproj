@@ -582,7 +582,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 0.7;
-				PRODUCT_BUNDLE_IDENTIFIER = it.murus.macshack6100;
+				PRODUCT_BUNDLE_IDENTIFIER = it.murus.shack6100;
 				PRODUCT_MODULE_NAME = X6100;
 				PRODUCT_NAME = "Shack 6100";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
@@ -626,7 +626,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 0.7;
-				PRODUCT_BUNDLE_IDENTIFIER = it.murus.macshack6100;
+				PRODUCT_BUNDLE_IDENTIFIER = it.murus.shack6100;
 				PRODUCT_MODULE_NAME = X6100;
 				PRODUCT_NAME = "Shack 6100";
 				RUNTIME_EXCEPTION_ALLOW_DYLD_ENVIRONMENT_VARIABLES = NO;
