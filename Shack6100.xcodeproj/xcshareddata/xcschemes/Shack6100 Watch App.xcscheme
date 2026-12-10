@@ -16,7 +16,7 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "3F1F162E30C9A1F40092E1DA"
-               BuildableName = "PocketWatch Watch App.app"
+               BuildableName = "Shack6100 Watch App.app"
                ReferencedContainer = "container:Shack6100.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -28,8 +28,8 @@
             buildForAnalyzing = "YES">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "3F31AA4B30C764C4001AEC62"
-               BuildableName = "Pocket.app"
+               BlueprintIdentifier = "6E1000000000000000000045"
+               BuildableName = "Shack 6100.app"
                ReferencedContainer = "container:Shack6100.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
@@ -58,7 +58,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "3F1F162E30C9A1F40092E1DA"
-            BuildableName = "PocketWatch Watch App.app"
+            BuildableName = "Shack6100 Watch App.app"
             ReferencedContainer = "container:Shack6100.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
@@ -74,7 +74,7 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "3F1F162E30C9A1F40092E1DA"
-            BuildableName = "PocketWatch Watch App.app"
+            BuildableName = "Shack6100 Watch App.app"
             ReferencedContainer = "container:Shack6100.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>

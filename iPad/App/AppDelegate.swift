@@ -5,7 +5,7 @@ import ShackCore
 
 /// The iOS app, one for iPad and iPhone: UIKit with XIBs, no storyboard.
 /// The window is made in code: on the iPad by `SceneDelegate` (this
-/// folder), on the iPhone by `PocketSceneDelegate` (Pocket/, the iPhone's
+/// folder), on the iPhone by `PocketSceneDelegate` (iPhone/, the iPhone's
 /// own screens, which reuse the iPad's controllers with their own XIBs).
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
