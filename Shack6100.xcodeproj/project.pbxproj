@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		3F1F163930C9A1F40092E1DA /* PocketWatch Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 3F1F162F30C9A1F40092E1DA /* PocketWatch Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		3F31AA6330C76516001AEC62 /* X6100Kit in Frameworks */ = {isa = PBXBuildFile; productRef = 3F31AA6230C76516001AEC62 /* X6100Kit */; };
 		3F31AA6530C7651B001AEC62 /* ShackCore in Frameworks */ = {isa = PBXBuildFile; productRef = 3F31AA6430C7651B001AEC62 /* ShackCore */; };
 		3F31AA6730C76524001AEC62 /* RNNoiseDenoiser in Frameworks */ = {isa = PBXBuildFile; productRef = 3F31AA6630C76524001AEC62 /* RNNoiseDenoiser */; };
@@ -20,7 +21,32 @@
 		6E1000000000000000000052 /* WDSPDenoiser in Frameworks */ = {isa = PBXBuildFile; productRef = 6E1000000000000000000053 /* WDSPDenoiser */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		3F1F163730C9A1F40092E1DA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6E100000000000000000000A /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 3F1F162E30C9A1F40092E1DA;
+			remoteInfo = "PocketWatch Watch App";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		3F1F163A30C9A1F40092E1DA /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				3F1F163930C9A1F40092E1DA /* PocketWatch Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		3F1F162F30C9A1F40092E1DA /* PocketWatch Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "PocketWatch Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		3F31AA4C30C764C4001AEC62 /* Pocket.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pocket.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6E1000000000000000000002 /* Shack 6100.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Shack 6100.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		6E1000000000000000000011 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -64,11 +90,11 @@
 				Panels/ScopeViewController.swift,
 				Panels/ScopeViewController.xib,
 				Panels/WEFAXContextViewController.swift,
-				Views/BandPlanView.swift,
-				Views/CWTuningView.swift,
 				Views/AFScopeViews.swift,
 				Views/BandActivityView.swift,
 				Views/BandConditionsView.swift,
+				Views/BandPlanView.swift,
+				Views/CWTuningView.swift,
 				Views/DigitalMeterView.swift,
 				Views/DSCViews.swift,
 				Views/FilterShapeView.swift,
@@ -94,6 +120,11 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		3F1F163030C9A1F40092E1DA /* PocketWatch Watch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "PocketWatch Watch App";
+			sourceTree = "<group>";
+		};
 		3F31AA4D30C764C4001AEC62 /* Pocket */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -123,6 +154,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		3F1F162C30C9A1F40092E1DA /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		3F31AA4930C764C4001AEC62 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -174,6 +212,7 @@
 				6E1000000000000000000012 /* Config/Mac */,
 				6E100000000000000000004D /* Config/iPad */,
 				3F31AA4D30C764C4001AEC62 /* Pocket */,
+				3F1F163030C9A1F40092E1DA /* PocketWatch Watch App */,
 				3F31AA6130C76516001AEC62 /* Frameworks */,
 				6E1000000000000000000006 /* Products */,
 			);
@@ -185,6 +224,7 @@
 				6E1000000000000000000002 /* Shack 6100.app */,
 				6E1000000000000000000040 /* Shack 6100.app */,
 				3F31AA4C30C764C4001AEC62 /* Pocket.app */,
+				3F1F162F30C9A1F40092E1DA /* PocketWatch Watch App.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -208,6 +248,28 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		3F1F162E30C9A1F40092E1DA /* PocketWatch Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3F1F163D30C9A1F40092E1DA /* Build configuration list for PBXNativeTarget "PocketWatch Watch App" */;
+			buildPhases = (
+				3F1F162B30C9A1F40092E1DA /* Sources */,
+				3F1F162C30C9A1F40092E1DA /* Frameworks */,
+				3F1F162D30C9A1F40092E1DA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				3F1F163030C9A1F40092E1DA /* PocketWatch Watch App */,
+			);
+			name = "PocketWatch Watch App";
+			packageProductDependencies = (
+			);
+			productName = "PocketWatch Watch App";
+			productReference = 3F1F162F30C9A1F40092E1DA /* PocketWatch Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
 		3F31AA4B30C764C4001AEC62 /* Pocket */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 3F31AA6030C764C5001AEC62 /* Build configuration list for PBXNativeTarget "Pocket" */;
@@ -215,10 +277,12 @@
 				3F31AA4830C764C4001AEC62 /* Sources */,
 				3F31AA4930C764C4001AEC62 /* Frameworks */,
 				3F31AA4A30C764C4001AEC62 /* Resources */,
+				3F1F163A30C9A1F40092E1DA /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				3F1F163830C9A1F40092E1DA /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				3F31AA4D30C764C4001AEC62 /* Pocket */,
@@ -298,6 +362,9 @@
 				LastSwiftUpdateCheck = 2720;
 				LastUpgradeCheck = 1600;
 				TargetAttributes = {
+					3F1F162E30C9A1F40092E1DA = {
+						CreatedOnToolsVersion = 27.2;
+					};
 					3F31AA4B30C764C4001AEC62 = {
 						CreatedOnToolsVersion = 27.2;
 					};
@@ -329,11 +396,19 @@
 				6E1000000000000000000007 /* Shack6100Mac */,
 				6E1000000000000000000045 /* Shack6100iPad */,
 				3F31AA4B30C764C4001AEC62 /* Pocket */,
+				3F1F162E30C9A1F40092E1DA /* PocketWatch Watch App */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		3F1F162D30C9A1F40092E1DA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		3F31AA4A30C764C4001AEC62 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -358,6 +433,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		3F1F162B30C9A1F40092E1DA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		3F31AA4830C764C4001AEC62 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -381,7 +463,167 @@
 		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		3F1F163830C9A1F40092E1DA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 3F1F162E30C9A1F40092E1DA /* PocketWatch Watch App */;
+			targetProxy = 3F1F163730C9A1F40092E1DA /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		3F1F163B30C9A1F40092E1DA /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = RNLG254GCK;
+				ENABLE_PREVIEWS = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PocketWatch;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = it.murus.shack6100.pocket;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = it.murus.shack6100.pocket.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		3F1F163C30C9A1F40092E1DA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				"CODE_SIGN_IDENTITY[sdk=watchos*]" = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = RNLG254GCK;
+				ENABLE_PREVIEWS = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = PocketWatch;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = it.murus.shack6100.pocket;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = it.murus.shack6100.pocket.watchkitapp;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
 		3F31AA5D30C764C5001AEC62 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -752,6 +994,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		3F1F163D30C9A1F40092E1DA /* Build configuration list for PBXNativeTarget "PocketWatch Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				3F1F163B30C9A1F40092E1DA /* Debug */,
+				3F1F163C30C9A1F40092E1DA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		3F31AA6030C764C5001AEC62 /* Build configuration list for PBXNativeTarget "Pocket" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (

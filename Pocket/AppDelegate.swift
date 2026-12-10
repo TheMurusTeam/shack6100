@@ -16,6 +16,7 @@ final class PocketAppDelegate: UIResponder, UIApplicationDelegate {
         // AINR as on the iPad: WDSP's NNR; RNNoise stays ready to compare.
         RNNoiseReducer.modelURL = Bundle.main.url(forResource: "rnnoise_weights", withExtension: "bin")
         AppModel.shared.makeNoiseReducer = { NeuralNoiseReducer(reductionDB: $0) }
+        PocketWatchLink.shared.activate()       // the Apple Watch app
         return true
     }
 

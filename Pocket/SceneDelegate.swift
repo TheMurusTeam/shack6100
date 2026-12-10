@@ -25,8 +25,12 @@ final class PocketSceneDelegate: UIResponder, UIWindowSceneDelegate, RadioObserv
         model.radio.addObserver(self)
     }
 
-    /// In the background the app keeps receiving, but never transmits.
+    /// In the background the app keeps receiving. It stops transmitting,
+    /// except in FT8 / FT4 / FT2: there the Apple Watch can run the QSO
+    /// with the iPhone in a pocket, and a transmission ends with its slot
+    /// (FTxSession's own limits: our slots only, 8 tries unanswered).
     func sceneDidEnterBackground(_ scene: UIScene) {
+        guard model.app != .ft8 else { return }
         model.prepareForSleep()
     }
 

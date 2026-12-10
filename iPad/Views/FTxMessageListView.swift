@@ -15,6 +15,8 @@ final class FTxMessageListView: UIView, UITableViewDataSource, UITableViewDelega
     let log = FTxMessageLog()
     /// Answer this message's sender.
     var onAnswer: ((FTxMessage, FTxDecode, Double) -> Void)?
+    /// The rows shown changed (the iPhone, Pocket, then tells the Watch).
+    var onReload: (() -> Void)?
 
     static let font = UIFont.monospacedSystemFont(ofSize: 14, weight: .regular)
     static let textColor = UIColor.white
@@ -104,6 +106,7 @@ final class FTxMessageListView: UIView, UITableViewDataSource, UITableViewDelega
         let atBottom = table.contentOffset.y + table.bounds.height >= table.contentSize.height - Self.rowHeight * 2
         table.reloadData()
         if atBottom || table.contentSize.height <= table.bounds.height { scrollToEnd() }
+        onReload?()
     }
 
     func scrollToEnd() {

@@ -62,6 +62,14 @@ final class FTxContextViewController: UIViewController, AppPanel, RadioObserver 
     /// The Map button (the iPhone): the screen shows the map its own way.
     var onShowMap: (() -> Void)?
 
+    /// The messages shown, and when they change: the iPhone (Pocket) sends
+    /// them to the Apple Watch.
+    var messageLog: FTxMessageLog { list.log }
+    var onMessagesChanged: (() -> Void)? {
+        get { list.onReload }
+        set { list.onReload = newValue }
+    }
+
     private var model: AppModel { .shared }
     private var radio: Radio { model.radio }
 
@@ -175,6 +183,25 @@ final class FTxContextViewController: UIViewController, AppPanel, RadioObserver 
         let wf = waterfall.waterfallView
         wf.add(rows)
         ftx.columns = wf.plotColumns
+        onWaterfallRows?(rows)
+    }
+
+    // MARK: For the Apple Watch (on the iPhone)
+
+    /// The waterfall's new rows, as they come (the iPhone sends them on).
+    var onWaterfallRows: (([AudioWaterfall.Row]) -> Void)?
+
+    /// The TX marker moved elsewhere (the Watch): as dragged here.
+    func setTXHz(_ hz: Int) {
+        let hz = FTx.clampTX(hz, for: ftx.ftxProtocol)
+        ftx.setTXHz(hz)
+        waterfall.waterfallView.txHz = hz
+    }
+
+    /// Hold freq. set elsewhere (the Watch).
+    func setHoldFreq(_ on: Bool) {
+        ftx.holdFreq = on
+        updateToggleButtons()
     }
 
     // MARK: Mode, band, list
@@ -191,8 +218,14 @@ final class FTxContextViewController: UIViewController, AppPanel, RadioObserver 
     @IBAction func modeChanged(_ sender: UISegmentedControl) {
         let all = Array(FTxProtocol.allCases)
         guard all.indices.contains(sender.selectedSegmentIndex) else { return }
-        let p = all[sender.selectedSegmentIndex]
+        selectProtocol(all[sender.selectedSegmentIndex])
+    }
+
+    /// FT8 / FT4 / FT2, from the mode control or elsewhere (the Apple
+    /// Watch, on the iPhone).
+    func selectProtocol(_ p: FTxProtocol) {
         guard p != ftx.ftxProtocol else { return }
+        modeControl?.selectedSegmentIndex = FTxProtocol.allCases.firstIndex(of: p) ?? 0
         waterfall.waterfallView.ftxProtocol = p
         ftx.setProtocol(p)
         waterfall.waterfallView.txHz = ftx.txHz

@@ -40,6 +40,16 @@ final class PocketFT8ViewController: UIViewController, PocketAppBody {
             guard let self else { return }
             PocketLevelsViewController.present(from: button, in: self)
         }
+        // The Apple Watch: the messages each time they change, the
+        // transmitter's state, and its commands.
+        panel.onMessagesChanged = { [weak self] in self?.sendToWatch() }
+        PocketWatchLink.shared.onCommand = { [weak self] command in self?.perform(command) }
+        stateObserver = NotificationCenter.default.addObserver(forName: FTxSession.stateChanged, object: panel.ftx,
+                                                               queue: .main) { [weak self] note in
+            MainActor.assumeIsolated { self?.ftxStateChanged(info: note.userInfo?["info"] as? String) }
+        }
+        wasEnabled = panel.ftx.txEnabled
+        sendToWatch()
         panel.onShowMap = { [weak self] in
             guard let self else { return }
             PocketMapViewController.present(panel: self.panel, in: self)
@@ -49,7 +59,158 @@ final class PocketFT8ViewController: UIViewController, PocketAppBody {
     /// Leaving FT8 (another app, or disconnecting): the panel gives the
     /// radio back, as on the iPad.
     func appWillClose() {
+        panel.onMessagesChanged = nil
+        PocketWatchLink.shared.onCommand = nil
+        streamWaterfall(false)
+        if let stateObserver { NotificationCenter.default.removeObserver(stateObserver) }
+        stateObserver = nil
         panel.appWillClose()
+        PocketWatchLink.shared.sendClosed()
+    }
+
+    // MARK: The Apple Watch
+
+    private var stateObserver: NSObjectProtocol?
+    /// Transmitting was enabled at the last state change: when it goes
+    /// off by itself, the QSO is over or nobody answered.
+    private var wasEnabled = false
+    private var lastStatus: WatchStatus?
+
+    private var radio: Radio { AppModel.shared.radio }
+
+    private func sendToWatch() {
+        let ftx = panel.ftx
+        PocketWatchLink.shared.send(log: panel.messageLog, band: ftx.currentBand?.name,
+                                    mode: ftx.ftxProtocol.name,
+                                    bands: ftx.bands.map(\.name),
+                                    modes: FTxProtocol.allCases.map(\.name),
+                                    powerPercent: radio.levels[.rfPower])
+        sendStatus()
+    }
+
+    /// FTxSession's stateChanged: the state to the Watch, and the end of
+    /// transmitting as an event (QSO logged, or no answer).
+    private func ftxStateChanged(info: String?) {
+        let ftx = panel.ftx
+        if let info { PocketWatchLink.shared.send(event: "info", text: info) }
+        if wasEnabled, !ftx.txEnabled {
+            let dx = ftx.qso.dxCall ?? ""
+            if ftx.qso.isFinished {
+                PocketWatchLink.shared.send(event: "logged", text: "QSO with \(dx) logged")
+            } else if ftx.qso.repeats >= FTxQSO.maxRepeats {
+                let what = ftx.qso.step == .tx6 ? "CQ" : dx
+                PocketWatchLink.shared.send(event: "watchdog",
+                                            text: "\(what): no answer after \(FTxQSO.maxRepeats) tries")
+            }
+        }
+        wasEnabled = ftx.txEnabled
+        sendStatus()
+    }
+
+    /// The state, if it changed.
+    private func sendStatus() {
+        let s = watchStatus()
+        guard s != lastStatus else { return }
+        lastStatus = s
+        PocketWatchLink.shared.send(status: s)
+    }
+
+    private func watchStatus() -> WatchStatus {
+        let ftx = panel.ftx
+        var s = WatchStatus()
+        s.maxTries = FTxQSO.maxRepeats
+        if let e = transmitError() {
+            s.state = .error
+            s.error = e.reason
+            s.fix = e.fix
+            return s
+        }
+        guard ftx.txEnabled, let step = ftx.qso.step else { return s }
+        let cq = step == .tx6
+        s.dx = cq ? "" : (ftx.qso.dxCall ?? "")
+        s.tries = ftx.qso.repeats
+        if ftx.transmitting {
+            s.state = cq ? .txCQ : .txCall
+        } else {
+            s.state = cq ? .cqArmed : .callArmed
+        }
+        return s
+    }
+
+    /// The Watch's waterfall sheet open: the rows go on to it, with the
+    /// TX and RX markers, Hold freq. and the RF power.
+    private func streamWaterfall(_ on: Bool) {
+        guard on else {
+            panel.onWaterfallRows = nil
+            PocketWatchLink.shared.stopWaterfall()
+            return
+        }
+        panel.onWaterfallRows = { [weak self] rows in
+            guard let self else { return }
+            let ftx = self.panel.ftx
+            PocketWatchLink.shared.sendWaterfall(rows, txHz: ftx.txHz, rxHz: ftx.dxFrequency,
+                                                 signalHz: ftx.ftxProtocol.signalWidthHz,
+                                                 holdFreq: ftx.holdFreq,
+                                                 powerPercent: self.radio.levels[.rfPower])
+        }
+    }
+
+    /// Why the radio can't transmit FT8 now, and what to do (nil: it can).
+    private func transmitError() -> (reason: String, fix: String)? {
+        if !radio.state.isConnected {
+            return ("The radio is not connected", "Connect to the radio in Shack 6100 on the iPhone.")
+        }
+        if !radio.hasFirmwareExtensions {
+            return ("The radio's firmware is not 1KO125", "Install the 1KO125 firmware on the radio.")
+        }
+        if panel.ftx.qso.myCall.isEmpty {
+            return ("Your callsign is not set on the radio", "Set your callsign in the radio's settings.")
+        }
+        if !radio.canTransmit {
+            return ("The radio can't transmit in this mode", "Open FT8 again in Shack 6100 on the iPhone.")
+        }
+        return nil
+    }
+
+    /// A command from the Watch. CQ and answers only when not
+    /// transmitting, with Auto on (the Watch can't follow the QSO by hand).
+    private func perform(_ command: WatchCommand) {
+        let ftx = panel.ftx
+        switch command {
+        case .callCQ:
+            guard !ftx.txEnabled, transmitError() == nil else { return sendStatus() }
+            ftx.auto = true
+            panel.callCQ()
+        case .halt:
+            panel.halt()
+        case .answer(let id):
+            guard !ftx.txEnabled, transmitError() == nil else { return sendStatus() }
+            for row in panel.messageLog.rows {
+                guard case .message(let time, let d, let m, _, let isTX) = row, !isTX,
+                      PocketWatchLink.rowID(time: time, text: m.text) == id else { continue }
+                ftx.auto = true
+                ftx.answer(m, decode: d, slotStart: time)
+                break
+            }
+        case .band(let name):
+            guard let band = ftx.bands.first(where: { $0.name == name }) else { return }
+            ftx.choose(band: band)
+        case .mode(let name):
+            guard let p = FTxProtocol.allCases.first(where: { $0.name == name }) else { return }
+            panel.selectProtocol(p)
+        case .waterfall(let on):
+            streamWaterfall(on)
+            return
+        case .txHz(let hz):
+            panel.setTXHz(hz)
+            return
+        case .holdFreq(let on):
+            panel.setHoldFreq(on)
+            return
+        case .power(let p):
+            radio.setLevel(.rfPower, percent: p)
+        }
+        sendToWatch()
     }
 }
 
