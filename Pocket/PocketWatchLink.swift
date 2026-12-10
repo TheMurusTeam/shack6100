@@ -226,6 +226,12 @@ final class PocketWatchLink: NSObject, WCSessionDelegate {
     /// Another Watch chosen on the iPhone: activate again for it.
     nonisolated func sessionDidDeactivate(_ session: WCSession) { session.activate() }
 
+    /// The Watch app installed, removed or the Watch changed: the state
+    /// again (it is sent only while the Watch app is installed).
+    nonisolated func sessionWatchStateDidChange(_ session: WCSession) {
+        Task { @MainActor in self.schedule() }
+    }
+
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
         if message["cmd"] as? String == "sync" {
             Task { @MainActor in self.schedule() }

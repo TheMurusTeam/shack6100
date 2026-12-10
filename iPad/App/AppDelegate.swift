@@ -3,8 +3,10 @@ import RNNoiseDenoiser
 import WDSPDenoiser
 import ShackCore
 
-/// The iPad app: UIKit with XIBs, no storyboard. The window is made in
-/// code by `SceneDelegate`.
+/// The iOS app, one for iPad and iPhone: UIKit with XIBs, no storyboard.
+/// The window is made in code: on the iPad by `SceneDelegate` (this
+/// folder), on the iPhone by `PocketSceneDelegate` (Pocket/, the iPhone's
+/// own screens, which reuse the iPad's controllers with their own XIBs).
 @main
 final class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication,
@@ -15,6 +17,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         // compare: RNNoiseReducer(reductionDB:) in place of NeuralNoiseReducer.
         RNNoiseReducer.modelURL = Bundle.main.url(forResource: "rnnoise_weights", withExtension: "bin")
         AppModel.shared.makeNoiseReducer = { NeuralNoiseReducer(reductionDB: $0) }
+        if Self.isPhone { PocketWatchLink.shared.activate() }   // the Apple Watch app
         return true
     }
 
@@ -22,7 +25,10 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
                      configurationForConnecting connectingSceneSession: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {
         let configuration = UISceneConfiguration(name: "Main", sessionRole: connectingSceneSession.role)
-        configuration.delegateClass = SceneDelegate.self
+        configuration.delegateClass = Self.isPhone ? PocketSceneDelegate.self : SceneDelegate.self
         return configuration
     }
+
+    /// The iPhone's screens, else the iPad's.
+    static var isPhone: Bool { UIDevice.current.userInterfaceIdiom == .phone }
 }
