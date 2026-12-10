@@ -117,6 +117,8 @@ final class FilterViewController: UIViewController, RadioObserver {
 
     private func set(_ edges: FilterEdges) {
         guard editable, edges != radio.filterEdges else { return }
+        // By hand: the user's from now on (RadioSettingsSession.userSetFilter).
+        model.session.userSetFilter()
         radio.setFilterEdges(edges)
     }
 

@@ -39,7 +39,7 @@ final class FilterViewController: PanelViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        shapeView?.onChange = { [weak self] edges in self?.radio.setFilterEdges(edges) }
+        shapeView?.onChange = { [weak self] edges in self?.setFilter(edges) }
         shapeView?.onNotchChange = { [weak self] center in
             guard let self, var n = self.radio.notch else { return }
             n.center = center
@@ -103,7 +103,14 @@ final class FilterViewController: PanelViewController {
         guard let mode = radio.mode else { return }
         let group = FilterGroup(mode)
         guard group.presets.indices.contains(item.tag) else { return }
-        radio.setFilterEdges(group.presets[item.tag].edges(in: group, cwPitch: radio.cwPitch))
+        setFilter(group.presets[item.tag].edges(in: group, cwPitch: radio.cwPitch))
+    }
+
+    /// A filter set by hand: the user's from now on (PHONE stops setting
+    /// its own, see RadioSettingsSession.userSetFilter).
+    private func setFilter(_ edges: FilterEdges) {
+        model.session.userSetFilter()
+        radio.setFilterEdges(edges)
     }
 
     // MARK: Display

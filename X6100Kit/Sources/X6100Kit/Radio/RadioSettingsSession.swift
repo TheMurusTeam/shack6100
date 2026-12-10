@@ -198,6 +198,15 @@ public final class RadioSettingsSession {
         restartFilter()
     }
 
+    /// The user set the filter by hand (the filter panel): PHONE's set-once
+    /// is over, the filter is theirs (no more checks, no "Filter not set"
+    /// for a filter the radio did take). The digital apps keep theirs:
+    /// nothing changes there (their filter is not editable anyway).
+    public func userSetFilter() {
+        guard let p = profile, !p.keeps else { return }
+        stop()
+    }
+
     /// The app is closing: the radio stays as it is, the next app sets its own.
     public func exit() { stop() }
 
