@@ -642,6 +642,13 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
 
     // MARK: Layers
 
+    /// Nothing selected (no handles).
+    func deselect() {
+        guard selectedID != nil else { return }
+        selectedID = nil
+        setNeedsDisplay()
+    }
+
     func deleteSelected() {
         guard let id = selectedID else { return }
         edit { $0.layers.removeAll { $0.id == id } }

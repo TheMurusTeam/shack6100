@@ -30,9 +30,10 @@ import X6100Kit
 ///     garbage); a tap on a received picture in the browser; a received
 ///     picture or one from another app dropped on the TX canvas (not a TX
 ///     picture); a thumbnail selected on the TX canvas; Read Callsigns in
-///     the browser's menu. "Reading OCR…", disabled, while it reads (a
-///     picture read before answers at once: results kept in memory). A
-///     callsign chosen goes to the DX call.
+///     the browser's menu. Disabled while it reads (a picture read before
+///     answers at once: results kept in memory); a reading deselects the
+///     TX canvas' thumbnail (but one selected to be read). A callsign
+///     chosen goes to the DX call.
 ///   - Editor, over the TX canvas, right (act on the selected layer):
 ///     addTextButton → addText:, fontButton → showFont:,
 ///     textColorWell, outlineColorWell: views of class UIColorWell (text
@@ -405,24 +406,20 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
         SSTVCallsignOCR.shared.prepare()
     }
 
-    /// Reads the callsigns on a picture (its original): the button says
-    /// "Reading OCR…", disabled, until they are read (at once when the
-    /// picture was read before: SSTVCallsignOCR keeps the results in
-    /// memory). A new reading stops the one in progress.
-    private func readCallsigns(_ url: URL) {
-        if let b = ocrButton {
-            b.isEnabled = false
-            setTitle(b, "Reading OCR…")
-        }
+    /// Reads the callsigns on a picture (its original): the button is
+    /// disabled until they are read (at once when the picture was read
+    /// before: SSTVCallsignOCR keeps the results in memory). A new reading
+    /// stops the one in progress. The thumbnail selected on the TX canvas
+    /// is deselected, unless selecting it is what asked the reading.
+    private func readCallsigns(_ url: URL, keepSelection: Bool = false) {
+        if !keepSelection { txCanvas.deselect() }
+        ocrButton?.isEnabled = false
         SSTVCallsignOCR.shared.read(url, own: AppModel.shared.radio.station?.callsign) { [weak self] result in
             guard let self, !self.closed else { return }
             self.ocrResult = result
             self.ocrRead = true
             self.updateOCRMenu()
-            if let b = self.ocrButton {
-                self.setTitle(b, "Callsign OCR")
-                b.isEnabled = true
-            }
+            self.ocrButton?.isEnabled = true
         }
     }
 
@@ -438,7 +435,7 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
         }
         guard layer.id != ocrLayerID else { return }
         ocrLayerID = layer.id
-        readCallsigns(URL(fileURLWithPath: layer.path))
+        readCallsigns(URL(fileURLWithPath: layer.path), keepSelection: true)
     }
 
     /// The suggestions (the likeliest first), then the other callsigns

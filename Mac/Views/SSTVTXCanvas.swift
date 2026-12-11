@@ -57,18 +57,39 @@ final class SSTVComposition {
         return a
     }
 
-    /// The height a text needs at its width.
-    func textHeight(_ l: SSTVLayer) -> Double {
+    /// The size a text needs: its longest line, its lines, the outline.
+    /// Measured left aligned: AppKit gives a centred or right aligned text
+    /// the whole width it is offered (the box then spanned the canvas);
+    /// the alignment does not change the size.
+    func naturalSize(_ l: SSTVLayer) -> CGSize {
         let t = resolve(l.text)
-        let s = NSAttributedString(string: t.isEmpty ? " " : t, attributes: attributes(l, outline: false))
-        let r = s.boundingRect(with: CGSize(width: l.width, height: 10_000), options: [.usesLineFragmentOrigin, .usesFontLeading])
-        return Double(ceil(r.height)) + l.outlineWidth * 2
+        var a = attributes(l, outline: false)
+        a[.paragraphStyle] = NSParagraphStyle.default
+        let s = NSAttributedString(string: t.isEmpty ? " " : t, attributes: a)
+        let r = s.boundingRect(with: CGSize(width: 10_000, height: 10_000), options: [.usesLineFragmentOrigin, .usesFontLeading])
+        return CGSize(width: ceil(r.width) + 2 + l.outlineWidth * 2, height: ceil(r.height) + l.outlineWidth * 2)
     }
 
-    /// Texts: their height from their content.
+    /// Texts: as wide and as tall as their content, as on the iPad
+    /// (2026-12-11; before, the width was set by hand and only the height
+    /// followed). The width changes around the text's alignment (left: its
+    /// left side stays; centre: its middle; right: its right side), so
+    /// texts keep their place.
     func fitTexts() {
         for i in data.layers.indices where data.layers[i].kind == .text {
-            data.layers[i].height = textHeight(data.layers[i])
+            var l = data.layers[i]
+            let size = naturalSize(l)
+            let w = Double(size.width)
+            if abs(w - l.width) > 0.5 {
+                switch l.alignment {
+                case 1: l.x += (l.width - w) / 2
+                case 2: l.x += l.width - w
+                default: break
+                }
+                l.width = w
+            }
+            l.height = Double(size.height)
+            data.layers[i] = l
         }
     }
 
@@ -145,8 +166,8 @@ final class SSTVComposition {
 ///   is dropped (2026-12-11, as the iPad). "Use as Background" in a
 ///   thumbnail's menu makes it the background.
 /// - Click a layer to select it; drag to move; drag a corner handle to
-///   resize (texts: the font grows with it), a side handle to change a
-///   text's width. Double-click a text to edit it. A layer dragged out of
+///   resize (texts: the font grows with it, the box follows the text).
+///   Double-click a text to edit it. A layer dragged out of
 ///   the picture (the part sent) turns red with a bin: let go there, it is
 ///   deleted (⌘Z puts it back).
 /// - With nothing selected, drag the background to move it, scroll or
@@ -190,7 +211,10 @@ final class SSTVTXCanvasView: NSView, NSTextFieldDelegate, NSMenuItemValidation 
     }
 
     private enum Handle: CaseIterable {
-        case topLeft, topRight, bottomLeft, bottomRight, left, right
+        case topLeft, topRight, bottomLeft, bottomRight
+
+        var isLeft: Bool { self == .topLeft || self == .bottomLeft }
+        var isTop: Bool { self == .topLeft || self == .topRight }
     }
 
     private var drag: Drag?
@@ -301,10 +325,8 @@ final class SSTVTXCanvasView: NSView, NSTextFieldDelegate, NSMenuItemValidation 
         let r = toView(l.rect)
         let k: CGFloat = 7
         func box(_ x: CGFloat, _ y: CGFloat) -> NSRect { NSRect(x: x - k / 2, y: y - k / 2, width: k, height: k) }
-        var h: [(Handle, NSRect)] = [(.topLeft, box(r.minX, r.maxY)), (.topRight, box(r.maxX, r.maxY)),
-                                     (.bottomLeft, box(r.minX, r.minY)), (.bottomRight, box(r.maxX, r.minY))]
-        if l.kind == .text { h += [(.left, box(r.minX, r.midY)), (.right, box(r.maxX, r.midY))] }
-        return h
+        return [(.topLeft, box(r.minX, r.maxY)), (.topRight, box(r.maxX, r.maxY)),
+                (.bottomLeft, box(r.minX, r.minY)), (.bottomRight, box(r.maxX, r.minY))]
     }
 
     // MARK: Drawing
@@ -452,24 +474,20 @@ final class SSTVTXCanvasView: NSView, NSTextFieldDelegate, NSMenuItemValidation 
     /// dx, dy: canvas pixels (y down).
     private func resize(_ o: SSTVLayer, handle: Handle, dx: Double, dy: Double) {
         set(o.id) { l in
-            switch (o.kind, handle) {
-            case (.text, .left):
-                let w = max(o.width - dx, 20)
-                l.x = o.x + o.width - w
-                l.width = w
-            case (.text, .right):
-                l.width = max(o.width + dx, 20)
-            case (.text, _):
-                // Corners: the text grows or shrinks as a whole.
-                let grow = handle == .topLeft || handle == .bottomLeft ? -dx : dx
-                let f = max(o.width + grow, 20) / o.width
-                l.width = o.width * f
+            let left = handle.isLeft, top = handle.isTop
+            switch o.kind {
+            case .text:
+                // The text grows or shrinks as a whole, the opposite corner
+                // fixed; the box follows the text (as on the iPad).
+                let f = max(max(o.width + (left ? -dx : dx), 16) / o.width, max(o.height + (top ? -dy : dy), 10) / o.height)
                 l.fontSize = max(6, min(200, o.fontSize * f))
-                if handle == .topLeft || handle == .bottomLeft { l.x = o.x + o.width - l.width }
-            case (.image, _):
+                let size = self.composition.naturalSize(l)
+                l.width = Double(size.width)
+                l.height = Double(size.height)
+                l.x = left ? o.x + o.width - l.width : o.x
+                l.y = top ? o.y + o.height - l.height : o.y
+            case .image:
                 // Proportions kept, the opposite corner fixed.
-                let left = handle == .topLeft || handle == .bottomLeft
-                let top = handle == .topLeft || handle == .topRight
                 let f = max(max(o.width + (left ? -dx : dx), 12) / o.width, max(o.height + (top ? -dy : dy), 12) / o.height)
                 l.width = o.width * f
                 l.height = o.height * f
