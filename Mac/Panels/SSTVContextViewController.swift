@@ -10,8 +10,11 @@ import X6100Kit
 /// the level follows the ALC both ways, as in FT8.
 ///
 /// Layout: the RF scope narrow at the top left (as DSC), the browser of
-/// received and TX pictures at the top right; below, the TX canvas on the
-/// left and the RX canvas on the right, the RX controls under it.
+/// received and TX pictures at the top right; below, the RX canvas on the
+/// left (under the scope the signal comes from), the RX controls under it,
+/// and the TX canvas on the right (under the browser pictures are dragged
+/// from, over the footer's TX button), the editor under it (2026-12-11;
+/// TX left and RX right before).
 ///
 /// The radio's mode and filter are left as they are (SSTV is USB, or LSB
 /// on the low bands, as the user tunes); the sync (1200 Hz) and white
@@ -33,7 +36,7 @@ import X6100Kit
 ///     - denoisePopup:     NSPopUpButton → denoiseChanged(_:) (filled in code:
 ///                         Off, Classic, ML, as the radio's Denoise)
 ///     - garbageCheckbox:  NSButton (Check) → garbageChanged(_:)  (Discard garbage)
-///   - Editor, under the TX canvas (act on the selected layer):
+///   - Editor, under the TX canvas, right (act on the selected layer):
 ///     addTextButton → addText(_:), fontButton → showFont(_:),
 ///     textColorWell → textColorChanged(_:) (text colour),
 ///     outlineColorWell → outlineColorChanged(_:) (text outline, picture
@@ -45,12 +48,12 @@ import X6100Kit
 /// All outlets are optional.
 ///
 /// Resizing (`layOutFrames`, on the panel's frame changes): two equal
-/// columns, the XIB's gaps between them. Left: the TX canvas, and over it
+/// columns, the XIB's gaps between them. Left: the RX canvas, and over it
 /// the scope (MainWindowController, `scopeColumnGuide`); right: the
-/// browser (fixed height, at the top) and the RX canvas. The canvases take
-/// the height left; pictures stay whole (fitted). The editor row stays
-/// under the TX canvas, the RX buttons under the RX canvas (the gear at
-/// its right edge).
+/// browser (fixed height, at the top) and the TX canvas. The canvases take
+/// the height left; pictures stay whole (fitted). The RX buttons stay
+/// under the RX canvas (the gear at its right edge), the editor row under
+/// the TX canvas.
 final class SSTVContextViewController: PanelViewController {
     @IBOutlet weak var txFrame: NSView?
     @IBOutlet weak var rxFrame: NSView?
@@ -75,18 +78,19 @@ final class SSTVContextViewController: PanelViewController {
 
     /// The scope beside the browser, the same top and bottom.
     override var scopeGuide: NSView? { browserFrame }
-    /// The scope as wide as the TX canvas, above it.
-    override var scopeColumnGuide: NSView? { txFrame }
+    /// The scope as wide as the RX canvas, above it.
+    override var scopeColumnGuide: NSView? { rxFrame }
 
     /// The XIB's layout, measured once (see the type's comment).
     private struct Layout {
-        var columnGap: CGFloat        // TX ↔ RX canvases
-        var rowGap: CGFloat           // browser ↔ RX canvas
+        var columnGap: CGFloat        // RX ↔ TX canvases
+        var rowGap: CGFloat           // browser ↔ TX canvas
         var browserTop: CGFloat       // panel top ↔ browser top
         var browserHeight: CGFloat
         var canvasBottom: CGFloat
         var rxButtons: [(NSView, CGFloat)]   // offset from the RX canvas' left edge
         var gearRight: CGFloat               // RX canvas right edge ↔ gear right edge
+        var editor: [(NSView, CGFloat)]      // offset from the TX canvas' left edge
     }
     private var xibLayout: Layout?
 
@@ -199,13 +203,16 @@ final class SSTVContextViewController: PanelViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         if let tx = txFrame?.frame, let rx = rxFrame?.frame, let br = browserFrame?.frame {
-            xibLayout = Layout(columnGap: rx.minX - tx.maxX, rowGap: br.minY - rx.maxY,
+            let editor: [NSView?] = [addTextButton, fontButton, textColorWell, outlineColorWell,
+                                     outlineWidthPopup, alignmentControl, macroPopup]
+            xibLayout = Layout(columnGap: tx.minX - rx.maxX, rowGap: br.minY - tx.maxY,
                                browserTop: view.bounds.height - br.maxY, browserHeight: br.height,
-                               canvasBottom: rx.minY,
+                               canvasBottom: tx.minY,
                                rxButtons: [autoButton, manualButton, clearButton].compactMap { b in
                                    b.map { ($0 as NSView, $0.frame.minX - rx.minX) }
                                },
-                               gearRight: rx.maxX - (rxOptionsButton?.frame.maxX ?? rx.maxX))
+                               gearRight: rx.maxX - (rxOptionsButton?.frame.maxX ?? rx.maxX),
+                               editor: editor.compactMap { v in v.map { ($0, $0.frame.minX - tx.minX) } })
             view.postsFrameChangedNotifications = true
             NotificationCenter.default.addObserver(self, selector: #selector(layOutFrames),
                                                    name: NSView.frameDidChangeNotification, object: view)
@@ -319,9 +326,10 @@ final class SSTVContextViewController: PanelViewController {
         let browserY = b.height - l.browserTop - l.browserHeight
         br.frame = NSRect(x: rightX, y: browserY, width: half, height: l.browserHeight)
         let canvasHeight = browserY - l.rowGap - l.canvasBottom
-        tx.frame = NSRect(x: 0, y: l.canvasBottom, width: half, height: canvasHeight)
-        rx.frame = NSRect(x: rightX, y: l.canvasBottom, width: half, height: canvasHeight)
-        for (v, dx) in l.rxButtons { v.setFrameOrigin(NSPoint(x: rightX + dx, y: v.frame.minY)) }
+        rx.frame = NSRect(x: 0, y: l.canvasBottom, width: half, height: canvasHeight)
+        tx.frame = NSRect(x: rightX, y: l.canvasBottom, width: half, height: canvasHeight)
+        for (v, dx) in l.rxButtons { v.setFrameOrigin(NSPoint(x: dx, y: v.frame.minY)) }
+        for (v, dx) in l.editor { v.setFrameOrigin(NSPoint(x: rightX + dx, y: v.frame.minY)) }
         if let g = rxOptionsButton {
             g.setFrameOrigin(NSPoint(x: rx.frame.maxX - l.gearRight - g.frame.width, y: g.frame.minY))
         }

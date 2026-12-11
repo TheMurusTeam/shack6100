@@ -6,10 +6,13 @@ import X6100Kit
 
 /// App area of SSTV, laid out as the Mac's: the views of ShackCore's
 /// SSTVSession. Top: the scope (over `scopeGuide`, left) and the browser of
-/// received and TX pictures (right). Below: the TX canvas on the left (the
-/// picture as it will be sent, editable), the RX canvas on the right, the
-/// RX controls under it. Mode, TX, call, report and level are in the
-/// footer (SSTVTXBarViewController).
+/// received and TX pictures (right). Below: the RX canvas on the left
+/// (under the scope the signal comes from), the RX controls over it; the
+/// TX canvas on the right (the picture as it will be sent, editable; under
+/// the browser pictures come from, over the footer's TX button), the
+/// editor over it (2026-12-11; TX left and RX right before). Each row of
+/// buttons stays within its column. Mode, TX, call, report and level are
+/// in the footer (SSTVTXBarViewController).
 ///
 /// Pictures: Documents/SSTV (received), Documents/SSTV/TX (to send),
 /// Documents/SSTV/Garbage, visible in the Files app.
@@ -28,7 +31,7 @@ import X6100Kit
 ///     garbage), one dropped on the TX canvas, or Read Callsigns in the
 ///     browser's menu. Disabled while it reads. A callsign chosen goes to
 ///     the DX call.
-///   - Editor, under the TX canvas (act on the selected layer):
+///   - Editor, over the TX canvas, right (act on the selected layer):
 ///     addTextButton → addText:, fontButton → showFont:,
 ///     textColorWell, outlineColorWell: views of class UIColorWell (text
 ///     colour; text outline and picture border; actions connected in code), outlineWidthButton (menu filled in code),

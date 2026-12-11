@@ -21,10 +21,10 @@
                 <outlet property="optionsButton" destination="Bt1-01-2107" id="Oc1-01-2131"/>
                 <outlet property="outlineColorWell" destination="Uk1-01-2113" id="Oc1-01-2132"/>
                 <outlet property="outlineWidthButton" destination="Bt1-01-2114" id="Oc1-01-2133"/>
-                <outlet property="rxFrame" destination="Pl1-01-2103" id="Oc1-01-2135"/>
+                <outlet property="rxFrame" destination="Pl1-01-2102" id="Oc1-01-2135"/>
                 <outlet property="scopeGuide" destination="Pl1-01-2100" id="Oc1-01-2136"/>
                 <outlet property="textColorWell" destination="Uk1-01-2112" id="Oc1-01-2137"/>
-                <outlet property="txFrame" destination="Pl1-01-2102" id="Oc1-01-2138"/>
+                <outlet property="txFrame" destination="Pl1-01-2103" id="Oc1-01-2138"/>
                 <outlet property="view" destination="Mv1-01-2120" id="Oc1-01-2140"/>
             </connections>
         </placeholder>
@@ -53,9 +53,9 @@
                     <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 </view>
                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-2109">
-                    <rect key="frame" x="611" y="176" width="648" height="34.5"/>
+                    <rect key="frame" x="16" y="176" width="583" height="34.5"/>
                     <subviews>
-                        <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2104">
+                        <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" horizontalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2104">
                             <rect key="frame" x="0.0" y="0.0" width="147" height="34.5"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2104"/>
@@ -70,7 +70,7 @@
                                 <action selector="autoRX:" destination="-1" eventType="touchUpInside" id="Ac1-01-2161"/>
                             </connections>
                         </button>
-                        <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2105">
+                        <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" horizontalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2105">
                             <rect key="frame" x="167" y="0.0" width="147" height="34.5"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2105"/>
@@ -85,7 +85,7 @@
                                 <action selector="manualRX:" destination="-1" eventType="touchUpInside" id="Ac1-01-2162"/>
                             </connections>
                         </button>
-                        <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2106">
+                        <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" horizontalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2106">
                             <rect key="frame" x="334" y="0.0" width="106" height="34.5"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2106"/>
@@ -109,7 +109,7 @@
                             <fontDescription key="fontDescription" type="system" pointSize="15"/>
                             <state key="normal" title=""/>
                         </button>
-                        <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2108">
+                        <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" horizontalCompressionResistancePriority="740" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2108">
                             <rect key="frame" x="524" y="0.0" width="124" height="34.5"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2108"/>
@@ -124,7 +124,7 @@
                     </subviews>
                 </stackView>
                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="8" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-2119">
-                    <rect key="frame" x="16" y="795" width="597" height="32"/>
+                    <rect key="frame" x="611" y="177" width="583" height="32"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2110">
                             <rect key="frame" x="0.0" y="0.0" width="66" height="32"/>
@@ -228,9 +228,11 @@
                 <constraint firstItem="Pl1-01-2103" firstAttribute="width" secondItem="Pl1-01-2102" secondAttribute="width" id="Rc1-01-2153"/>
                 <constraint firstItem="Pl1-01-2103" firstAttribute="bottom" secondItem="Pl1-01-2102" secondAttribute="bottom" id="Rc1-01-2154"/>
                 <constraint firstItem="St1-01-2109" firstAttribute="top" secondItem="Pl1-01-2100" secondAttribute="bottom" constant="6" id="Rc1-01-2155"/>
-                <constraint firstItem="St1-01-2109" firstAttribute="leading" secondItem="Pl1-01-2103" secondAttribute="leading" id="Rc1-01-2156"/>
+                <constraint firstItem="St1-01-2109" firstAttribute="leading" secondItem="Pl1-01-2102" secondAttribute="leading" id="Rc1-01-2156"/>
+                <constraint firstItem="St1-01-2109" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="Pl1-01-2102" secondAttribute="trailing" id="Rc1-01-2190"/>
                 <constraint firstItem="St1-01-2119" firstAttribute="centerY" secondItem="St1-01-2109" secondAttribute="centerY" id="Rc1-01-2157"/>
-                <constraint firstItem="St1-01-2119" firstAttribute="leading" secondItem="Pl1-01-2102" secondAttribute="leading" id="Rc1-01-2158"/>
+                <constraint firstItem="St1-01-2119" firstAttribute="leading" secondItem="Pl1-01-2103" secondAttribute="leading" id="Rc1-01-2158"/>
+                <constraint firstItem="St1-01-2119" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="Pl1-01-2103" secondAttribute="trailing" id="Rc1-01-2191"/>
                 <constraint firstAttribute="bottom" secondItem="Pl1-01-2102" secondAttribute="bottom" constant="8" id="Rc1-01-2159"/>
             </constraints>
             <point key="canvasLocation" x="0.0" y="0.0"/>
