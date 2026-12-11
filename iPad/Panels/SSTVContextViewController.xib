@@ -48,12 +48,13 @@
                     <color key="backgroundColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                 </view>
                 <stackView opaque="NO" contentMode="scaleToFill" alignment="center" spacing="12" translatesAutoresizingMaskIntoConstraints="NO" id="St1-01-2109">
-                    <rect key="frame" x="16" y="176" width="583" height="34.5"/>
+                    <rect key="frame" x="16" y="176" width="480" height="36"/>
                     <subviews>
                         <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" horizontalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2104">
                             <rect key="frame" x="0.0" y="0.0" width="147" height="34.5"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2104"/>
+                                <constraint firstAttribute="height" constant="36" id="h30-Bt1-01-2104"/>
+                                <constraint firstAttribute="width" constant="180" id="Wc1-01-2204"/>
                             </constraints>
                             <fontDescription key="fontDescription" type="system" pointSize="15"/>
                             <state key="normal" title="Start Auto RX"/>
@@ -68,7 +69,8 @@
                         <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" horizontalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2105">
                             <rect key="frame" x="167" y="0.0" width="147" height="34.5"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2105"/>
+                                <constraint firstAttribute="height" constant="36" id="h30-Bt1-01-2105"/>
+                                <constraint firstAttribute="width" constant="180" id="Wc1-01-2205"/>
                             </constraints>
                             <fontDescription key="fontDescription" type="system" pointSize="15"/>
                             <state key="normal" title="Start Manual RX"/>
@@ -83,7 +85,7 @@
                         <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" horizontalCompressionResistancePriority="1000" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2106">
                             <rect key="frame" x="334" y="0.0" width="106" height="34.5"/>
                             <constraints>
-                                <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2106"/>
+                                <constraint firstAttribute="height" constant="36" id="h30-Bt1-01-2106"/>
                             </constraints>
                             <fontDescription key="fontDescription" type="system" pointSize="15"/>
                             <state key="normal" title="Clear"/>
@@ -95,33 +97,12 @@
                                 <action selector="clearRX:" destination="-1" eventType="touchUpInside" id="Ac1-01-2163"/>
                             </connections>
                         </button>
-                        <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2107">
-                            <rect key="frame" x="460" y="1" width="44" height="33"/>
-                            <constraints>
-                                <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2107"/>
-                                <constraint firstAttribute="width" constant="44" id="Wc1-01-2164"/>
-                            </constraints>
-                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                            <state key="normal" title=""/>
-                        </button>
-                        <button opaque="NO" contentMode="scaleToFill" ambiguous="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" horizontalCompressionResistancePriority="740" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2108">
-                            <rect key="frame" x="524" y="0.0" width="124" height="34.5"/>
-                            <constraints>
-                                <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2108"/>
-                            </constraints>
-                            <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                            <state key="normal" title="Callsign OCR"/>
-                            <buttonConfiguration key="configuration" style="filled" title="Callsign OCR">
-                                <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
-                                <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
-                            </buttonConfiguration>
-                        </button>
                     </subviews>
                 </stackView>
                 <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" borderStyle="roundedRect" placeholder="DX call" textAlignment="natural" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="Tf1-01-2194">
                     <rect key="frame" x="611" y="176" width="194" height="34"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="34" id="Hc1-01-2195"/>
+                        <constraint firstAttribute="height" constant="36" id="Hc1-01-2195"/>
                     </constraints>
                     <fontDescription key="fontDescription" type="system" pointSize="20"/>
                     <textInputTraits key="textInputTraits" autocapitalizationType="allCharacters" autocorrectionType="no" spellCheckingType="no" keyboardType="asciiCapable" returnKeyType="done"/>
@@ -132,11 +113,32 @@
                 <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2116">
                     <rect key="frame" x="1000" y="177" width="194" height="32"/>
                     <constraints>
-                        <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2116"/>
+                        <constraint firstAttribute="height" constant="36" id="h30-Bt1-01-2116"/>
                     </constraints>
                     <fontDescription key="fontDescription" type="system" pointSize="15"/>
                     <state key="normal" title="Macros"/>
                     <buttonConfiguration key="configuration" style="filled" title="Macros">
+                        <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
+                        <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
+                    </buttonConfiguration>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2107">
+                    <rect key="frame" x="555" y="176" width="44" height="36"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="36" id="h30-Bt1-01-2107"/>
+                        <constraint firstAttribute="width" constant="44" id="Wc1-01-2164"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <state key="normal" title=""/>
+                </button>
+                <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2108">
+                    <rect key="frame" x="817" y="176" width="171" height="36"/>
+                    <constraints>
+                        <constraint firstAttribute="height" constant="36" id="h30-Bt1-01-2108"/>
+                    </constraints>
+                    <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                    <state key="normal" title="Callsign OCR"/>
+                    <buttonConfiguration key="configuration" style="filled" title="Callsign OCR">
                         <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
                         <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
                     </buttonConfiguration>
@@ -161,14 +163,19 @@
                 <constraint firstItem="Pl1-01-2103" firstAttribute="bottom" secondItem="Pl1-01-2102" secondAttribute="bottom" id="Rc1-01-2154"/>
                 <constraint firstItem="St1-01-2109" firstAttribute="top" secondItem="Pl1-01-2100" secondAttribute="bottom" constant="6" id="Rc1-01-2155"/>
                 <constraint firstItem="St1-01-2109" firstAttribute="leading" secondItem="Pl1-01-2102" secondAttribute="leading" id="Rc1-01-2156"/>
-                <constraint firstItem="St1-01-2109" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="Pl1-01-2102" secondAttribute="trailing" id="Rc1-01-2190"/>
+                <constraint firstItem="St1-01-2109" firstAttribute="trailing" relation="lessThanOrEqual" secondItem="Bt1-01-2107" secondAttribute="leading" constant="-12" id="Rc1-01-2190"/>
                 <constraint firstAttribute="bottom" secondItem="Pl1-01-2102" secondAttribute="bottom" constant="8" id="Rc1-01-2159"/>
                 <constraint firstItem="Tf1-01-2194" firstAttribute="leading" secondItem="Pl1-01-2103" secondAttribute="leading" id="Rc1-01-2198"/>
-                <constraint firstItem="Tf1-01-2194" firstAttribute="width" secondItem="Pl1-01-2103" secondAttribute="width" multiplier="1:3" id="Rc1-01-2199"/>
+                <constraint firstItem="Tf1-01-2194" firstAttribute="width" secondItem="Pl1-01-2103" secondAttribute="width" multiplier="1:3" constant="-8" id="Rc1-01-2199"/>
                 <constraint firstItem="Tf1-01-2194" firstAttribute="centerY" secondItem="St1-01-2109" secondAttribute="centerY" id="Rc1-01-2200"/>
                 <constraint firstItem="Bt1-01-2116" firstAttribute="trailing" secondItem="Pl1-01-2103" secondAttribute="trailing" id="Rc1-01-2201"/>
-                <constraint firstItem="Bt1-01-2116" firstAttribute="width" secondItem="Pl1-01-2103" secondAttribute="width" multiplier="1:3" id="Rc1-01-2202"/>
+                <constraint firstItem="Bt1-01-2116" firstAttribute="width" secondItem="Pl1-01-2103" secondAttribute="width" multiplier="1:3" constant="-8" id="Rc1-01-2202"/>
                 <constraint firstItem="Bt1-01-2116" firstAttribute="centerY" secondItem="St1-01-2109" secondAttribute="centerY" id="Rc1-01-2203"/>
+                <constraint firstItem="Bt1-01-2107" firstAttribute="trailing" secondItem="Pl1-01-2102" secondAttribute="trailing" id="Rc1-01-2206"/>
+                <constraint firstItem="Bt1-01-2107" firstAttribute="centerY" secondItem="St1-01-2109" secondAttribute="centerY" id="Rc1-01-2207"/>
+                <constraint firstItem="Bt1-01-2108" firstAttribute="leading" secondItem="Tf1-01-2194" secondAttribute="trailing" constant="12" id="Rc1-01-2208"/>
+                <constraint firstItem="Bt1-01-2116" firstAttribute="leading" secondItem="Bt1-01-2108" secondAttribute="trailing" constant="12" id="Rc1-01-2209"/>
+                <constraint firstItem="Bt1-01-2108" firstAttribute="centerY" secondItem="St1-01-2109" secondAttribute="centerY" id="Rc1-01-2210"/>
             </constraints>
             <point key="canvasLocation" x="0.0" y="0.0"/>
         </view>

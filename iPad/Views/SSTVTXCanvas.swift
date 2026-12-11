@@ -301,12 +301,11 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
         }
         trashButton.addAction(UIAction { [weak self] _ in self?.deleteSelected() }, for: .touchUpInside)
         for (b, symbol, label, factor) in [(biggerButton, "plus", "Bigger", 1.2), (smallerButton, "minus", "Smaller", 1 / 1.2)] {
-            b.setImage(UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 22, weight: .semibold)),
+            // As undo, redo and trash: the symbol only, blue (grey when off).
+            b.setImage(UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 24)),
                        for: .normal)
             b.accessibilityLabel = label
             b.isEnabled = false
-            b.configuration = .gray()
-            b.configuration?.cornerStyle = .medium
             b.addAction(UIAction { [weak self] _ in self?.scaleSelected(by: factor) }, for: .touchUpInside)
             addSubview(b)
         }
@@ -381,31 +380,39 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
 
     // MARK: Geometry
 
-    /// The two columns beside the picture: left, `leftControls`, centred;
-    /// right, bigger and smaller at the top, undo and redo, trash at the
-    /// bottom.
+    /// The two columns beside the picture, each spread evenly over the
+    /// height: left, `leftControls`; right, bigger, smaller, undo, redo,
+    /// trash.
     override func layoutSubviews() {
         super.layoutSubviews()
-        let col = Self.sideColumn, size: CGFloat = 44, gap: CGFloat = 10
-        // Left: the controls one above the other, in the middle.
-        let heights = leftControls.map { max($0.intrinsicContentSize.height, 30) }
-        var y = bounds.midY - (heights.reduce(0, +) + gap * CGFloat(max(heights.count - 1, 0))) / 2
-        for (v, h) in zip(leftControls, heights) {
-            let w = min(max(v.intrinsicContentSize.width, h), col - 6)
-            v.frame = CGRect(x: ((col - w) / 2).rounded(), y: y.rounded(), width: w, height: h)
-            y += h + gap
+        let col = Self.sideColumn, margin: CGFloat = 14
+        /// Views spread evenly over the column's height, `margin` clear of
+        /// the edges (smaller when they do not fit).
+        func spread(_ views: [UIView], x: (CGFloat) -> CGFloat, sizes: [CGSize]) {
+            guard !views.isEmpty else { return }
+            let room = bounds.height - 2 * margin
+            let need = sizes.reduce(0) { $0 + $1.height }
+            let k = need > room ? room / need : 1
+            let free = room - need * k
+            let step = views.count > 1 ? free / CGFloat(views.count - 1) : 0
+            var y = bounds.minY + margin + (views.count > 1 ? 0 : free / 2)
+            for (v, sz) in zip(views, sizes) {
+                let h = (sz.height * k).rounded(), w = min(sz.width, col - 6)
+                v.frame = CGRect(x: x(w).rounded(), y: y.rounded(), width: w, height: h)
+                bringSubviewToFront(v)
+                y += h + step
+            }
         }
-        // Right.
-        let x = bounds.maxX - col + ((col - size) / 2).rounded()
-        let right: [UIButton?] = [biggerButton, smallerButton, nil, undoButton, redoButton, nil, trashButton]
-        let total = right.reduce(CGFloat(0)) { $0 + ($1 == nil ? gap * 2 : size + gap) } - gap
-        y = bounds.midY - total / 2
-        for b in right {
-            guard let b else { y += gap * 2; continue }
-            b.frame = CGRect(x: x, y: y.rounded(), width: size, height: size)
-            bringSubviewToFront(b)
-            y += size + gap
+        // Left: the panel's controls.
+        let leftSizes = leftControls.map { v -> CGSize in
+            let h = max(v.intrinsicContentSize.height, 32)
+            return CGSize(width: max(v.intrinsicContentSize.width, h), height: h)
         }
+        spread(leftControls, x: { (col - $0) / 2 }, sizes: leftSizes)
+        // Right: bigger, smaller, undo, redo, trash.
+        let right: [UIView] = [biggerButton, smallerButton, undoButton, redoButton, trashButton]
+        spread(right, x: { self.bounds.maxX - col + (col - $0) / 2 },
+               sizes: Array(repeating: CGSize(width: 44, height: 44), count: right.count))
     }
 
     /// Where the canvas is drawn in the view, and its scale (points per pixel).

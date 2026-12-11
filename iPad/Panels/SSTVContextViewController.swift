@@ -34,10 +34,13 @@ import X6100Kit
 ///     answers at once: results kept in memory); a reading deselects the
 ///     TX canvas' thumbnail (but one selected to be read). A callsign
 ///     chosen goes to the DX call.
-///   - Over the TX canvas (2026-12-11): callField (DX call, {CALL};
-///     Callsign OCR fills it) on the left, macroButton (menu filled in
-///     code: No macros, the macros, Save as Macro…, Delete, Restore the
-///     radio's) on the right, a third of the frame wide each.
+///   - Over the RX canvas: Start Auto RX and Start Manual RX (180 wide
+///     each), Clear; the gear at the frame's right edge.
+///   - Over the TX canvas (2026-12-11): callField (DX call, {CALL}) on the
+///     left and macroButton (menu filled in code: No macros, the macros,
+///     Save as Macro…, Delete, Restore the radio's) on the right, a third
+///     of the frame wide each; ocrButton (Callsign OCR, which fills the
+///     DX call) between them. The middle row 36 high.
 ///   - The editor (act on the selected layer), made in code in the TX
 ///     canvas's left column: Add Text, Edit Text, Font, text colour,
 ///     outline / border colour (UIColorWell), outline width (menu). Bigger,
@@ -558,16 +561,15 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
 
     private static let outlineWidths = [0.0, 1, 2, 3, 4, 6]
 
-    /// A button of the TX canvas's left column: an SF Symbol, grey.
+    /// A button of the TX canvas's left column: an SF Symbol only, blue
+    /// (grey when off), as the canvas's undo, redo and trash.
     private func columnButton(_ symbol: String, _ label: String, _ action: @escaping () -> Void) -> UIButton {
-        var c = UIButton.Configuration.gray()
-        c.image = UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 20, weight: .medium))
-        c.cornerStyle = .medium
-        let b = UIButton(configuration: c, primaryAction: UIAction { _ in action() })
+        let b = UIButton(type: .system, primaryAction: UIAction { _ in action() })
+        b.setImage(UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 24)), for: .normal)
         b.accessibilityLabel = label
         b.showsLargeContentViewer = true
         b.largeContentTitle = label
-        b.frame.size = CGSize(width: 46, height: 40)
+        b.frame.size = CGSize(width: 44, height: 44)
         return b
     }
 
@@ -582,10 +584,11 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
         }
         textColorWell = UIColorWell(frame: CGRect(x: 0, y: 0, width: 32, height: 32))
         outlineColorWell = UIColorWell(frame: CGRect(x: 0, y: 0, width: 32, height: 32))
-        var wc = UIButton.Configuration.gray()
-        wc.cornerStyle = .medium
-        wc.contentInsets = NSDirectionalEdgeInsets(top: 4, leading: 2, bottom: 4, trailing: 2)
-        wc.attributedTitle = AttributedString("2 px", attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 13, weight: .medium)]))
+        // The outline width: its value, in the same plain blue style, larger.
+        var wc = UIButton.Configuration.plain()
+        wc.contentInsets = NSDirectionalEdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0)
+        wc.attributedTitle = AttributedString("2 px", attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 19, weight: .semibold)]))
+        wc.titleLineBreakMode = .byClipping
         let width = UIButton(configuration: wc)
         width.accessibilityLabel = "Outline width"
         outlineWidthButton = width
@@ -593,7 +596,18 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
             .compactMap { $0 }
 
         if let f = callField {
-            f.placeholder = "DX call"
+            // White, black text, well rounded.
+            f.borderStyle = .none
+            f.backgroundColor = .white
+            f.textColor = .black
+            f.tintColor = .systemBlue
+            f.layer.cornerRadius = 18
+            f.layer.masksToBounds = true
+            f.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 14, height: 1))
+            f.leftViewMode = .always
+            f.attributedPlaceholder = NSAttributedString(string: "DX call",
+                                                         attributes: [.foregroundColor: UIColor.systemGray])
+            f.overrideUserInterfaceStyle = .light     // the clear button dark on white
             f.text = AppModel.shared.dxCall
             f.autocapitalizationType = .allCharacters
             f.autocorrectionType = .no
