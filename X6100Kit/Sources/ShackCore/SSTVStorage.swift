@@ -30,6 +30,12 @@ public enum SSTVStorage {
     /// app, and the TX composition and macros keep its path. A picture
     /// already in ~/Pictures/X6100/SSTV stays where it is; any other is
     /// copied into the TX folder (and so shows in the TX strip).
+    /// A picture of the TX folder (not a received one).
+    public static func isTXPicture(_ url: URL) -> Bool {
+        let tx = txFolder.resolvingSymlinksInPath().standardizedFileURL.path + "/"
+        return url.resolvingSymlinksInPath().standardizedFileURL.path.hasPrefix(tx)
+    }
+
     public static func keep(_ url: URL) -> URL {
         let real = url.resolvingSymlinksInPath().standardizedFileURL
         let ours = receivedFolder.resolvingSymlinksInPath().standardizedFileURL.path + "/"

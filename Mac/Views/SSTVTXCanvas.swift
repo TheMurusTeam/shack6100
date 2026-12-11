@@ -139,9 +139,11 @@ final class SSTVComposition {
 /// The TX canvas: the picture exactly as it will be sent, scaled to fit,
 /// and its editor.
 ///
-/// - Drop a picture (browser or Finder): on an empty canvas it becomes the
-///   background, otherwise a thumbnail where it is dropped (hold ⌥ to make
-///   it the background instead).
+/// - Drop a picture: a TX picture (TX strip, or from the Finder: kept in
+///   the TX folder) becomes the background, replacing the one there; a
+///   received one (Received strip, RX canvas) always a thumbnail where it
+///   is dropped (2026-12-11, as the iPad). "Use as Background" in a
+///   thumbnail's menu makes it the background.
 /// - Click a layer to select it; drag to move; drag a corner handle to
 ///   resize (texts: the font grows with it), a side handle to change a
 ///   text's width. Double-click a text to edit it.
@@ -704,8 +706,7 @@ final class SSTVTXCanvasView: NSView, NSTextFieldDelegate, NSMenuItemValidation 
         guard let dropped = imageURL(sender) else { return false }
         let url = SSTVStorage.keep(dropped)
         guard let img = composition.image(url.path) else { return false }
-        let asBackground = composition.background == nil || NSEvent.modifierFlags.contains(.option)
-        if asBackground {
+        if SSTVStorage.isTXPicture(url) {
             edit { d in
                 d.backgroundPath = url.path
                 d.zoom = 1; d.offsetX = 0; d.offsetY = 0

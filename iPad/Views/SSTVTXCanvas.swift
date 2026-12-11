@@ -148,8 +148,8 @@ final class SSTVComposition {
 /// and its editor (as the Mac's SSTVTXCanvasView, with touches).
 ///
 /// - Drop a picture (browser, RX canvas, other apps): a TX picture becomes
-///   the background, a received one a thumbnail where it is dropped (with
-///   no background yet: the background). From the browser a thumbnail
+///   the background, replacing the one there; a received one always a
+///   thumbnail where it is dropped (2026-12-11). From the browser a thumbnail
 ///   drags at once (`place`), without touch and hold.
 /// - Tap a layer to select it, outside to deselect. While a layer is
 ///   selected, touches act on it only: drag (anywhere) to move it, drag a
@@ -955,14 +955,12 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
     }
 
     /// A TX picture (TX strip, or one from another app: kept in the TX
-    /// folder) becomes the background; a received one (Received strip, RX
-    /// canvas) a thumbnail where it is dropped. With no background yet,
-    /// any picture becomes the background.
+    /// folder) becomes the background, replacing the one there; a received
+    /// one (Received strip, RX canvas) always a thumbnail where it is
+    /// dropped, the canvas empty or not.
     private func dropped(_ url: URL, at p: CGPoint) {
         onDropped?(url)
-        let tx = SSTVStorage.txFolder.resolvingSymlinksInPath().standardizedFileURL.path + "/"
-        let isTX = url.resolvingSymlinksInPath().standardizedFileURL.path.hasPrefix(tx)
-        if isTX || composition.background == nil {
+        if SSTVStorage.isTXPicture(url) {
             setBackground(url)
         } else {
             addPicture(url, at: p)
