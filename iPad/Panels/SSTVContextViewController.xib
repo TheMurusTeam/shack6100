@@ -10,7 +10,6 @@
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="SSTVContextViewController" customModule="Shack6100" customModuleProvider="target">
             <connections>
                 <outlet property="addTextButton" destination="Bt1-01-2110" id="Oc1-01-2122"/>
-                <outlet property="alignmentControl" destination="Sg1-01-2115" id="Oc1-01-2123"/>
                 <outlet property="autoButton" destination="Bt1-01-2104" id="Oc1-01-2124"/>
                 <outlet property="browserFrame" destination="Pl1-01-2101" id="Oc1-01-2125"/>
                 <outlet property="clearButton" destination="Bt1-01-2106" id="Oc1-01-2126"/>
@@ -132,8 +131,8 @@
                                 <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2110"/>
                             </constraints>
                             <fontDescription key="fontDescription" type="system" pointSize="15"/>
-                            <state key="normal" title="Text +"/>
-                            <buttonConfiguration key="configuration" style="filled" title="Text +">
+                            <state key="normal" title="Add Text"/>
+                            <buttonConfiguration key="configuration" style="filled" title="Add Text">
                                 <directionalEdgeInsets key="contentInsets" top="6" leading="12" bottom="6" trailing="12"/>
                                 <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
                             </buttonConfiguration>
@@ -145,6 +144,7 @@
                             <rect key="frame" x="74" y="0.0" width="55" height="32"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2111"/>
+                                <constraint firstAttribute="width" constant="76" id="Wc1-01-2192"/>
                             </constraints>
                             <fontDescription key="fontDescription" type="system" pointSize="15"/>
                             <state key="normal" title="Font"/>
@@ -183,22 +183,12 @@
                                 <fontDescription key="titleFontDescription" type="system" pointSize="15"/>
                             </buttonConfiguration>
                         </button>
-                        <segmentedControl opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="top" segmentControlStyle="plain" selectedSegmentIndex="0" translatesAutoresizingMaskIntoConstraints="NO" id="Sg1-01-2115">
-                            <rect key="frame" x="299" y="0.5" width="96" height="32"/>
-                            <segments>
-                                <segment title="L"/>
-                                <segment title="C"/>
-                                <segment title="R"/>
-                            </segments>
-                            <connections>
-                                <action selector="alignmentChanged:" destination="-1" eventType="valueChanged" id="Ac1-01-2172"/>
-                            </connections>
-                        </segmentedControl>
                         <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Bt1-01-2116">
                             <rect key="frame" x="403" y="0.0" width="118" height="32"/>
                             <constraints>
                                 <constraint firstAttribute="height" constant="30" id="h30-Bt1-01-2116"/>
-                                <constraint firstAttribute="width" constant="125" id="Wc1-01-2173"/>
+                                <constraint firstAttribute="width" relation="greaterThanOrEqual" constant="125" id="Wc1-01-2173"/>
+                                <constraint firstAttribute="width" priority="700" constant="210" id="Wc1-01-2193"/>
                             </constraints>
                             <fontDescription key="fontDescription" type="system" pointSize="15"/>
                             <state key="normal" title="Macros"/>

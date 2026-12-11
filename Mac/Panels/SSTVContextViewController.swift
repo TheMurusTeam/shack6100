@@ -41,9 +41,10 @@ import X6100Kit
 ///     textColorWell → textColorChanged(_:) (text colour),
 ///     outlineColorWell → outlineColorChanged(_:) (text outline, picture
 ///     border), outlineWidthPopup → outlineWidthChanged(_:) (filled in code),
-///     alignmentControl (3 segments) → alignmentChanged(_:),
 ///     macroPopup → macroChosen(_:) (No macros, the macros, Save as Macro…,
-///     Delete, Restore the radio's; filled in code)
+///     Delete, Restore the radio's; filled in code). No alignment control
+///     (2026-12-11): a text is moved where it goes; new ones are centred
+///     (their lines, when more than one).
 ///   - rxOptionsButton:  the RX Options Button, for the layout
 /// All outlets are optional.
 ///
@@ -72,7 +73,6 @@ final class SSTVContextViewController: PanelViewController {
     @IBOutlet weak var textColorWell: NSColorWell?
     @IBOutlet weak var outlineColorWell: NSColorWell?
     @IBOutlet weak var outlineWidthPopup: NSPopUpButton?
-    @IBOutlet weak var alignmentControl: NSSegmentedControl?
     @IBOutlet weak var macroPopup: NSPopUpButton?
     @IBOutlet weak var rxOptionsButton: NSButton?
 
@@ -204,7 +204,7 @@ final class SSTVContextViewController: PanelViewController {
         super.viewDidLoad()
         if let tx = txFrame?.frame, let rx = rxFrame?.frame, let br = browserFrame?.frame {
             let editor: [NSView?] = [addTextButton, fontButton, textColorWell, outlineColorWell,
-                                     outlineWidthPopup, alignmentControl, macroPopup]
+                                     outlineWidthPopup, macroPopup]
             xibLayout = Layout(columnGap: tx.minX - rx.maxX, rowGap: br.minY - tx.maxY,
                                browserTop: view.bounds.height - br.maxY, browserHeight: br.height,
                                canvasBottom: tx.minY,
@@ -716,13 +716,6 @@ final class SSTVContextViewController: PanelViewController {
         fontButton?.toolTip = "Font of the selected text"
         textColorWell?.toolTip = "Colour of the selected text"
         outlineColorWell?.toolTip = "Outline of the selected text, border of the selected picture"
-        alignmentControl?.toolTip = "Alignment of the selected text"
-        for (i, name) in ["text.alignleft", "text.aligncenter", "text.alignright"].enumerated() {
-            if let img = NSImage(systemSymbolName: name, accessibilityDescription: nil) {
-                alignmentControl?.setImage(img, forSegment: i)
-                alignmentControl?.setLabel("", forSegment: i)
-            }
-        }
         syncEditor(nil)
     }
 
@@ -730,14 +723,10 @@ final class SSTVContextViewController: PanelViewController {
         let text = l?.kind == .text
         fontButton?.isEnabled = text
         textColorWell?.isEnabled = text
-        alignmentControl?.isEnabled = text
         outlineColorWell?.isEnabled = l != nil
         outlineWidthPopup?.isEnabled = l != nil
         guard let l else { return }
-        if text {
-            textColorWell?.color = l.color.ns
-            alignmentControl?.selectedSegment = l.alignment
-        }
+        if text { textColorWell?.color = l.color.ns }
         outlineColorWell?.color = l.outlineColor.ns
         outlineWidthPopup?.selectItem(withTag: Int(l.outlineWidth.rounded()))
     }
@@ -761,11 +750,6 @@ final class SSTVContextViewController: PanelViewController {
     @IBAction func outlineWidthChanged(_ sender: NSPopUpButton) {
         let w = Double(sender.selectedTag())
         txCanvas.updateSelected { $0.outlineWidth = w }
-    }
-
-    @IBAction func alignmentChanged(_ sender: NSSegmentedControl) {
-        let a = sender.selectedSegment
-        txCanvas.updateSelected { $0.alignment = a }
     }
 
     // MARK: Macros

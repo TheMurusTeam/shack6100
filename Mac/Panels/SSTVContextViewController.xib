@@ -8,7 +8,6 @@
         <customObject id="-2" userLabel="File's Owner" customClass="SSTVContextViewController" customModule="X6100" customModuleProvider="target">
             <connections>
                 <outlet property="addTextButton" destination="sTv-at-001" id="sTv-at-ou1"/>
-                <outlet property="alignmentControl" destination="sTv-al-001" id="sTv-al-ou1"/>
                 <outlet property="autoButton" destination="sTv-au-001" id="sTv-au-ou1"/>
                 <outlet property="browserFrame" destination="sTv-br-001" id="sTv-br-ou1"/>
                 <outlet property="clearButton" destination="sTv-cl-001" id="sTv-cl-ou1"/>
@@ -84,9 +83,9 @@
                     </connections>
                 </button>
                 <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-at-001" userLabel="Add Text Button">
-                    <rect key="frame" x="507" y="6" width="74" height="24"/>
+                    <rect key="frame" x="507" y="6" width="92" height="24"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <buttonCell key="cell" type="push" title="Add Txt" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="sTv-at-002">
+                    <buttonCell key="cell" type="push" title="Add Text" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="sTv-at-002">
                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
                         <font key="font" metaFont="system"/>
                     </buttonCell>
@@ -95,7 +94,7 @@
                     </connections>
                 </button>
                 <button verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-fn-001" userLabel="Font Button">
-                    <rect key="frame" x="584" y="6" width="62" height="24"/>
+                    <rect key="frame" x="601" y="6" width="72" height="24"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                     <buttonCell key="cell" type="push" title="Font…" bezelStyle="rounded" alignment="center" borderStyle="border" imageScaling="proportionallyDown" inset="2" id="sTv-fn-002">
                         <behavior key="behavior" pushIn="YES" lightByBackground="YES" lightByGray="YES"/>
@@ -106,7 +105,7 @@
                     </connections>
                 </button>
                 <colorWell fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-tc-001" userLabel="Text Color Well">
-                    <rect key="frame" x="648" y="7" width="25" height="22"/>
+                    <rect key="frame" x="675" y="7" width="25" height="22"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                     <color key="color" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <connections>
@@ -114,7 +113,7 @@
                     </connections>
                 </colorWell>
                 <colorWell fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-oc-001" userLabel="Outline Color Well">
-                    <rect key="frame" x="674" y="7" width="25" height="22"/>
+                    <rect key="frame" x="701" y="7" width="25" height="22"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                     <color key="color" red="0.0" green="0.0" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                     <connections>
@@ -122,7 +121,7 @@
                     </connections>
                 </colorWell>
                 <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-ow-001" userLabel="Outline Width Popup">
-                    <rect key="frame" x="703" y="6" width="84" height="25"/>
+                    <rect key="frame" x="730" y="6" width="84" height="25"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                     <popUpButtonCell key="cell" type="push" title="2 px" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="sTv-ow-004" id="sTv-ow-002">
                         <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
@@ -138,7 +137,7 @@
                     </connections>
                 </popUpButton>
                 <popUpButton verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-mc-001" userLabel="Macro Popup">
-                    <rect key="frame" x="885" y="6" width="117" height="25"/>
+                    <rect key="frame" x="818" y="6" width="186" height="25"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                     <popUpButtonCell key="cell" type="push" title="No macros" bezelStyle="rounded" alignment="left" lineBreakMode="truncatingTail" state="on" borderStyle="borderAndBezel" imageScaling="proportionallyDown" inset="2" selectedItem="sTv-mc-004" id="sTv-mc-002">
                         <behavior key="behavior" lightByBackground="YES" lightByGray="YES"/>
@@ -153,21 +152,6 @@
                         <action selector="macroChosen:" target="-2" id="sTv-mc-005"/>
                     </connections>
                 </popUpButton>
-                <segmentedControl verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-al-001" userLabel="Alignment Control">
-                    <rect key="frame" x="791" y="6" width="92" height="24"/>
-                    <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <segmentedCell key="cell" borderStyle="border" alignment="left" style="rounded" trackingMode="selectOne" id="sTv-al-002">
-                        <font key="font" metaFont="system"/>
-                        <segments>
-                            <segment label="L" width="28"/>
-                            <segment label="C" width="28" selected="YES"/>
-                            <segment label="R" width="28"/>
-                        </segments>
-                    </segmentedCell>
-                    <connections>
-                        <action selector="alignmentChanged:" target="-2" id="sTv-al-003"/>
-                    </connections>
-                </segmentedControl>
                 <button toolTip="RX options: Manual RX mode, denoise, garbage" verticalHuggingPriority="750" fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="sTv-op-001" userLabel="RX Options Button">
                     <rect key="frame" x="460" y="6" width="38" height="24"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>

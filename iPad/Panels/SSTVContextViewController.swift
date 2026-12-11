@@ -38,10 +38,11 @@ import X6100Kit
 ///     addTextButton → addText:, fontButton → showFont:,
 ///     textColorWell, outlineColorWell: views of class UIColorWell (text
 ///     colour; text outline and picture border; actions connected in code), outlineWidthButton (menu filled in code),
-///     alignmentControl (3 segments) → alignmentChanged:, macroButton (menu
-///     filled in code: No macros, the macros, Save as Macro…, Delete,
-///     Restore the radio's); undo and redo are on the TX canvas (undoTX:,
-///     redoTX:)
+///     macroButton (menu filled in code: No macros, the macros, Save as
+///     Macro…, Delete, Restore the radio's); undo and redo are on the TX
+///     canvas (undoTX:, redoTX:). No alignment control (2026-12-11): a text
+///     is moved where it goes; new ones are centred (their lines, when more
+///     than one).
 /// All outlets are optional.
 @MainActor
 final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewControllerDelegate,
@@ -60,7 +61,6 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
     @IBOutlet private var textColorWell: UIColorWell?
     @IBOutlet private var outlineColorWell: UIColorWell?
     @IBOutlet private var outlineWidthButton: UIButton?
-    @IBOutlet private var alignmentControl: UISegmentedControl?
     @IBOutlet private var macroButton: UIButton?
     /// Undo and redo: the TX canvas's (beside the picture, above the trash).
     private var undoButton: UIButton?
@@ -562,11 +562,6 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
         outlineColorWell?.addTarget(self, action: #selector(outlineColorChanged(_:)), for: .valueChanged)
         textColorWell?.title = "Text colour"
         outlineColorWell?.title = "Outline / border colour"
-        if let c = alignmentControl {
-            for (i, name) in ["text.alignleft", "text.aligncenter", "text.alignright"].enumerated() where i < c.numberOfSegments {
-                c.setImage(UIImage(systemName: name), forSegmentAt: i)
-            }
-        }
         // Undo and redo: on the TX canvas, above its trash.
         undoButton = txCanvas.undoButton
         redoButton = txCanvas.redoButton
@@ -582,14 +577,10 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
         let text = l?.kind == .text
         fontButton?.isEnabled = text
         textColorWell?.isEnabled = text
-        alignmentControl?.isEnabled = text
         outlineColorWell?.isEnabled = l != nil
         outlineWidthButton?.isEnabled = l != nil
         if let l {
-            if text {
-                textColorWell?.selectedColor = l.color.ui
-                alignmentControl?.selectedSegmentIndex = min(max(l.alignment, 0), 2)
-            }
+            if text { textColorWell?.selectedColor = l.color.ui }
             outlineColorWell?.selectedColor = l.outlineColor.ui
         }
         updateOutlineWidthMenu(l)
@@ -637,11 +628,6 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
     @IBAction func outlineColorChanged(_ sender: UIColorWell) {
         guard let c = sender.selectedColor else { return }
         txCanvas.updateSelected(coalesce: true) { $0.outlineColor = SSTVColor(c) }
-    }
-
-    @IBAction func alignmentChanged(_ sender: UISegmentedControl) {
-        let a = sender.selectedSegmentIndex
-        txCanvas.updateSelected { $0.alignment = a }
     }
 
     /// The font of the selected text (its size stays: the corners change it).
@@ -738,7 +724,7 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
         txCanvas.endEditing()
         let texts = txCanvas.composition.data.layers.filter { $0.kind == .text }
         guard !texts.isEmpty else {
-            show("No texts to save: add some with Text +", for: 4)
+            show("No texts to save: add some with Add Text", for: 4)
             return
         }
         let alert = UIAlertController(title: "Save as Macro",
