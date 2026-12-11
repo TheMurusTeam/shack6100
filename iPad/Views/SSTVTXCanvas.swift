@@ -156,6 +156,8 @@ final class SSTVComposition {
 ///   corner handle to resize it (texts: the font grows with it, the box
 ///   follows the text), pinch to resize it. Double tap a text to edit it:
 ///   the text is typed in a panel above the keyboard, with the picture.
+///   A layer dragged out of the picture (the part sent) turns red with a
+///   bin: let go there, it is deleted (undo puts it back).
 /// - With nothing selected, drag the background to move it, pinch to zoom
 ///   it, double tap to fit it again.
 /// - Texts are as wide as their content.
@@ -234,6 +236,11 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
     private var drag: Drag?
     private var pinchStart: (zoom: Double, layer: SSTVLayer?)?
     private var gestureSnapshot: SSTVCompositionData?
+    /// A layer dragged out of the picture (the part sent): let go there, it
+    /// is deleted; it shows red with a bin meanwhile.
+    private var deleteArmed = false {
+        didSet { if deleteArmed != oldValue { setNeedsDisplay() } }
+    }
     private static var clipboard: SSTVLayer?
 
     override init(frame: CGRect) {
@@ -442,7 +449,23 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
             let size = s.size(withAttributes: a)
             s.draw(at: CGPoint(x: rect.midX - size.width / 2, y: rect.midY - size.height / 2), withAttributes: a)
         }
-        if let l = selected, editingID == nil {
+        if deleteArmed, let l = selected {
+            // Out of the picture: red, with a bin, to be deleted.
+            let r = toView(l.rect)
+            UIColor.systemRed.withAlphaComponent(0.4).setFill()
+            UIRectFillUsingBlendMode(r, .normal)
+            UIColor.systemRed.setStroke()
+            let border = UIBezierPath(rect: r.insetBy(dx: -1, dy: -1))
+            border.lineWidth = 2
+            border.stroke()
+            let side = min(36, max(16, min(r.width, r.height) * 0.5))
+            let bin = UIImage(systemName: "trash.fill")?
+                .withConfiguration(UIImage.SymbolConfiguration(pointSize: side))
+                .withTintColor(.white, renderingMode: .alwaysOriginal)
+            if let bin {
+                bin.draw(at: CGPoint(x: r.midX - bin.size.width / 2, y: r.midY - bin.size.height / 2))
+            }
+        } else if let l = selected, editingID == nil {
             let r = toView(l.rect)
             let path = UIBezierPath(rect: r.insetBy(dx: -1, dy: -1))
             path.lineWidth = 1
@@ -523,12 +546,22 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
                     l.x = original.x + t.x / s
                     l.y = original.y + t.y / s
                 }
+                deleteArmed = !pictureRect.rect.contains(g.location(in: self))
             case .resize(let h, let original):
                 resize(original, handle: h, dx: t.x / s, dy: t.y / s)
             }
             changed(undoable: false)
         default:
-            if drag != nil, let before = gestureSnapshot, before != composition.data { registerUndo(before) }
+            // Let go out of the picture: the layer goes (undo puts it back
+            // where it was).
+            if g.state == .ended, deleteArmed, case .move(let original)? = drag {
+                composition.data.layers.removeAll { $0.id == original.id }
+                selectedID = nil
+                changed(undoable: true, before: gestureSnapshot)
+            } else if drag != nil, let before = gestureSnapshot, before != composition.data {
+                registerUndo(before)
+            }
+            deleteArmed = false
             drag = nil
             gestureSnapshot = nil
             onSelect?(selected)

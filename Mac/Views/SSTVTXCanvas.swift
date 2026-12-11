@@ -146,7 +146,9 @@ final class SSTVComposition {
 ///   thumbnail's menu makes it the background.
 /// - Click a layer to select it; drag to move; drag a corner handle to
 ///   resize (texts: the font grows with it), a side handle to change a
-///   text's width. Double-click a text to edit it.
+///   text's width. Double-click a text to edit it. A layer dragged out of
+///   the picture (the part sent) turns red with a bin: let go there, it is
+///   deleted (⌘Z puts it back).
 /// - With nothing selected, drag the background to move it, scroll or
 ///   pinch to zoom it, double-click to fit it again.
 /// - ⌫ deletes, arrows nudge (⇧: 10 px), ⌘C ⌘X ⌘V ⌘D, ⌘Z ⇧⌘Z.
@@ -192,6 +194,11 @@ final class SSTVTXCanvasView: NSView, NSTextFieldDelegate, NSMenuItemValidation 
     }
 
     private var drag: Drag?
+    /// A layer dragged out of the picture (the part sent): let go there, it
+    /// is deleted; it shows red with a bin meanwhile.
+    private var deleteArmed = false {
+        didSet { if deleteArmed != oldValue { needsDisplay = true } }
+    }
     private var dragSnapshot: SSTVCompositionData?
     private static var clipboard: SSTVLayer?
 
@@ -339,7 +346,23 @@ final class SSTVTXCanvasView: NSView, NSTextFieldDelegate, NSMenuItemValidation 
             let size = s.size(withAttributes: a)
             s.draw(at: NSPoint(x: rect.midX - size.width / 2, y: rect.midY - size.height / 2), withAttributes: a)
         }
-        if let l = selected, editingID == nil {
+        if deleteArmed, let l = selected {
+            // Out of the picture: red, with a bin, to be deleted.
+            let r = toView(l.rect)
+            NSColor.systemRed.withAlphaComponent(0.4).setFill()
+            r.fill(using: .sourceOver)
+            NSColor.systemRed.setStroke()
+            let border = NSBezierPath(rect: r.insetBy(dx: -1, dy: -1))
+            border.lineWidth = 2
+            border.stroke()
+            let side = min(32, max(14, min(r.width, r.height) * 0.5))
+            if let bin = NSImage(systemSymbolName: "trash.fill", accessibilityDescription: "Delete")?
+                .withSymbolConfiguration(NSImage.SymbolConfiguration(pointSize: side, weight: .regular)
+                    .applying(NSImage.SymbolConfiguration(paletteColors: [.white]))) {
+                bin.draw(in: NSRect(x: r.midX - bin.size.width / 2, y: r.midY - bin.size.height / 2,
+                                    width: bin.size.width, height: bin.size.height))
+            }
+        } else if let l = selected, editingID == nil {
             let r = toView(l.rect)
             let path = NSBezierPath(rect: r.insetBy(dx: -1, dy: -1))
             path.lineWidth = 1
@@ -399,6 +422,7 @@ final class SSTVTXCanvasView: NSView, NSTextFieldDelegate, NSMenuItemValidation 
                 l.x = original.x + (v.x - start.x) / s
                 l.y = original.y - (v.y - start.y) / s
             }
+            deleteArmed = !pictureRect.rect.contains(v)
         case .resize(let handle, let start, let original):
             resize(original, handle: handle, dx: (v.x - start.x) / s, dy: -(v.y - start.y) / s)
         }
@@ -406,7 +430,16 @@ final class SSTVTXCanvasView: NSView, NSTextFieldDelegate, NSMenuItemValidation 
     }
 
     override func mouseUp(with event: NSEvent) {
-        if drag != nil, let before = dragSnapshot, before != composition.data { registerUndo(before) }
+        // Let go out of the picture: the layer goes (undo puts it back
+        // where it was).
+        if deleteArmed, case .move(_, let original)? = drag {
+            composition.data.layers.removeAll { $0.id == original.id }
+            selectedID = nil
+            changed(undoable: true, before: dragSnapshot)
+        } else if drag != nil, let before = dragSnapshot, before != composition.data {
+            registerUndo(before)
+        }
+        deleteArmed = false
         drag = nil
         dragSnapshot = nil
         onSelect?(selected)
