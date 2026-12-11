@@ -30,7 +30,7 @@ public struct SSTVLayer: Codable, Equatable, Sendable {
     // Text
     public var text = ""
     public var fontName = "Helvetica-Bold"
-    public var fontSize = 28.0
+    public var fontSize = 40.0
     public var color = SSTVColor.white
     /// 0 left, 1 centre, 2 right.
     public var alignment = 1

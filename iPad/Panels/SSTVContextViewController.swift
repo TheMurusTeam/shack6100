@@ -34,19 +34,20 @@ import X6100Kit
 ///     answers at once: results kept in memory); a reading deselects the
 ///     TX canvas' thumbnail (but one selected to be read). A callsign
 ///     chosen goes to the DX call.
-///   - Editor, over the TX canvas, right (act on the selected layer):
-///     addTextButton → addText:, fontButton → showFont:,
-///     textColorWell, outlineColorWell: views of class UIColorWell (text
-///     colour; text outline and picture border; actions connected in code), outlineWidthButton (menu filled in code),
-///     macroButton (menu filled in code: No macros, the macros, Save as
-///     Macro…, Delete, Restore the radio's); undo and redo are on the TX
-///     canvas (undoTX:, redoTX:). No alignment control (2026-12-11): a text
-///     is moved where it goes; new ones are centred (their lines, when more
-///     than one).
+///   - Over the TX canvas (2026-12-11): callField (DX call, {CALL};
+///     Callsign OCR fills it) on the left, macroButton (menu filled in
+///     code: No macros, the macros, Save as Macro…, Delete, Restore the
+///     radio's) on the right, a third of the frame wide each.
+///   - The editor (act on the selected layer), made in code in the TX
+///     canvas's left column: Add Text, Edit Text, Font, text colour,
+///     outline / border colour (UIColorWell), outline width (menu). Bigger,
+///     smaller, undo, redo and trash are in its right column (undoTX:,
+///     redoTX:). No alignment control: a text is moved where it goes; new
+///     ones are centred (their lines, when more than one).
 /// All outlets are optional.
 @MainActor
 final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewControllerDelegate,
-                                       UIFontPickerViewControllerDelegate {
+                                       UIFontPickerViewControllerDelegate, UITextFieldDelegate {
     @IBOutlet var scopeGuide: UIView?
     @IBOutlet private var browserFrame: UIView?
     @IBOutlet private var txFrame: UIView?
@@ -56,12 +57,17 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
     @IBOutlet private var clearButton: UIButton?
     @IBOutlet private var optionsButton: UIButton?
     @IBOutlet private var ocrButton: UIButton?
-    @IBOutlet private var addTextButton: UIButton?
-    @IBOutlet private var fontButton: UIButton?
-    @IBOutlet private var textColorWell: UIColorWell?
-    @IBOutlet private var outlineColorWell: UIColorWell?
-    @IBOutlet private var outlineWidthButton: UIButton?
+    /// The editor's controls, made in code, in the TX canvas's left column
+    /// (`setUpEditor`).
+    private var addTextButton: UIButton?
+    private var editTextButton: UIButton?
+    private var fontButton: UIButton?
+    private var textColorWell: UIColorWell?
+    private var outlineColorWell: UIColorWell?
+    private var outlineWidthButton: UIButton?
     @IBOutlet private var macroButton: UIButton?
+    /// DX call ({CALL}), over the TX canvas on the left (Callsign OCR fills it).
+    @IBOutlet private var callField: UITextField?
     /// Undo and redo: the TX canvas's (beside the picture, above the trash).
     private var undoButton: UIButton?
     private var redoButton: UIButton?
@@ -100,6 +106,7 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
             MainActor.assumeIsolated {
                 self?.placeholdersChanged()
                 self?.updateOCRMenu()                   // the tick on the DX call
+                if let self, let f = self.callField, f.text != AppModel.shared.dxCall { f.text = AppModel.shared.dxCall }
             }
         })
         if let b = optionsButton {
@@ -551,7 +558,51 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
 
     private static let outlineWidths = [0.0, 1, 2, 3, 4, 6]
 
+    /// A button of the TX canvas's left column: an SF Symbol, grey.
+    private func columnButton(_ symbol: String, _ label: String, _ action: @escaping () -> Void) -> UIButton {
+        var c = UIButton.Configuration.gray()
+        c.image = UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 20, weight: .medium))
+        c.cornerStyle = .medium
+        let b = UIButton(configuration: c, primaryAction: UIAction { _ in action() })
+        b.accessibilityLabel = label
+        b.showsLargeContentViewer = true
+        b.largeContentTitle = label
+        b.frame.size = CGSize(width: 46, height: 40)
+        return b
+    }
+
     private func setUpEditor() {
+        // The left column of the TX canvas: add text, edit text, font,
+        // text colour, outline / border colour, outline width.
+        addTextButton = columnButton("character.textbox", "Add Text") { [weak self] in self?.txCanvas.addText() }
+        editTextButton = columnButton("pencil", "Edit Text") { [weak self] in self?.txCanvas.editSelectedText() }
+        fontButton = columnButton("textformat", "Font") { [weak self] in
+            guard let self else { return }
+            self.showFont(self)
+        }
+        textColorWell = UIColorWell(frame: CGRect(x: 0, y: 0, width: 32, height: 32))
+        outlineColorWell = UIColorWell(frame: CGRect(x: 0, y: 0, width: 32, height: 32))
+        var wc = UIButton.Configuration.gray()
+        wc.cornerStyle = .medium
+        wc.contentInsets = NSDirectionalEdgeInsets(top: 4, leading: 2, bottom: 4, trailing: 2)
+        wc.attributedTitle = AttributedString("2 px", attributes: AttributeContainer([.font: UIFont.systemFont(ofSize: 13, weight: .medium)]))
+        let width = UIButton(configuration: wc)
+        width.accessibilityLabel = "Outline width"
+        outlineWidthButton = width
+        txCanvas.leftControls = [addTextButton, editTextButton, fontButton, textColorWell, outlineColorWell, outlineWidthButton]
+            .compactMap { $0 }
+
+        if let f = callField {
+            f.placeholder = "DX call"
+            f.text = AppModel.shared.dxCall
+            f.autocapitalizationType = .allCharacters
+            f.autocorrectionType = .no
+            f.spellCheckingType = .no
+            f.returnKeyType = .done
+            f.clearButtonMode = .whileEditing
+            f.delegate = self
+        }
+
         for w in [textColorWell, outlineColorWell] {
             w?.supportsAlpha = false
             w?.backgroundColor = .clear
@@ -576,6 +627,7 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
     private func syncEditor(_ l: SSTVLayer?) {
         let text = l?.kind == .text
         fontButton?.isEnabled = text
+        editTextButton?.isEnabled = text
         textColorWell?.isEnabled = text
         outlineColorWell?.isEnabled = l != nil
         outlineWidthButton?.isEnabled = l != nil
@@ -596,7 +648,7 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
             }
         })
         b.showsMenuAsPrimaryAction = true
-        setTitle(b, current == 0 ? "No outline" : "\(current) px")
+        setTitle(b, "\(current) px")
     }
 
     private func updateUndo() {
@@ -606,6 +658,31 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
 
     @IBAction func addText(_ sender: Any) {
         txCanvas.addText()
+    }
+
+    // MARK: DX call
+
+    /// Typing in the DX field updates the call at once (upper case).
+    @IBAction func callEdited(_ sender: UITextField) {
+        let upper = (sender.text ?? "").uppercased()
+        if upper != sender.text { sender.text = upper }
+        AppModel.shared.dxCall = upper.trimmingCharacters(in: .whitespaces)
+    }
+
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        textField.resignFirstResponder()
+        return true
+    }
+
+    func textFieldShouldClear(_ textField: UITextField) -> Bool {
+        if textField === callField { AppModel.shared.dxCall = "" }
+        return true
+    }
+
+    /// A message from the footer (why TX did not start or stopped), at the
+    /// top left of the RX canvas.
+    func showMessage(_ text: String) {
+        show(text, for: 6)
     }
 
     @IBAction func undoTX(_ sender: Any) {

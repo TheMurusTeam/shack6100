@@ -70,14 +70,15 @@ public enum SSTVMacros {
 
     /// A CQ: "CQ CQ SSTV" at the top, your call at the bottom.
     public static var cqcq: SSTVMacro {
-        var top = SSTVLayer(kind: .text, x: 10, y: 8, width: 300, height: 40)
+        var top = SSTVLayer(kind: .text, x: 10, y: 8, width: 300, height: 48)
         top.text = "CQ CQ SSTV"
-        top.fontSize = 34
+        top.fontSize = 40
         top.color = .yellow
         top.fromMacro = true
-        var b = SSTVLayer(kind: .text, x: 10, y: 196, width: 300, height: 44)
+        // Low enough to stay whole on 320 × 240 (the text is about 53 high).
+        var b = SSTVLayer(kind: .text, x: 10, y: 182, width: 300, height: 53)
         b.text = "{MYCALL}"
-        b.fontSize = 36
+        b.fontSize = 44
         b.fromMacro = true
         return SSTVMacro(name: "CQCQ", layers: [top, b], backgroundPath: nil)
     }
@@ -91,22 +92,23 @@ public enum SSTVMacros {
     private static var radioMacros: [SSTVMacro] {
         radioTexts.map { name, middle, bottom in
             var layers: [SSTVLayer] = []
-            var top = SSTVLayer(kind: .text, x: 6, y: 5, width: 300, height: 30)
+            var top = SSTVLayer(kind: .text, x: 6, y: 5, width: 300, height: 43)
             top.text = "{CALL}"
             top.alignment = 0
-            top.fontSize = 26
+            top.fontSize = 36
             top.color = .yellow
             layers.append(top)
             if !middle.isEmpty {
-                var m = SSTVLayer(kind: .text, x: 10, y: 104, width: 300, height: 40)
+                var m = SSTVLayer(kind: .text, x: 10, y: 100, width: 300, height: 43)
                 m.text = middle
-                m.fontSize = 30
+                m.fontSize = 36
                 layers.append(m)
             }
-            var b = SSTVLayer(kind: .text, x: 14, y: 214, width: 300, height: 34)
+            // Low enough to stay whole on 320 × 240 (the text is about 39 high).
+            var b = SSTVLayer(kind: .text, x: 14, y: 196, width: 300, height: 39)
             b.text = bottom + "{MYCALL}"
             b.alignment = 2
-            b.fontSize = 26
+            b.fontSize = 32
             layers.append(b)
             for i in layers.indices { layers[i].fromMacro = true }
             return SSTVMacro(name: name, layers: layers, backgroundPath: nil)

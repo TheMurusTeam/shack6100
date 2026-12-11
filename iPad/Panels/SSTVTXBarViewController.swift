@@ -2,39 +2,32 @@ import UIKit
 import ShackCore
 import X6100Kit
 
-/// SSTV in the footer, as the Mac's SSTVTXBarViewController: the TX mode,
-/// the other station's call (for the {CALL} placeholder of the TX picture;
-/// no RST field here, 2026-12-04: {RST} is the session's report), the level
-/// (shared with the other digital apps), the time on the air, TX ("TX ON"
-/// while sending, as the other footers).
+/// SSTV in the footer, left to right (2026-12-11): SSTV Freq, the TX mode,
+/// the level (shared with the other digital apps), TX ("TX ON" while
+/// sending, as the other footers). The DX call is over the TX canvas (the
+/// panel); why TX did not start or stopped is shown on the RX canvas.
 ///
 /// XIB: SSTVTXBarViewController.xib (File's Owner: SSTVTXBarViewController)
-///   - modeButton: UIButton (menu filled in code: the 7 TX modes)
-///   - bandButton: "SSTV Freq", right of TX and styled as it (menu filled
-///     in code: the SSTV frequencies, SSTVFrequencies, the one the dial is
-///     on ticked); choosing one only tunes (the app keeps LSB-D / USB-D)
-///   - callField: UITextField → callEdited: (Editing Changed): DX call, {CALL}
+///   - bandButton: "SSTV Freq", styled as TX (menu filled in code: the SSTV
+///     frequencies, SSTVFrequencies, the one the dial is on ticked);
+///     choosing one only tunes (the app keeps LSB-D / USB-D)
+///   - modeButton: styled as TX (menu filled in code: the 7 TX modes, with
+///     their size and time on the air)
 ///   - levelSlider → levelChanged:, levelLabel: "−10 dB"
-///   - infoLabel: size and time on the air; while sending the time left and
-///     ALC; why TX did not start
 ///   - txButton → toggleTransmit:: sends the TX picture, or stops; red while
 ///     the radio is transmitting
 @MainActor
-final class SSTVTXBarViewController: UIViewController, RadioObserver, UITextFieldDelegate {
+final class SSTVTXBarViewController: UIViewController, RadioObserver {
     @IBOutlet private var modeButton: UIButton?
     @IBOutlet private var bandButton: UIButton?
-    @IBOutlet private var callField: UITextField?
     @IBOutlet private var levelSlider: UISlider?
     @IBOutlet private var levelLabel: UILabel?
-    @IBOutlet private var infoLabel: UILabel?
     @IBOutlet private var txButton: UIButton?
 
     private var model: AppModel { .shared }
     private var radio: Radio { model.radio }
     private weak var panel: SSTVContextViewController?
     private var timer: Timer?
-    private var messageUntil = 0.0
-    private var dxObserver: NSObjectProtocol?
 
     init(panel: SSTVContextViewController) {
         self.panel = panel
@@ -47,24 +40,12 @@ final class SSTVTXBarViewController: UIViewController, RadioObserver, UITextFiel
 
     deinit {
         timer?.invalidate()
-        if let dxObserver { NotificationCenter.default.removeObserver(dxObserver) }
     }
 
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .clear
         updateModeButton()
-        if let f = callField {
-            f.placeholder = "DX call"
-            f.text = model.dxCall
-            f.autocapitalizationType = .allCharacters
-            f.autocorrectionType = .no
-            f.spellCheckingType = .no
-            f.returnKeyType = .done
-            f.delegate = self
-            KeyboardEchoBar.attach(to: f)               // the keyboard covers the footer
-        }
-        callField?.clearButtonMode = .whileEditing
         if let s = levelSlider {
             s.minimumValue = Float(AppModel.digitalLevelRange.lowerBound)
             s.maximumValue = Float(AppModel.digitalLevelRange.upperBound)
@@ -72,18 +53,9 @@ final class SSTVTXBarViewController: UIViewController, RadioObserver, UITextFiel
             s.value = Float(model.digitalLevelDB)
         }
         updateLevel()
-        dxObserver = NotificationCenter.default.addObserver(forName: AppModel.dxCallChanged, object: nil, queue: .main) { [weak self] _ in
-            MainActor.assumeIsolated {
-                guard let self, let f = self.callField, f.text != self.model.dxCall else { return }
-                f.text = self.model.dxCall
-            }
-        }
         panel?.onTXState = { [weak self] in self?.updateTransmit() }
         let timer = Timer(timeInterval: 0.5, repeats: true) { [weak self] _ in
-            MainActor.assumeIsolated {
-                self?.updateLevel()
-                self?.updateInfo()
-            }
+            MainActor.assumeIsolated { self?.updateLevel() }
         }
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
@@ -105,29 +77,7 @@ final class SSTVTXBarViewController: UIViewController, RadioObserver, UITextFiel
             }
         })
         b.showsMenuAsPrimaryAction = true
-        if var c = b.configuration {
-            c.title = current.name
-            b.configuration = c
-        } else {
-            b.setTitle(current.name, for: .normal)
-        }
-    }
-
-    /// Typing in the DX field updates the call at once (upper case).
-    @IBAction func callEdited(_ sender: UITextField) {
-        let upper = (sender.text ?? "").uppercased()
-        if upper != sender.text { sender.text = upper }
-        model.dxCall = upper.trimmingCharacters(in: .whitespaces)
-    }
-
-    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
-        textField.resignFirstResponder()
-        return true
-    }
-
-    func textFieldShouldClear(_ textField: UITextField) -> Bool {
-        if textField === callField { model.dxCall = "" }
-        return true
+        b.configuration = .footer(current.name)
     }
 
     @IBAction func levelChanged(_ sender: UISlider) {
@@ -157,10 +107,9 @@ final class SSTVTXBarViewController: UIViewController, RadioObserver, UITextFiel
         levelLabel?.text = db < 0 ? "−\(-db) dB" : "0 dB"
     }
 
+    /// Why TX did not start or stopped: on the RX canvas (the panel).
     private func show(_ message: String) {
-        messageUntil = CACurrentMediaTime() + 6
-        infoLabel?.textColor = .systemOrange
-        infoLabel?.text = message
+        panel?.showMessage(message)
     }
 
     private func updateTransmit() {
@@ -172,28 +121,6 @@ final class SSTVTXBarViewController: UIViewController, RadioObserver, UITextFiel
         }
         modeButton?.isEnabled = !radio.transmitRequested
         updateBandButton()
-        updateInfo()
-    }
-
-    /// Size and time on the air; while sending the time left and ALC; a
-    /// message.
-    private func updateInfo() {
-        guard let label = infoLabel else { return }
-        let mode = panel?.txMode ?? SSTVMode.transmit[4]
-        if radio.transmitRequested, radio.transmitSource == .audio, let elapsed = radio.transmitElapsed {
-            var alc = ""
-            if let m = radio.txMeter { alc = String(format: "   ALC %.1f", m.alc) }
-            label.textColor = .label
-            label.text = "Sending \(mode.name): \(Self.time(SSTVEncoder.seconds(mode) - elapsed)) left\(alc)"
-        } else if CACurrentMediaTime() >= messageUntil {
-            if radio.state.isConnected, !radio.hasFirmwareExtensions {
-                label.textColor = .secondaryLabel
-                label.text = "Transmitting needs the 1KO125 firmware"
-            } else {
-                label.textColor = .secondaryLabel
-                label.text = "\(mode.width) × \(mode.height), \(Self.time(SSTVEncoder.seconds(mode))) on the air"
-            }
-        }
     }
 
     // MARK: Frequencies

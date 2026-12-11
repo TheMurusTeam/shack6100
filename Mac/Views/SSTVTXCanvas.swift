@@ -244,7 +244,7 @@ final class SSTVTXCanvasView: NSView, NSTextFieldDelegate, NSMenuItemValidation 
         editor.cell?.wraps = true
         editor.cell?.isScrollable = false
         editor.focusRingType = .none
-        editor.font = .systemFont(ofSize: 13)
+        editor.font = .systemFont(ofSize: 36)
         addSubview(editor)
     }
 
@@ -603,10 +603,13 @@ final class SSTVTXCanvasView: NSView, NSTextFieldDelegate, NSMenuItemValidation 
     private func beginEditing(_ l: SSTVLayer) {
         editingID = l.id
         changed(undoable: false)
-        var r = toView(l.rect)
-        r.size.height = max(r.height, 24)
-        r.size.width = max(r.width, 120)
-        editor.frame = r
+        // Room for the 36 pt font: at least 300 × 48, over the text, within the view.
+        let t = toView(l.rect)
+        let w = min(max(t.width, 300), bounds.width)
+        let h = min(max(t.height, 48), bounds.height)
+        let x = min(max(t.midX - w / 2, 0), bounds.width - w)
+        let y = min(max(t.midY - h / 2, 0), bounds.height - h)
+        editor.frame = NSRect(x: x, y: y, width: w, height: h)
         editor.stringValue = l.text
         editor.alignment = [.left, .center, .right][min(max(l.alignment, 0), 2)]
         editor.isHidden = false

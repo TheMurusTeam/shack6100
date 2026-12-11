@@ -164,9 +164,11 @@ final class SSTVComposition {
 /// - Touch and hold: Edit Text, Bring to Front, Send to Back, Duplicate,
 ///   Use as Background, Delete; on the background: Add Text Here, Paste,
 ///   Remove Background, Clear All.
-/// - Beside the picture, bottom right (over its corner when there is no
-///   room), one above the other: undo, redo (`undoButton`, `redoButton`:
-///   the panel acts) and trash (deletes the selected layer).
+/// - Two columns beside the picture, always kept (the picture fits between
+///   them, 2026-12-11): left, the panel's editor controls (`leftControls`,
+///   one above the other, centred); right, bigger and smaller (the selected
+///   layer by 20%), undo, redo (`undoButton`, `redoButton`: the panel acts)
+///   and trash (deletes the selected layer).
 /// - Undo / redo: its own undo manager (`undoManager`).
 @MainActor
 final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenuInteractionDelegate,
@@ -198,6 +200,8 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
         didSet {
             if selectedID != oldValue { onSelect?(selected) }
             trashButton.isEnabled = selectedID != nil
+            biggerButton.isEnabled = selectedID != nil
+            smallerButton.isEnabled = selectedID != nil
             setNeedsDisplay()
         }
     }
@@ -208,6 +212,19 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
     /// Undo and redo, above the trash (their actions and state: the panel).
     let undoButton = UIButton(type: .system)
     let redoButton = UIButton(type: .system)
+    /// The selected layer 20% bigger / smaller (right column, at the top).
+    private let biggerButton = UIButton(type: .system)
+    private let smallerButton = UIButton(type: .system)
+    /// The panel's editor controls, in the left column, top to bottom.
+    var leftControls: [UIView] = [] {
+        didSet {
+            for v in oldValue where !leftControls.contains(v) { v.removeFromSuperview() }
+            for v in leftControls { addSubview(v) }
+            setNeedsLayout()
+        }
+    }
+    /// Width of each column beside the picture (points).
+    static let sideColumn: CGFloat = 56
 
     var selected: SSTVLayer? { composition.data.layers.first { $0.id == selectedID } }
 
@@ -283,10 +300,19 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
             addSubview(b)
         }
         trashButton.addAction(UIAction { [weak self] _ in self?.deleteSelected() }, for: .touchUpInside)
+        for (b, symbol, label, factor) in [(biggerButton, "plus", "Bigger", 1.2), (smallerButton, "minus", "Smaller", 1 / 1.2)] {
+            b.setImage(UIImage(systemName: symbol, withConfiguration: UIImage.SymbolConfiguration(pointSize: 22, weight: .semibold)),
+                       for: .normal)
+            b.accessibilityLabel = label
+            b.isEnabled = false
+            b.configuration = .gray()
+            b.configuration?.cornerStyle = .medium
+            b.addAction(UIAction { [weak self] _ in self?.scaleSelected(by: factor) }, for: .touchUpInside)
+            addSubview(b)
+        }
 
         editor.isHidden = true
         editor.delegate = self
-        editor.font = .systemFont(ofSize: 17)
         editor.backgroundColor = UIColor(white: 0.12, alpha: 0.95)
         editor.textColor = .white
         editor.layer.cornerRadius = 4
@@ -295,7 +321,7 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
         editor.autocapitalizationType = .allCharacters
         editor.autocorrectionType = .no
         editor.spellCheckingType = .no
-        editor.font = .systemFont(ofSize: 22, weight: .semibold)
+        editor.font = .systemFont(ofSize: 36, weight: .semibold)
         setUpEditPanel()
     }
 
@@ -355,29 +381,40 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
 
     // MARK: Geometry
 
-    /// Undo, redo and trash, one above the other, in the empty space
-    /// beside the picture (bottom right), or over its corner when there is
-    /// none.
+    /// The two columns beside the picture: left, `leftControls`, centred;
+    /// right, bigger and smaller at the top, undo and redo, trash at the
+    /// bottom.
     override func layoutSubviews() {
         super.layoutSubviews()
-        let r = pictureRect.rect, size: CGFloat = 44, gap: CGFloat = 8
-        let side = bounds.maxX - r.maxX
-        let roomy = side >= size + 8
-        let x = roomy ? r.maxX + ((side - size) / 2).rounded() : r.maxX - size - 6
-        var y = roomy ? r.maxY - size - 24 : r.maxY - size - 6
-        for b in [trashButton, redoButton, undoButton] {
-            b.frame = CGRect(x: x, y: y, width: size, height: size)
-            b.backgroundColor = roomy ? .clear : UIColor(white: 0, alpha: 0.55)
+        let col = Self.sideColumn, size: CGFloat = 44, gap: CGFloat = 10
+        // Left: the controls one above the other, in the middle.
+        let heights = leftControls.map { max($0.intrinsicContentSize.height, 30) }
+        var y = bounds.midY - (heights.reduce(0, +) + gap * CGFloat(max(heights.count - 1, 0))) / 2
+        for (v, h) in zip(leftControls, heights) {
+            let w = min(max(v.intrinsicContentSize.width, h), col - 6)
+            v.frame = CGRect(x: ((col - w) / 2).rounded(), y: y.rounded(), width: w, height: h)
+            y += h + gap
+        }
+        // Right.
+        let x = bounds.maxX - col + ((col - size) / 2).rounded()
+        let right: [UIButton?] = [biggerButton, smallerButton, nil, undoButton, redoButton, nil, trashButton]
+        let total = right.reduce(CGFloat(0)) { $0 + ($1 == nil ? gap * 2 : size + gap) } - gap
+        y = bounds.midY - total / 2
+        for b in right {
+            guard let b else { y += gap * 2; continue }
+            b.frame = CGRect(x: x, y: y.rounded(), width: size, height: size)
             bringSubviewToFront(b)
-            y -= size + gap
+            y += size + gap
         }
     }
 
     /// Where the canvas is drawn in the view, and its scale (points per pixel).
+    /// Between the two side columns.
     private var pictureRect: (rect: CGRect, scale: CGFloat) {
-        let s = min(bounds.width / canvasSize.width, bounds.height / canvasSize.height)
+        let area = bounds.insetBy(dx: Self.sideColumn, dy: 0)
+        let s = max(min(area.width / canvasSize.width, area.height / canvasSize.height), 0.01)
         let w = canvasSize.width * s, h = canvasSize.height * s
-        return (CGRect(x: bounds.midX - w / 2, y: bounds.midY - h / 2, width: w, height: h), s)
+        return (CGRect(x: area.midX - w / 2, y: area.midY - h / 2, width: w, height: h), s)
     }
 
     private func toCanvas(_ p: CGPoint) -> CGPoint {
@@ -748,6 +785,32 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
         changed(undoable: false)
         selectedID = l.id
         if let l = selected { beginEditing(l, before: before) }
+    }
+
+    /// The selected layer bigger or smaller (`factor`, 1.2 or 1/1.2): a
+    /// text's font (12…120 px, its box follows, its middle stays), a
+    /// picture's size around its middle (24 px wide … 1.5 × the canvas).
+    func scaleSelected(by factor: Double) {
+        guard let l = selected else { return }
+        endEditing()
+        let cx = l.x + l.width / 2, cy = l.y + l.height / 2
+        var n = l
+        if n.kind == .text {
+            n.fontSize = min(max((n.fontSize * factor).rounded(), 12), 120)
+            let size = composition.naturalSize(n)
+            n.width = Double(size.width)
+            n.height = Double(size.height)
+        } else {
+            let w = min(max(n.width * factor, 24), Double(canvasSize.width) * 1.5)
+            n.height *= w / max(n.width, 1)
+            n.width = w
+        }
+        n.x = cx - n.width / 2
+        n.y = cy - n.height / 2
+        guard n != l else { return }
+        edit { d in
+            if let i = d.layers.firstIndex(where: { $0.id == l.id }) { d.layers[i] = n }
+        }
     }
 
     func editSelectedText() {
