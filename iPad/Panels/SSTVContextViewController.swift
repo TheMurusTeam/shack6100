@@ -1,6 +1,5 @@
 import UIKit
 import PhotosUI
-import QuickLook
 import ShackCore
 import X6100Kit
 
@@ -28,9 +27,12 @@ import X6100Kit
 ///   - ocrButton: UIButton "Callsign OCR" (menu filled in code): the
 ///     callsigns read on the last picture (SSTVCallsignOCR, the firmware's
 ///     reader, on the original picture): a picture received and saved (not
-///     garbage), one dropped on the TX canvas, or Read Callsigns in the
-///     browser's menu. Disabled while it reads. A callsign chosen goes to
-///     the DX call.
+///     garbage); a tap on a received picture in the browser; a received
+///     picture or one from another app dropped on the TX canvas (not a TX
+///     picture); a thumbnail selected on the TX canvas; Read Callsigns in
+///     the browser's menu. "Reading OCR…", disabled, while it reads (a
+///     picture read before answers at once: results kept in memory). A
+///     callsign chosen goes to the DX call.
 ///   - Editor, over the TX canvas, right (act on the selected layer):
 ///     addTextButton → addText:, fontButton → showFont:,
 ///     textColorWell, outlineColorWell: views of class UIColorWell (text
@@ -69,7 +71,6 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
     private let browser = SSTVBrowserView()
     private let statusLabel = PaddedLabel()
     private var observers: [NSObjectProtocol] = []
-    private var previewSource: SSTVPreviewSource?
     private var closed = false
 
     var scopePanel: UIViewController? { nil }
@@ -223,8 +224,10 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
         browser.frame = f.bounds.insetBy(dx: 2, dy: 2)
         browser.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         f.addSubview(browser)
+        // A tap on a received picture reads its callsigns; on a TX picture
+        // nothing (touch and hold, drag).
+        browser.received.onOpen = { [weak self] url in self?.readCallsigns(url) }
         for strip in [browser.received, browser.tx] {
-            strip.onOpen = { [weak self] url in self?.preview(url) }
             strip.menuProvider = { [weak self] url in self?.pictureMenu(url) }
             strip.onQuickDrag = { [weak self] d in self?.quickDrag(d) }
         }
@@ -270,14 +273,6 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
             dragged?.view.removeFromSuperview()
             dragged = nil
         }
-    }
-
-    private func preview(_ url: URL) {
-        let source = SSTVPreviewSource(url: url)
-        previewSource = source
-        let ql = QLPreviewController()
-        ql.dataSource = source
-        present(ql, animated: true)
     }
 
     private func pictureMenu(_ url: URL) -> UIMenu {
@@ -410,17 +405,40 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
         SSTVCallsignOCR.shared.prepare()
     }
 
-    /// Reads the callsigns on a picture (its original); the popup is
-    /// disabled until they are read.
+    /// Reads the callsigns on a picture (its original): the button says
+    /// "Reading OCR…", disabled, until they are read (at once when the
+    /// picture was read before: SSTVCallsignOCR keeps the results in
+    /// memory). A new reading stops the one in progress.
     private func readCallsigns(_ url: URL) {
-        ocrButton?.isEnabled = false
+        if let b = ocrButton {
+            b.isEnabled = false
+            setTitle(b, "Reading OCR…")
+        }
         SSTVCallsignOCR.shared.read(url, own: AppModel.shared.radio.station?.callsign) { [weak self] result in
             guard let self, !self.closed else { return }
             self.ocrResult = result
             self.ocrRead = true
             self.updateOCRMenu()
-            self.ocrButton?.isEnabled = true
+            if let b = self.ocrButton {
+                self.setTitle(b, "Callsign OCR")
+                b.isEnabled = true
+            }
         }
+    }
+
+    /// The thumbnail last selected on the TX canvas: its callsigns are read
+    /// when another is selected (not on each change of the same one).
+    private var ocrLayerID: UUID?
+
+    /// A thumbnail (picture layer) selected on the TX canvas: its callsigns.
+    private func thumbnailSelected(_ layer: SSTVLayer?) {
+        guard let layer, layer.kind == .image, !layer.path.isEmpty else {
+            ocrLayerID = nil
+            return
+        }
+        guard layer.id != ocrLayerID else { return }
+        ocrLayerID = layer.id
+        readCallsigns(URL(fileURLWithPath: layer.path))
     }
 
     /// The suggestions (the likeliest first), then the other callsigns
@@ -479,9 +497,15 @@ final class SSTVContextViewController: UIViewController, AppPanel, PHPickerViewC
         txCanvas.onSelect = { [weak self] l in
             self?.syncEditor(l)
             self?.updateMacroMenu()
+            self?.thumbnailSelected(l)
         }
         txCanvas.keepImage = { [weak self] provider, done in self?.importImage(provider, completion: done) }
-        txCanvas.onDropped = { [weak self] url in self?.readCallsigns(url) }
+        // A received picture or one from another app: its callsigns are
+        // read; not a TX picture (from the TX strip, the background).
+        txCanvas.onDropped = { [weak self] url, fromOtherApp in
+            guard fromOtherApp || !SSTVStorage.isTXPicture(url) else { return }
+            self?.readCallsigns(url)
+        }
     }
 
     /// The TX mode: the canvas takes its size.

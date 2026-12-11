@@ -6,7 +6,9 @@
 /*
  * Shack 6100 (X6100Kit SSTVOCRLib): derived from src/sstv/sstv_ocr.c of
  * TheMurusTeam/x6100_gui, branch 1ko125 (d50a86b): list_found() added
- * (every callsign found, in the result), nothing else changed.
+ * (every callsign found, in the result), and sstv_ocr_cancel() (a flag
+ * checked before each convolution and each line; 2026-12-11), nothing
+ * else changed.
  *
  * SSTV callsign reading, see sstv_ocr.h.  Step by step the same as
  * read.py / detector.py / reader.py / callparse.py of sstv-callsign-ml;
@@ -17,12 +19,26 @@
 #include <ctype.h>
 #include <math.h>
 #include <pthread.h>
+#include <stdatomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #ifdef __ARM_NEON
 #include <arm_neon.h>
 #endif
+
+/* Shack 6100: set by sstv_ocr_cancel(), cleared when a reading starts */
+static atomic_int cancel_flag;
+
+void sstv_ocr_cancel(void)
+{
+    atomic_store(&cancel_flag, 1);
+}
+
+static int cancelled(void)
+{
+    return atomic_load(&cancel_flag) != 0;
+}
 
 /* ---- model ------------------------------------------------------------------------ */
 
@@ -284,6 +300,7 @@ static double conv(const layer_t *L, const float *in, int ih, int iw, float *out
     j.ow = (iw + 2 * pw - dw * (L->kw - 1) - 1) / stride + 1;
     *oh = j.oh;
     *ow = j.ow;
+    if (cancelled()) return 0;          /* Shack 6100: the reading stops, sstv_ocr_read returns -2 */
     if (threads > 4) threads = 4;
     if (threads > 1 && L->co >= 8 && (double)j.oh * j.ow * L->ci * L->co > 2e5) {
         pthread_t t[4];
@@ -1061,6 +1078,7 @@ int sstv_ocr_read(sstv_ocr_t *o, const uint8_t *rgb, int w, int h, const char *o
                   sstv_ocr_result_t *res)
 {
     memset(res, 0, sizeof(*res));
+    atomic_store(&cancel_flag, 0);      /* Shack 6100 */
     if (most > SSTV_OCR_MAX_SUGG) most = SSTV_OCR_MAX_SUGG;
     if (threads < 1) threads = 1;
 
@@ -1080,9 +1098,17 @@ int sstv_ocr_read(sstv_ocr_t *o, const uint8_t *rgb, int w, int h, const char *o
         free(pic);
         return -1;
     }
+    if (cancelled()) {                  /* Shack 6100 */
+        free(pic);
+        return -2;
+    }
     static reading_t rd[SSTV_OCR_MAX_LINES];
     int heights[SSTV_OCR_MAX_LINES];
     for (int i = 0; i < nl; ++i) {
+        if (cancelled()) {              /* Shack 6100 */
+            free(pic);
+            return -2;
+        }
         if (read_line(o, pic, bx[i], threads, &rd[i], &res->macs)) {
             free(pic);
             return -1;
@@ -1097,6 +1123,7 @@ int sstv_ocr_read(sstv_ocr_t *o, const uint8_t *rgb, int w, int h, const char *o
     }
     res->n_lines = nl;
     free(pic);
+    if (cancelled()) return -2;         /* Shack 6100: the last line was cut short */
 
     static found_t found[FMAX];
     int nf = find_calls(o, rd, heights, nl, found);

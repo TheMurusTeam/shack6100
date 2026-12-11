@@ -8,8 +8,13 @@ import ImageIO
 /// Callsign OCR of SSTV pictures for the app: the 1KO125 firmware's reader
 /// (SSTVCallsignReader), its files (sstv_ocr.bin, cty.dat) in the app's
 /// resources. Always on the original picture (NAME.png for NAME_dn.png, as
-/// the radio). One reading at a time, off the main thread; when readings
-/// are asked one after the other, only the last one answers.
+/// the radio). One reading at a time, off the main thread: a new reading
+/// stops the one in progress (it does not go on in the background) and
+/// starts at once; only the last one answers.
+///
+/// Results are kept in memory only (never on disk) while the app runs, by
+/// picture file (its date and size: a changed file is read again) and the
+/// operator's callsign: the same picture asked again answers at once.
 @MainActor
 public final class SSTVCallsignOCR {
     public static let shared = SSTVCallsignOCR()
@@ -20,10 +25,31 @@ public final class SSTVCallsignOCR {
         var failed = false
     }
 
+    /// The latest reading asked, read on `queue` too: a reading waiting
+    /// there that is no longer the latest is not started.
+    private final class Latest: @unchecked Sendable {
+        private let lock = NSLock()
+        private var value = 0
+        func set(_ v: Int) { lock.lock(); value = v; lock.unlock() }
+        func get() -> Int { lock.lock(); defer { lock.unlock() }; return value }
+    }
+
+    /// A picture file as read: its path, date and size, the operator's call.
+    private struct CacheKey: Hashable {
+        var path: String
+        var date: Date
+        var size: Int
+        var own: String
+    }
+
     private let holder = Holder()
     private let queue = DispatchQueue(label: "SSTVCallsignOCR", qos: .userInitiated)
     private var generation = 0
+    private let latest = Latest()
     private var completion: (@MainActor (SSTVCallsignReader.Result?) -> Void)?
+    /// Memory only, while the app runs.
+    private var cache: [CacheKey: SSTVCallsignReader.Result] = [:]
+    private static let cacheLimit = 300
 
     private init() {}
 
@@ -36,25 +62,53 @@ public final class SSTVCallsignOCR {
     /// Reads the callsigns on the picture at `url` (its original); `own`:
     /// the operator's callsign, never suggested. `completion` on the main
     /// thread (nil: picture or files not readable), unless another reading
-    /// was asked meanwhile.
+    /// was asked meanwhile. Known already (`cache`): at once, before
+    /// returning. A reading in progress is stopped.
     public func read(_ url: URL, own: String?, completion: @escaping @MainActor (SSTVCallsignReader.Result?) -> Void) {
         generation += 1
         let g = generation
+        latest.set(g)
+        SSTVCallsignReader.cancelReading()
+        let file = Self.original(of: url)
+        let key = Self.key(file, own: own)
+        if let key, let known = cache[key] {
+            self.completion = nil
+            completion(known)
+            return
+        }
         self.completion = completion
-        let holder = holder, file = Self.original(of: url), ref = WeakRef(self)
+        let holder = holder, latest = latest, ref = WeakRef(self)
         queue.async {
+            // Asked again meanwhile: this one is not needed any more.
+            guard latest.get() == g else { return }
             Self.load(holder)
             let result = holder.reader.flatMap { reader in
                 Self.rgb(file).flatMap { reader.read(rgb: $0.rgb, width: $0.width, height: $0.height, own: own) }
             }
             DispatchQueue.main.async {
                 MainActor.assumeIsolated {
-                    guard let self = ref.value, g == self.generation, let done = self.completion else { return }
+                    guard let self = ref.value else { return }
+                    if let key, let result { self.remember(result, for: key) }
+                    guard g == self.generation, let done = self.completion else { return }
                     self.completion = nil
                     done(result)
                 }
             }
         }
+    }
+
+    private func remember(_ result: SSTVCallsignReader.Result, for key: CacheKey) {
+        if cache.count >= Self.cacheLimit { cache.removeAll(keepingCapacity: true) }
+        cache[key] = result
+    }
+
+    /// nil: the file cannot be looked at (then not kept).
+    private static func key(_ file: URL, own: String?) -> CacheKey? {
+        guard let a = try? FileManager.default.attributesOfItem(atPath: file.path),
+              let date = a[.modificationDate] as? Date,
+              let size = (a[.size] as? NSNumber)?.intValue else { return nil }
+        return CacheKey(path: file.standardizedFileURL.path, date: date, size: size,
+                        own: (own ?? "").uppercased())
     }
 
     /// NAME.png for NAME_dn.png (the ML-denoised copy), when it is there.

@@ -937,29 +937,30 @@ final class SSTVTXCanvasView: UIView, UIGestureRecognizerDelegate, UIContextMenu
         let p = toCanvas(session.location(in: self))
         guard let item = session.items.first else { return }
         if let url = item.localObject as? URL {
-            dropped(url, at: p)
+            dropped(url, at: p, fromOtherApp: false)
         } else {
             keepImage?(item.itemProvider) { [weak self] url in
-                if let url { self?.dropped(url, at: p) }
+                if let url { self?.dropped(url, at: p, fromOtherApp: true) }
             }
         }
     }
 
-    /// A picture dropped on the canvas (its callsigns are read).
-    var onDropped: ((URL) -> Void)?
+    /// A picture dropped on the canvas; true: from another app (kept in the
+    /// TX folder meanwhile).
+    var onDropped: ((URL, Bool) -> Void)?
 
     /// A picture dragged here at once from the browser (not a system drag):
     /// `point` in this view.
     func place(_ url: URL, at point: CGPoint) {
-        dropped(url, at: toCanvas(point))
+        dropped(url, at: toCanvas(point), fromOtherApp: false)
     }
 
     /// A TX picture (TX strip, or one from another app: kept in the TX
     /// folder) becomes the background, replacing the one there; a received
     /// one (Received strip, RX canvas) always a thumbnail where it is
     /// dropped, the canvas empty or not.
-    private func dropped(_ url: URL, at p: CGPoint) {
-        onDropped?(url)
+    private func dropped(_ url: URL, at p: CGPoint, fromOtherApp: Bool) {
+        onDropped?(url, fromOtherApp)
         if SSTVStorage.isTXPicture(url) {
             setBackground(url)
         } else {

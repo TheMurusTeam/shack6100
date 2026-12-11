@@ -6,7 +6,8 @@ import SSTVOCRLib
 /// suggestions, the likeliest first, and every callsign found, the surest
 /// first (the operator's own always left out).
 ///
-/// Thread safe: one reading at a time (the C keeps its work in statics).
+/// Thread safe: one reading at a time (the C keeps its work in statics);
+/// `cancelReading` stops the one in progress from any thread.
 public final class SSTVCallsignReader: @unchecked Sendable {
     /// A box in the picture as 320 pixels wide (the receiver's width).
     public struct Box: Sendable, Equatable {
@@ -54,7 +55,14 @@ public final class SSTVCallsignReader: @unchecked Sendable {
 
     deinit { sstv_ocr_free(ocr) }
 
+    /// Stops the reading in progress (any thread): its `read` returns nil
+    /// soon. With none going on, nothing happens.
+    public static func cancelReading() {
+        sstv_ocr_cancel()
+    }
+
     /// Reads a picture: RGB, 3 bytes a pixel (made 320 wide if it is not).
+    /// nil: not readable, or stopped by `cancelReading`.
     public func read(rgb: [UInt8], width: Int, height: Int, own: String? = nil, most: Int = 6,
                      threads: Int = 2) -> Result? {
         guard width > 0, height > 0, rgb.count >= width * height * 3 else { return nil }

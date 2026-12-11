@@ -1,6 +1,5 @@
 import UIKit
 import ImageIO
-import QuickLook
 import ShackCore
 import X6100Kit
 
@@ -284,8 +283,9 @@ enum SSTVThumbnails {
 }
 
 /// One row of the browser: a title and a horizontal, scrolling strip of
-/// thumbnails. Tap: the picture full size (Quick Look); touch and hold: a
-/// menu (`menuProvider`); drag: to the TX canvas or to other apps.
+/// thumbnails. Tap: `onOpen` (received pictures: their callsigns are
+/// read); touch and hold: a menu (`menuProvider`); drag: to the TX canvas
+/// or to other apps.
 @MainActor
 final class SSTVStripView: UIView, UICollectionViewDataSource, UICollectionViewDelegate,
                            UICollectionViewDragDelegate, UICollectionViewDropDelegate, UIGestureRecognizerDelegate {
@@ -499,20 +499,5 @@ final class SSTVBrowserView: UIView {
         SSTVStorage.prepareTXFolder()
         received.show(SSTVStorage.pictures(in: SSTVStorage.receivedFolder, limit: 60))
         tx.show(SSTVStorage.pictures(in: SSTVStorage.txFolder))
-    }
-}
-
-/// Quick Look for one picture file.
-final class SSTVPreviewSource: NSObject, QLPreviewControllerDataSource {
-    let url: URL
-
-    init(url: URL) {
-        self.url = url
-    }
-
-    func numberOfPreviewItems(in controller: QLPreviewController) -> Int { 1 }
-
-    func previewController(_ controller: QLPreviewController, previewItemAt index: Int) -> QLPreviewItem {
-        url as NSURL
     }
 }

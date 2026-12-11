@@ -20,6 +20,8 @@
  * Plain C, no libraries; the same file runs in the firmware and in the
  * test program on a computer (tests/sstv_ocr).
  *
+ * Shack 6100 addition: sstv_ocr_cancel() stops a reading in progress.
+ *
  * Model file: sstv_ocr.bin, written by export_radio.py of sstv-callsign-ml
  * (the networks with their batch norms folded in).
  */
@@ -68,6 +70,11 @@ void        sstv_ocr_free(sstv_ocr_t *o);
  * threads: 1..4.  Returns 0, <0 when out of memory. */
 int sstv_ocr_read(sstv_ocr_t *o, const uint8_t *rgb, int w, int h, const char *own, int most,
                   int threads, sstv_ocr_result_t *res);
+
+/* Shack 6100: stops the reading in progress, from any thread; it returns
+ * -2 soon (between two layers of a network).  A reading clears it as it
+ * starts: called with no reading going on, it has no effect on the next. */
+void sstv_ocr_cancel(void);
 
 #ifdef __cplusplus
 }
