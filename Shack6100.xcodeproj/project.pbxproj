@@ -49,6 +49,17 @@
 		6E100000000000000000004E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		3F1F164130C9A1F40092E1DA /* Exceptions for "Shared" folder in "Shack6100Mac" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Resources/cty.dat,
+				Resources/sstv_ocr.bin,
+			);
+			target = 6E1000000000000000000007 /* Shack6100Mac */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		3F1F163030C9A1F40092E1DA /* Watch */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
@@ -67,6 +78,9 @@
 		};
 		6E1000000000000000000013 /* Shared */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				3F1F164130C9A1F40092E1DA /* Exceptions for "Shared" folder in "Shack6100Mac" target */,
+			);
 			path = Shared;
 			sourceTree = "<group>";
 		};
@@ -645,7 +659,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = RNLG254GCK;
 				EMBED_WATCH_APP = YES;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -670,7 +684,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.2;
+				MARKETING_VERSION = 0.3;
 				PRODUCT_BUNDLE_IDENTIFIER = it.murus.shack6100;
 				PRODUCT_MODULE_NAME = Shack6100;
 				PRODUCT_NAME = "Shack 6100";
@@ -690,7 +704,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 2;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = RNLG254GCK;
 				EMBED_WATCH_APP = NO;
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
@@ -715,7 +729,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 0.2;
+				MARKETING_VERSION = 0.3;
 				PRODUCT_BUNDLE_IDENTIFIER = it.murus.shack6100;
 				PRODUCT_MODULE_NAME = Shack6100;
 				PRODUCT_NAME = "Shack 6100";
