@@ -4,14 +4,22 @@ Native apps to use a **Xiegu X6100** running the **1KO125** firmware over the
 network:
 
 - **Shack 6100 for Mac** — Swift, AppKit, XIBs; macOS 15 or later.
-- **Shack 6100 for iPad** — Swift, UIKit, XIBs; iPadOS 18 or later, landscape.
+- **Shack 6100 for iPad and iPhone** — one universal app, Swift, UIKit, XIBs;
+  iPadOS 18 or later in landscape on the iPad, iOS 18 or later in portrait on
+  the iPhone.
 
-Both talk to the radio's LAN server (the Icom-compatible protocol of the
+All of them talk to the radio's LAN server (the Icom-compatible protocol of the
 firmware), show its scope and waterfall, play its receive audio and transmit
 from the computer's microphone, and run the radio's own decoders on the
 receive audio.
 
 Website: https://www.murusfirewall.com/shack6100
+
+## Download
+
+Shack 6100 is a public beta on TestFlight, the same link for Mac, iPad and
+iPhone: https://testflight.apple.com/join/Fvrp65hs (macOS v0.7, iOS v0.3).
+Install Apple's free TestFlight app, then open the link.
 
 ## Features
 
@@ -35,7 +43,7 @@ Website: https://www.murusfirewall.com/shack6100
   https://github.com/TheMurusTeam/x6100_gui/releases. Shack 6100 refuses to
   connect to other firmware: transmitting safely over the network, the
   filter, AGC, ATU and the "radio busy" pause need 1KO125's CAT extensions.
-- The radio and the Mac or iPad on the same local network. The radio's LAN
+- The radio and the Mac, iPad or iPhone on the same local network. The radio's LAN
   server listens on UDP 50001 (control), 50002 (CI-V) and 50003 (audio).
 - To build: Xcode 26 or later (the app icon is an Icon Composer `.icon`).
 
@@ -44,25 +52,29 @@ Website: https://www.murusfirewall.com/shack6100
 Open `Shack6100.xcodeproj`:
 
 - **Shack6100Mac** scheme: the Mac app.
-- **Shack6100iPad** scheme: the iPad app.
+- **Shack6100iOS** scheme: the iPad and iPhone app.
+
+The project also has a **Shack6100 Watch App** target (FT8 from the wrist,
+paired with the iPhone). It is not embedded in the iOS app and is not
+shipped.
 
 To sign with your own certificate, pick your team in *Signing &
 Capabilities* (and change the bundle identifier if Xcode asks). The first
 connection triggers the system's *Local Network* permission prompt.
 
-### iPad with a free Apple account
+### iPad or iPhone with a free Apple account
 
-A free Apple ID can install the iPad app on your own iPad from Xcode: pick
-your Personal Team in *Signing & Capabilities*, give the target a bundle
-identifier of your own, connect the iPad (or pair it over Wi-Fi) and run.
+A free Apple ID can install the app on your own iPad or iPhone from Xcode:
+pick your Personal Team in *Signing & Capabilities*, give the target a bundle
+identifier of your own, connect the device (or pair it over Wi-Fi) and run.
 Apps signed with a free account stop opening after 7 days: run it from Xcode
 again to renew it.
 
 ## Layout
 
 ```
-Shack6100.xcodeproj       targets Shack6100Mac and Shack6100iPad (folders synced with the targets)
-X6100Kit/                 Swift package shared by both apps, no UI
+Shack6100.xcodeproj       targets Shack6100Mac, Shack6100iOS and Shack6100 Watch App (folders synced with the targets)
+X6100Kit/                 Swift package shared by the apps, no UI
   Sources/X6100Kit/       CI-V, LAN transport, audio, the Radio model, band plan, decoders' Swift side
   Sources/ShackCore/      the apps' shared logic: settings, sessions of each app (FT8, RTTY,
                           SSTV, WEFAX, NAVTEX, DSC, CW), channels, logs, scope display
@@ -72,8 +84,10 @@ X6100Kit/                 Swift package shared by both apps, no UI
   Sources/x6100-cli/      command-line test client
   Tests/                  unit tests (with FakeX6100, a fake radio)
 Mac/                      the Mac app: App, Panels (view controllers with their XIBs), Views
-iPad/                     the iPad app: App, Panels (view controllers with their XIBs), Views
-Shared/                   app icon, data, pictures and trained networks both apps bundle
+iPad/                     the iOS app on the iPad: App (also the iPhone's app delegate), Panels, Views
+iPhone/                   the iOS app on the iPhone: its screens and the link with the Watch
+Watch/                    the Apple Watch app (SwiftUI), not shipped
+Shared/                   app icon, data, pictures and trained networks the apps bundle
 Config/                   Info.plist keys (and the Mac's entitlements)
 Tools/fake_x6100.py       fake radio for development
 ```
